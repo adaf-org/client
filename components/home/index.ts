@@ -1,1 +1,7 @@
 export * from "./Home"
+export * from "./HeroSection"
+export * from "./TrustedPartnerSection"
+export * from "./ServicesSection"
+export * from "./TestimonialsSection"
+export * from "./IndustriesSection"
+export * from "./ExpertInsightsSection"

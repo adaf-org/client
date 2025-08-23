@@ -1,0 +1,176 @@
+export interface Language {
+    id: number
+    documentId: string
+    name: string
+    code: string
+    createdAt: string
+    updatedAt: string
+    publishedAt: string
+    isDefault: boolean
+  }
+  
+  export interface ImageAsset {
+    url: string
+    alt: string | null
+  }
+  
+  export interface NavigationTab {
+    label: string
+    href: string
+  }
+  
+  export interface SocialLink {
+    platform: string
+    url: string
+    icon: string
+  }
+  
+  export interface QuickLink {
+    label: string
+    href: string
+  }
+  
+  export interface CTAButton {
+    label: string
+    href: string
+  }
+  
+  export interface CTA {
+    title: string
+    description: string
+    primary_button: CTAButton
+    secondary_button: CTAButton
+    background_image: ImageAsset
+  }
+  
+  export interface Header {
+    logo: ImageAsset
+    navigation_tabs: NavigationTab[]
+  }
+  
+  export interface Footer {
+    contact_phone: string
+    contact_email: string
+    contact_address: string
+    copyright_text: string
+    quick_links: QuickLink[]
+    social_links: SocialLink[]
+    cta: CTA
+  }
+  
+  export interface GlobalData {
+    header: Header
+    footer: Footer
+    localizations: string[]
+  }
+  
+  export interface Statistic {
+    label: string
+    value: string
+  }
+  
+  export interface CommitmentStatistics {
+    title: string
+    description: string
+    statistics: Statistic[]
+  }
+  
+  export interface Section {
+    title: string
+    description: string
+    image?: ImageAsset
+  }
+  
+  export interface TeamMember {
+    name: string
+    position: string
+    image: ImageAsset | null
+  }
+  
+  export interface LeadershipTeam {
+    title: string
+    description: string
+    members: TeamMember[]
+  }
+  
+  export interface Benefit {
+    title: string
+    description: string | null
+  }
+  
+  export interface WhyChooseUs {
+    title: string
+    description: string
+    image: ImageAsset
+    benefits: Benefit[]
+  }
+  
+  export interface AboutData {
+    hero: Section
+    commitment_statistics: CommitmentStatistics
+    mission: Section
+    vision: Section
+    leadership_team: LeadershipTeam
+    why_choose_us: WhyChooseUs
+    localizations: string[]
+  }
+  
+  export interface Product {
+    logo: ImageAsset
+    description: string
+    cta_button: CTAButton
+  }
+  
+  export interface ProductSection {
+    tabs: NavigationTab[]
+    products: Product[]
+  }
+  
+  export interface Brand {
+    name: string
+    logo: ImageAsset
+  }
+  
+  export interface BrandSection {
+    title: string
+    description: string
+    brands: Brand[]
+  }
+  
+  export interface Hero {
+    title: string
+    description: string
+    cta_button?: CTAButton
+    image: ImageAsset
+  }
+  
+  export interface PartnersData {
+    hero: Hero
+    product: ProductSection
+    brand: BrandSection
+    localizations: string[]
+  }
+  
+  export interface HomeData {
+    hero: Hero
+    localizations: string[]
+  }
+  
+  export interface ApiResponse<T> {
+    data: T
+    meta?: unknown
+  }
+  
+  export enum SupportedLocales {
+    EN = "en",
+    FR = "fr",
+  }
+  
+  export enum ApiEndpoints {
+    LOCALES = "/api/i18n/locales",
+    CLIENT_GLOBAL = "/api/client-global/clean",
+    CLIENT_HOME = "/api/client-home/clean",
+    CLIENT_ABOUT = "/api/client-about/clean",
+    CLIENT_PARTNER = "/api/client-partner/clean",
+  }
+  
