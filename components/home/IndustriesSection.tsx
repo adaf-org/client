@@ -1,55 +1,45 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
 import { Wheat, Heart, GraduationCap, Users } from "lucide-react"
+import { IndustrySectionData } from "@/types"
 
-const industries = [
-  {
-    icon: Wheat,
-    title: "Agriculture & Livestock",
-    description: "Supporting farmers through technical and cooperative microfinance.",
-    subtitle: "We support rural initiatives",
-  },
-  {
-    icon: Heart,
-    title: "Community Health",
-    description: "Creating healthy communities and promoting medicalization.",
-    subtitle: "Promote our impact on health",
-  },
-  {
-    icon: GraduationCap,
-    title: "Education & Youth Training",
-    description: "School support and educational training, university partnerships.",
-    subtitle: "Learn our educational approach",
-  },
-  {
-    icon: Users,
-    title: "Women's Empowerment",
-    description: "Microfinance (MUFFA), training and women's entrepreneurship.",
-    subtitle: "Discover women and ADAF",
-  },
-]
+interface IndustriesSectionProps {
+  data: IndustrySectionData
+}
 
-export function IndustriesSection() {
+// Icon mapping based on industry icon names from API
+const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+  Plant: Wheat,
+  Health: Heart,
+  Education: GraduationCap,
+  Women: Users,
+}
+
+export function IndustriesSection({ data }: Readonly<IndustriesSectionProps>) {
   return (
     <section className="py-16">
       <div className="container px-4">
         <div className="text-center mb-12">
-          <p className="text-primary font-semibold text-sm uppercase tracking-wide mb-2">Sectors</p>
-          <h2 className="text-3xl md:text-4xl font-bold">Industries We Serve</h2>
+          <p className="text-primary font-semibold text-sm uppercase tracking-wide mb-2">{data.tagline}</p>
+          <h2 className="text-3xl md:text-4xl font-bold">{data.title}</h2>
+          <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">{data.description}</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {industries.map((industry, index) => {
-            const IconComponent = industry.icon
+          {data.industries.map((industry, index) => {
+            const IconComponent = iconMap[industry.icon] || Wheat
             return (
-              <Card key={index} className="text-center border-0 shadow-sm hover:shadow-md transition-shadow">
+              <Card key={`industry-${industry.title.replace(/\s+/g, '-').toLowerCase()}-${index}`} className="text-center border-0 shadow-sm hover:shadow-md transition-shadow">
                 <CardHeader className="space-y-4">
                   <div className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center">
                     <IconComponent className="w-8 h-8 text-primary" />
                   </div>
                   <CardTitle className="text-lg font-bold">{industry.title}</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-2">
+                <CardContent className="space-y-4">
                   <p className="text-muted-foreground text-sm leading-relaxed">{industry.description}</p>
-                  <p className="text-xs text-primary font-medium">{industry.subtitle}</p>
+                  <Button asChild variant="link" size="sm" className="text-xs p-0 h-auto">
+                    <a href={industry.cta.href}>{industry.cta.label}</a>
+                  </Button>
                 </CardContent>
               </Card>
             )

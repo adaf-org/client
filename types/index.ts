@@ -151,8 +151,72 @@ export interface Language {
     localizations: string[]
   }
   
+  export interface AboutIntro {
+    tagline: string
+    title: string
+    description: string
+    cta_button: CTAButton
+    image: ImageAsset
+  }
+
+  export interface FocusAreaItem {
+    title: string
+    description: string
+    cta: CTAButton
+  }
+
+  export interface FocusArea {
+    home_areas: FocusAreaItem[]
+  }
+
+  export interface TestimonialItem {
+    author_name: string
+    author_role: string
+    author_location: string
+    avatar: ImageAsset | null
+    quote: string
+  }
+
+  export interface TestimonialSectionData {
+    tagline: string
+    title: string
+    testimonials: TestimonialItem[]
+  }
+
+  export interface IndustryItem {
+    icon: string
+    title: string
+    description: string
+    cta: CTAButton
+  }
+
+  export interface IndustrySectionData {
+    tagline: string
+    title: string
+    description: string
+    industries: IndustryItem[]
+  }
+
+  export interface InsightItem {
+    title: string
+    description: string
+    image: ImageAsset
+  }
+
+  export interface ExpertInsightSectionData {
+    title: string
+    description: string
+    cta_button: CTAButton
+    insights: InsightItem[]
+  }
+
   export interface HomeData {
     hero: Hero
+    about_intro: AboutIntro
+    focus_area: FocusArea
+    testimonial: TestimonialSectionData
+    industrie: IndustrySectionData
+    expert_insight: ExpertInsightSectionData
     localizations: string[]
   }
   

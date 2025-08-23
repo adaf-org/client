@@ -15,24 +15,9 @@ export default async function AboutPage({ params }: Readonly<AboutPageProps>) {
   }
 
   try {
-    const [languagesData, globalDataResponse, aboutDataResponse] = await Promise.all([
-      ApiService.getLocales(),
-      ApiService.getGlobalData(locale),
-      ApiService.getAboutData(locale),
-    ])
+    const aboutDataResponse = await ApiService.getAboutData(locale)
 
-    const supportedLanguages = languagesData.filter((lang) =>
-      Object.values(SupportedLocales).includes(lang.code as SupportedLocales),
-    )
-
-    return (
-      <About
-        globalData={globalDataResponse}
-        aboutData={aboutDataResponse}
-        languages={supportedLanguages}
-        currentLocale={locale}
-      />
-    )
+    return <About aboutData={aboutDataResponse} />
   } catch (error) {
     console.error("Failed to fetch about page data:", error)
     notFound()

@@ -1,6 +1,8 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { Poppins, Roboto_Mono } from "next/font/google"
+import { ApiService } from "@/actions"
+import { Footer, Navbar } from "@/components/global"
 import { AppProviders } from "@/providers"
 import { notFound } from "next/navigation"
 import { SupportedLocales } from "@/types"
@@ -110,6 +112,18 @@ export default async function RootLayout({
     notFound()
   }
 
+  const [globalData, languagesData] = await Promise.all([
+    ApiService.getGlobalData(locale),
+    ApiService.getLocales(),
+  ]).catch((error) => {
+    console.error("Failed to fetch global data:", error)
+    notFound()
+  })
+
+  const supportedLanguages = languagesData.filter((lang) =>
+    Object.values(SupportedLocales).includes(lang.code as SupportedLocales),
+  )
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -144,7 +158,15 @@ export default async function RootLayout({
       />
       <body className={`${poppins.variable} ${roboto_mono.variable} antialiased`}>
         <AppProviders>
-          {children}
+          <div className="min-h-screen flex flex-col">
+            <Navbar
+              header={globalData.header}
+              languages={supportedLanguages}
+              currentLocale={locale}
+            />
+            <main className="flex-1">{children}</main>
+            <Footer footer={globalData.footer} />
+          </div>
         </AppProviders>
       </body>
     </html>

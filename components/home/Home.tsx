@@ -1,27 +1,19 @@
-import { Navbar, Footer } from "@/components/global"
-import { TrustedPartnerSection, ServicesSection,TestimonialsSection,IndustriesSection, HeroSection, ExpertInsightsSection } from "@/components/home"
-import type { GlobalData, HomeData, Language } from "@/types"
+import { AboutIntroSection, FocusAreaSection, TestimonialsSection, IndustriesSection, HeroSection, ExpertInsightsSection } from "@/components/home"
+import type { HomeData } from "@/types"
 
 interface HomeProps {
-  globalData: GlobalData
   homeData: HomeData
-  languages: Language[]
-  currentLocale: string
 }
 
-export function Home({ globalData, homeData, languages, currentLocale }: Readonly<HomeProps>) {
+export function Home({ homeData }: Readonly<HomeProps>) {
   return (
-    <div className="min-h-screen flex flex-col">
-      <Navbar header={globalData.header} languages={languages} currentLocale={currentLocale} />
-      <main className="flex-1">
-        {homeData.hero && <HeroSection hero={homeData.hero} />}
-        <TrustedPartnerSection />
-        <ServicesSection />
-        <TestimonialsSection />
-        <IndustriesSection />
-        <ExpertInsightsSection />
-      </main>
-      <Footer footer={globalData.footer} />
-    </div>
+    <>
+      {homeData.hero && <HeroSection hero={homeData.hero} />}
+      {homeData.about_intro && <AboutIntroSection data={homeData.about_intro} />}
+      {homeData.focus_area && <FocusAreaSection data={homeData.focus_area} />}
+      {homeData.testimonial && <TestimonialsSection data={homeData.testimonial} />}
+      {homeData.industrie && <IndustriesSection data={homeData.industrie} />}
+      {homeData.expert_insight && <ExpertInsightsSection data={homeData.expert_insight} />}
+    </>
   )
 }

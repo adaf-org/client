@@ -5,7 +5,7 @@ interface CommitmentStatisticsSectionProps {
   statistics: CommitmentStatistics
 }
 
-export function CommitmentStatisticsSection({ statistics }: CommitmentStatisticsSectionProps) {
+export function CommitmentStatisticsSection({ statistics }: Readonly<CommitmentStatisticsSectionProps>) {
   return (
     <section className="py-20 bg-muted/50">
       <div className="container px-4 mx-auto">

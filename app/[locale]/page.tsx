@@ -16,24 +16,9 @@ export default async function HomePage({ params }: Readonly<HomePageProps>) {
   }
 
   try {
-    const [languagesData, globalDataResponse, homeDataResponse] = await Promise.all([
-      ApiService.getLocales(),
-      ApiService.getGlobalData(locale),
-      ApiService.getHomeData(locale),
-    ])
+    const homeDataResponse = await ApiService.getHomeData(locale)
 
-    const supportedLanguages = languagesData.filter((lang) =>
-      Object.values(SupportedLocales).includes(lang.code as SupportedLocales),
-    )
-
-    return (
-      <Home
-        globalData={globalDataResponse}
-        homeData={homeDataResponse}
-        languages={supportedLanguages}
-        currentLocale={locale}
-      />
-    )
+    return <Home homeData={homeDataResponse} />
   } catch (error) {
     console.error("Failed to fetch page data:", error)
     notFound()

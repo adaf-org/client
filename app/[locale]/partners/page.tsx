@@ -10,30 +10,14 @@ interface PartnersPageProps {
 export default async function PartnersPage({ params }: Readonly<PartnersPageProps>) {
   const { locale } = await params
 
-  // Validate locale
   if (!Object.values(SupportedLocales).includes(locale as SupportedLocales)) {
     notFound()
   }
 
   try {
-    const [languagesData, globalDataResponse, partnersDataResponse] = await Promise.all([
-      ApiService.getLocales(),
-      ApiService.getGlobalData(locale),
-      ApiService.getPartnersData(locale),
-    ])
+    const partnersDataResponse = await ApiService.getPartnersData(locale)
 
-    const supportedLanguages = languagesData.filter((lang) =>
-      Object.values(SupportedLocales).includes(lang.code as SupportedLocales),
-    )
-
-    return (
-      <Partners
-        globalData={globalDataResponse}
-        partnersData={partnersDataResponse}
-        languages={supportedLanguages}
-        currentLocale={locale}
-      />
-    )
+    return <Partners partnersData={partnersDataResponse} />
   } catch (error) {
     console.error("Failed to fetch partners page data:", error)
     notFound()
