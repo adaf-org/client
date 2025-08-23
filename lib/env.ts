@@ -1,7 +1,8 @@
 interface EnvConfig {
     STRAPI_API_URL: string
-    STRAPI_API_TOKEN?: string
     NODE_ENV: string
+    STRAPI_API_TOKEN?: string
+    CLIENT_URL?:string
 }
   
   function validateEnvVar(name: string, value: string | undefined): string {
@@ -24,7 +25,8 @@ interface EnvConfig {
   
   export const env: EnvConfig = {
     STRAPI_API_URL: validateEnvVar("NEXT_PUBLIC_STRAPI_API_URL", process.env.NEXT_PUBLIC_STRAPI_API_URL),
-    STRAPI_API_TOKEN: getOptionalEnvVar("STRAPI_API_TOKEN", process.env.STRAPI_API_TOKEN),
     NODE_ENV: process.env.NODE_ENV ?? "development",
+    STRAPI_API_TOKEN: getOptionalEnvVar("STRAPI_API_TOKEN", process.env.STRAPI_API_TOKEN),
+    CLIENT_URL: getOptionalEnvVar("CLIENT_URL", process.env.CLIENT_URL)
   }
   

@@ -5,6 +5,7 @@ import { AppProviders } from "@/providers"
 import { notFound } from "next/navigation"
 import { SupportedLocales } from "@/types"
 import "../globals.css"
+import { env } from "@/lib/env"
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -18,10 +19,76 @@ const roboto_mono = Roboto_Mono({
   weight: ["400"],
 })
 
+const defaultUrl = env.CLIENT_URL!
+
 export const metadata: Metadata = {
-  title: "ADAF - Appropriate Development for Africa Foundation",
+  alternates: {
+    canonical: "/",
+    languages: {
+      "en-US": "/en",
+      "fr-FR": "/fr",
+    },
+  },
+  metadataBase: new URL(defaultUrl),
+  title: {
+    default: "ADAF - Appropriate Development for Africa Foundation",
+    template: `%s | ADAF`,
+  },
   description:
     "Empowering African communities through sustainable development, inclusive finance, and grassroots innovation.",
+  keywords: [
+    "ADAF",
+    "microfinance",
+    "sustainable development",
+    "Africa",
+    "community empowerment",
+    "non-profit",
+    "financial inclusion",
+    "rural development",
+    "women empowerment",
+    "MUFFA",
+    "MC²",
+    "Cameroon",
+  ],
+  authors: [
+    {
+      name: "Vincent Youmssi",
+      url: "https://linkedin.com/in/mrvin100",
+    },
+    {
+      name: "Kengni Esther Provisaline",
+      url: "https://www.linkedin.com/in/esther-provisaline-kengne-8b54a729b/",
+    },
+  ],
+  creator: "Mr. Évariste Takam",
+  publisher: "ADAF Foundation",
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: "website",
+    url: "/",
+    title: "ADAF - Appropriate Development for Africa Foundation",
+    description:
+      "Empowering African communities through sustainable development, inclusive finance, and grassroots innovation.",
+    images: [
+      {
+        url: "https://res.cloudinary.com/daw6bzj8m/image/upload/v1755099530/Adaf_logo_19c3319273.png",
+        width: 1200,
+        height: 630,
+        alt: "ADAF Logo",
+      },
+    ],
+    siteName: "ADAF",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ADAF - Appropriate Development for Africa Foundation",
+    description:
+      "Empowering African communities through sustainable development, inclusive finance, and grassroots innovation.",
+    images: [
+      "https://res.cloudinary.com/daw6bzj8m/image/upload/v1755099530/Adaf_logo_19c3319273.png",
+    ],
+    creator: "@mrvin100",
+  },
 }
 
 interface RootLayoutProps {
@@ -39,13 +106,42 @@ export default async function RootLayout({
 }: Readonly<RootLayoutProps>) {
   const { locale } = await params
 
-  // Validate locale
   if (!Object.values(SupportedLocales).includes(locale as SupportedLocales)) {
     notFound()
   }
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "ADAF - Appropriate Development for Africa Foundation",
+    url: "https://www.adaf-amc2.com",
+    logo: "https://res.cloudinary.com/daw6bzj8m/image/upload/v1755099530/Adaf_logo_19c3319273.png",
+    foundingDate: "1992",
+    founders: [
+      {
+        "@type": "Person",
+        name: "Afriland First Bank",
+      },
+    ],
+    address: {
+      "@type": "PostalAddress",
+      addressCountry: "CM",
+    },
+    description:
+      "ADAF is a non-profit organization dedicated to microfinance and sustainable development, empowering African communities through training, financial access, and support for local entrepreneurship.",
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      email: "contact@adaf-amc2.com",
+    },
+  }
+
   return (
     <html lang={locale} suppressHydrationWarning>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <body className={`${poppins.variable} ${roboto_mono.variable} antialiased`}>
         <AppProviders>
           {children}
