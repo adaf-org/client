@@ -4,13 +4,11 @@ import { SupportedLocales } from "@/types"
 import { notFound } from "next/navigation"
 
 interface HomePageProps {
-  params: {
-    locale: string
-  }
+  params: Promise<{ locale: string }>
 }
 
 export default async function HomePage({ params }: Readonly<HomePageProps>) {
-  const { locale } = params
+  const { locale } = await params
 
   // Validate locale
   if (!Object.values(SupportedLocales).includes(locale as SupportedLocales)) {
@@ -47,7 +45,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: HomePageProps) {
-  const { locale } = params
+  const { locale } = await params
 
   const titles = {
     en: "ADAF - Empowering African Communities",

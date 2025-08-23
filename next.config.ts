@@ -5,11 +5,6 @@ const nextConfig: NextConfig = {
   images: {
     domains: ["res.cloudinary.com"],
   },
-  i18n: {
-    locales: ["en", "fr"],
-    defaultLocale: "en",
-    localeDetection: false,
-  },
 };
 
 export default nextConfig;

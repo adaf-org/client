@@ -2,7 +2,9 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Poppins, Roboto_Mono } from "next/font/google"
 import { AppProviders } from "@/providers"
-import "./globals.css"
+import { notFound } from "next/navigation"
+import { SupportedLocales } from "@/types"
+import "../globals.css"
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -22,13 +24,28 @@ export const metadata: Metadata = {
     "Empowering African communities through sustainable development, inclusive finance, and grassroots innovation.",
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
+interface RootLayoutProps {
   children: React.ReactNode
-}>) {
+  params: Promise<{ locale: string }>
+}
+
+export async function generateStaticParams() {
+  return [{ locale: "en" }, { locale: "fr" }]
+}
+
+export default async function RootLayout({
+  children,
+  params,
+}: Readonly<RootLayoutProps>) {
+  const { locale } = await params
+
+  // Validate locale
+  if (!Object.values(SupportedLocales).includes(locale as SupportedLocales)) {
+    notFound()
+  }
+
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
       <body className={`${poppins.variable} ${roboto_mono.variable} antialiased`}>
         <AppProviders>
           {children}
