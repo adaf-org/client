@@ -1,52 +1,18 @@
-import Image from "next/image"
-import { Badge } from "@/components/ui/badge"
 import { BlogPost } from "@/types"
+import Image from "next/image"
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
+import rehypeRaw from 'rehype-raw'
+import { Badge } from "@/components/ui/badge"
+import { SharePost } from "@/components/global"
+import { calculateReadingTime } from "@/lib/reading-time"
+import { Clock } from "lucide-react"
 
 interface BlogDetailProps {
   post: BlogPost
 }
 
 export function BlogDetail({ post }: Readonly<BlogDetailProps>) {
-  // Format the content with proper line breaks and styling
-  const formatContent = (content: string) => {
-    return content.split('\n').map((paragraph, index) => {
-      if (paragraph.trim() === '') return null
-      
-      // Handle quotes
-      if (paragraph.includes('❝') && paragraph.includes('❞')) {
-        return (
-          <blockquote key={index} className="border-l-4 border-primary pl-6 py-4 my-6 italic text-lg bg-muted/30 rounded-r-lg">
-            {paragraph.replace(/❝|❞/g, '')}
-          </blockquote>
-        )
-      }
-      
-      // Handle headers (lines that end with colon and are short)
-      if (paragraph.endsWith(':') && paragraph.length < 100) {
-        return (
-          <h3 key={index} className="text-xl font-semibold mt-8 mb-4 text-primary">
-            {paragraph}
-          </h3>
-        )
-      }
-      
-      // Handle bullet points
-      if (paragraph.trim().startsWith('•') || paragraph.trim().startsWith('-')) {
-        return (
-          <li key={index} className="ml-6 mb-2">
-            {paragraph.replace(/^[•-]\s*/, '')}
-          </li>
-        )
-      }
-      
-      // Regular paragraphs
-      return (
-        <p key={index} className="mb-4 leading-relaxed text-muted-foreground">
-          {paragraph}
-        </p>
-      )
-    }).filter(Boolean)
-  }
 
   return (
     <article className="py-16">
@@ -67,19 +33,29 @@ export function BlogDetail({ post }: Readonly<BlogDetailProps>) {
             </div>
             
             {/* Author info */}
-            <div className="flex items-center space-x-4 py-6 border-y border-border">
-              {post.author_image && (
-                <Image
-                  src={post.author_image.url}
-                  alt={post.author_image.alt ?? post.author_name}
-                  width={60}
-                  height={60}
-                  className="rounded-full object-cover"
-                />
-              )}
-              <div>
-                <p className="font-semibold text-lg">{post.author_name}</p>
-                <p className="text-muted-foreground">Author</p>
+            <div className="flex items-center justify-between py-6 border-y border-border">
+              <div className="flex items-center space-x-4">
+                {post.author_image && (
+                  <Image
+                    src={post.author_image.url}
+                    alt={post.author_image.alt ?? post.author_name}
+                    width={60}
+                    height={60}
+                    className="rounded-full object-cover"
+                  />
+                )}
+                <div>
+                  <p className="font-semibold text-lg">{post.author_name}</p>
+                  <p className="text-muted-foreground">Author</p>
+                </div>
+              </div>
+              
+              <div className="flex items-center space-x-4">
+                <div className="flex items-center space-x-2 text-muted-foreground">
+                  <Clock className="h-4 w-4" />
+                  <span className="text-sm">{calculateReadingTime(post.post_content)}</span>
+                </div>
+                <SharePost />
               </div>
             </div>
           </header>
@@ -98,9 +74,12 @@ export function BlogDetail({ post }: Readonly<BlogDetailProps>) {
 
           {/* Content */}
           <div className="prose prose-lg max-w-none">
-            <div className="space-y-4">
-              {formatContent(post.post_content)}
-            </div>
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              rehypePlugins={[rehypeRaw]}
+            >
+              {post.post_content}
+            </ReactMarkdown>
           </div>
         </div>
       </div>
