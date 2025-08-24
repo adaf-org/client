@@ -1,4 +1,4 @@
-import { ApiService } from "@/actions"
+import { getHomePageData } from "@/actions"
 import { Home } from "@/components/home"
 import { SupportedLocales } from "@/types"
 import { notFound } from "next/navigation"
@@ -10,17 +10,14 @@ interface HomePageProps {
 export default async function HomePage({ params }: Readonly<HomePageProps>) {
   const { locale } = await params
 
-  // Validate locale
   if (!Object.values(SupportedLocales).includes(locale as SupportedLocales)) {
     notFound()
   }
 
   try {
-    const homeDataResponse = await ApiService.getHomeData(locale)
-
-    return <Home homeData={homeDataResponse} />
-  } catch (error) {
-    console.error("Failed to fetch page data:", error)
+    const homeData = await getHomePageData(locale)
+    return <Home homeData={homeData} />
+  } catch {
     notFound()
   }
 }
@@ -43,7 +40,7 @@ export async function generateMetadata({ params }: HomePageProps) {
   }
 
   return {
-    title: titles[locale as keyof typeof titles] || titles.en,
-    description: descriptions[locale as keyof typeof descriptions] || descriptions.en,
+    title: titles[locale as keyof typeof titles] ?? titles.en,
+    description: descriptions[locale as keyof typeof descriptions] ?? descriptions.en,
   }
 }

@@ -1,7 +1,7 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { Poppins, Roboto_Mono } from "next/font/google"
-import { ApiService } from "@/actions"
+import { getGlobalPageData, getAvailableLocales } from "@/actions"
 import { Footer, Navbar } from "@/components/global"
 import { AppProviders } from "@/providers"
 import { notFound } from "next/navigation"
@@ -113,10 +113,9 @@ export default async function RootLayout({
   }
 
   const [globalData, languagesData] = await Promise.all([
-    ApiService.getGlobalData(locale),
-    ApiService.getLocales(),
-  ]).catch((error) => {
-    console.error("Failed to fetch global data:", error)
+    getGlobalPageData(locale),
+    getAvailableLocales(),
+  ]).catch(() => {
     notFound()
   })
 

@@ -1,4 +1,4 @@
-import { ApiService } from "@/actions"
+import { getPartnersPageData } from "@/actions"
 import { Partners } from "@/components/partners"
 import { SupportedLocales } from "@/types"
 import { notFound } from "next/navigation"
@@ -15,11 +15,9 @@ export default async function PartnersPage({ params }: Readonly<PartnersPageProp
   }
 
   try {
-    const partnersDataResponse = await ApiService.getPartnersData(locale)
-
-    return <Partners partnersData={partnersDataResponse} />
-  } catch (error) {
-    console.error("Failed to fetch partners page data:", error)
+    const partnersData = await getPartnersPageData(locale)
+    return <Partners partnersData={partnersData} />
+  } catch {
     notFound()
   }
 }
@@ -42,7 +40,7 @@ export async function generateMetadata({ params }: PartnersPageProps) {
   }
 
   return {
-    title: titles[locale as keyof typeof titles] || titles.en,
-    description: descriptions[locale as keyof typeof descriptions] || descriptions.en,
+    title: titles[locale as keyof typeof titles] ?? titles.en,
+    description: descriptions[locale as keyof typeof descriptions] ?? descriptions.en,
   }
 }

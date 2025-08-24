@@ -52,11 +52,12 @@ const client: AxiosInstance = axios.create({
 
 client.interceptors.request.use(
   (config) => {
-    console.log(`[API] ${config.method?.toUpperCase()} ${config.url}`)
+    if (env.NODE_ENV === 'development') {
+      console.log(`[API] ${config.method?.toUpperCase()} ${config.url}`)
+    }
     return config
   },
   (error: unknown) => {
-    console.error("[API] Request error:", error)
     const err = error instanceof Error ? error : new Error(String(error))
     return Promise.reject(err)
   },
@@ -64,13 +65,17 @@ client.interceptors.request.use(
 
 client.interceptors.response.use(
   (response: AxiosResponse) => {
-    console.log(`[API] ✓ ${response.config.method?.toUpperCase()} ${response.config.url} - ${response.status}`)
+    if (env.NODE_ENV === 'development') {
+      console.log(`[API] ✓ ${response.config.method?.toUpperCase()} ${response.config.url} - ${response.status}`)
+    }
     return response
   },
   (error: unknown) => {
-    const { status, message, method, url } = extractAxiosErrorInfo(error)
-    console.error(`[API] ✗ ${method} ${url} - ${status}: ${message}`)
-    return Promise.reject(new Error(`API Error (${status}): ${message}`))
+    if (env.NODE_ENV === 'development') {
+      const { status, message, method, url } = extractAxiosErrorInfo(error)
+      console.warn(`[API] ${method} ${url} - ${status}: ${message}`)
+    }
+    return Promise.reject(error)
   },
 )
 

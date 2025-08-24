@@ -9,68 +9,41 @@ import {
   SupportedLocales,
 } from "@/types"
 
-export class ApiService {
-  /**
-   * Get available locales/languages
-   */
-  static async getLocales(): Promise<Language[]> {
-    try {
-      return await apiCall.get<Language[]>(ApiEndpoints.LOCALES)
-    } catch (error) {
-      console.error("Failed to fetch locales:", error)
-      throw new Error("Unable to fetch available languages")
-    }
-  }
+/**
+ * Get available locales/languages
+ */
+export async function getAvailableLocales(): Promise<Language[]> {
+  return await apiCall.get<Language[]>(ApiEndpoints.LOCALES)
+}
 
-  /**
-   * Get global data (header, footer, etc.)
-   */
-  static async getGlobalData(locale: string = SupportedLocales.EN): Promise<GlobalData> {
-    try {
-      const url = `${ApiEndpoints.CLIENT_GLOBAL}?locale=${locale}`
-      return await apiCall.get<GlobalData>(url)
-    } catch (error) {
-      console.error(`Failed to fetch global data for locale ${locale}:`, error)
-      throw new Error(`Unable to fetch global data for ${locale}`)
-    }
-  }
+/**
+ * Get global data (header, footer, etc.)
+ */
+export async function getGlobalPageData(locale: string = SupportedLocales.EN): Promise<GlobalData> {
+  const url = `${ApiEndpoints.CLIENT_GLOBAL}?locale=${locale}`
+  return await apiCall.get<GlobalData>(url)
+}
 
-  /**
-   * Get home page data
-   */
-  static async getHomeData(locale: string = SupportedLocales.EN): Promise<HomeData> {
-    try {
-      const url = `${ApiEndpoints.CLIENT_HOME}?locale=${locale}`
-      return await apiCall.get<HomeData>(url)
-    } catch (error) {
-      console.error(`Failed to fetch home data for locale ${locale}:`, error)
-      throw new Error(`Unable to fetch home page data for ${locale}`)
-    }
-  }
+/**
+ * Get home page data
+ */
+export async function getHomePageData(locale: string = SupportedLocales.EN): Promise<HomeData> {
+  const url = `${ApiEndpoints.CLIENT_HOME}?locale=${locale}`
+  return await apiCall.get<HomeData>(url)
+}
 
-  /**
-   * Get about page data
-   */
-  static async getAboutData(locale: string = SupportedLocales.EN): Promise<AboutData> {
-    try {
-      const url = `${ApiEndpoints.CLIENT_ABOUT}?locale=${locale}`
-      return await apiCall.get<AboutData>(url)
-    } catch (error) {
-      console.error(`Failed to fetch about data for locale ${locale}:`, error)
-      throw new Error(`Unable to fetch about page data for ${locale}`)
-    }
-  }
+/**
+ * Get about page data
+ */
+export async function getAboutPageData(locale: string = SupportedLocales.EN): Promise<AboutData> {
+  const url = `${ApiEndpoints.CLIENT_ABOUT}?locale=${locale}`
+  return await apiCall.get<AboutData>(url)
+}
 
-  /**
-   * Get partners page data
-   */
-  static async getPartnersData(locale: string = SupportedLocales.EN): Promise<PartnersData> {
-    try {
-      const url = `${ApiEndpoints.CLIENT_PARTNER}?locale=${locale}`
-      return await apiCall.get<PartnersData>(url)
-    } catch (error) {
-      console.error(`Failed to fetch partners data for locale ${locale}:`, error)
-      throw new Error(`Unable to fetch partners page data for ${locale}`)
-    }
-  }
+/**
+ * Get partners page data
+ */
+export async function getPartnersPageData(locale: string = SupportedLocales.EN): Promise<PartnersData> {
+  const url = `${ApiEndpoints.CLIENT_PARTNER}?locale=${locale}`
+  return await apiCall.get<PartnersData>(url)
 }

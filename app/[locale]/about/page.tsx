@@ -1,4 +1,4 @@
-import { ApiService } from "@/actions"
+import { getAboutPageData } from "@/actions"
 import { About } from "@/components/about"
 import { SupportedLocales } from "@/types"
 import { notFound } from "next/navigation"
@@ -15,11 +15,9 @@ export default async function AboutPage({ params }: Readonly<AboutPageProps>) {
   }
 
   try {
-    const aboutDataResponse = await ApiService.getAboutData(locale)
-
-    return <About aboutData={aboutDataResponse} />
-  } catch (error) {
-    console.error("Failed to fetch about page data:", error)
+    const aboutData = await getAboutPageData(locale)
+    return <About aboutData={aboutData} />
+  } catch {
     notFound()
   }
 }
@@ -42,7 +40,7 @@ export async function generateMetadata({ params }: AboutPageProps) {
   }
 
   return {
-    title: titles[locale as keyof typeof titles] || titles.en,
-    description: descriptions[locale as keyof typeof descriptions] || descriptions.en,
+    title: titles[locale as keyof typeof titles] ?? titles.en,
+    description: descriptions[locale as keyof typeof descriptions] ?? descriptions.en,
   }
 }
