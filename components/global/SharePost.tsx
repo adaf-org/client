@@ -8,7 +8,7 @@ interface SharePostProps {
   className?: string
 }
 
-export function SharePost({ className = "" }: SharePostProps) {
+export function SharePost({ className = "" }: Readonly<SharePostProps>) {
   const [copied, setCopied] = useState(false)
 
   const copyToClipboard = async () => {
