@@ -210,31 +210,54 @@ export interface Language {
     insights: InsightItem[]
   }
 
-  export interface HomeData {
-    hero: Hero
-    about_intro: AboutIntro
-    focus_area: FocusArea
-    testimonial: TestimonialSectionData
-    industrie: IndustrySectionData
-    expert_insight: ExpertInsightSectionData
-    localizations: string[]
-  }
-  
-  export interface ApiResponse<T> {
-    data: T
-    meta?: unknown
-  }
-  
-  export enum SupportedLocales {
-    EN = "en",
-    FR = "fr",
-  }
-  
-  export enum ApiEndpoints {
-    LOCALES = "/api/i18n/locales",
-    CLIENT_GLOBAL = "/api/client-global/clean",
-    CLIENT_HOME = "/api/client-home/clean",
-    CLIENT_ABOUT = "/api/client-about/clean",
-    CLIENT_PARTNER = "/api/client-partner/clean",
-  }
+export interface HomeData {
+  hero: Hero
+  about_intro: AboutIntro
+  focus_area: FocusArea
+  testimonial: TestimonialSectionData
+  industrie: IndustrySectionData
+  expert_insight: ExpertInsightSectionData
+  localizations: string[]
+}
+
+export interface BlogPost {
+  id: number
+  title: string
+  description: string
+  tag: string
+  author_name: string
+  author_image: ImageAsset | null
+  post_image: ImageAsset | null
+  post_content: string
+}
+
+export interface BlogPostsSection {
+  title: string
+  description: string
+  posts: BlogPost[]
+}
+
+export interface BlogData {
+  posts: BlogPostsSection
+  localizations: string[]
+}
+
+export interface ApiResponse<T> {
+  data: T
+  meta?: unknown
+}
+
+export enum SupportedLocales {
+  EN = "en",
+  FR = "fr",
+}
+
+export enum ApiEndpoints {
+  LOCALES = "/api/i18n/locales",
+  CLIENT_GLOBAL = "/api/client-global/clean",
+  CLIENT_HOME = "/api/client-home/clean",
+  CLIENT_ABOUT = "/api/client-about/clean",
+  CLIENT_PARTNER = "/api/client-partner/clean",
+  CLIENT_BLOG = "/api/client-blog/clean",
+}
   
