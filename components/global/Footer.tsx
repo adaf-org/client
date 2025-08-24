@@ -1,30 +1,44 @@
 import Link from "next/link"
 import Image from "next/image"
-import { Facebook, Instagram, Linkedin, Phone, Mail, MapPin } from "lucide-react"
+import { Phone, Mail, MapPin } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import type { Footer as FooterType } from "@/types"
+import { PLACEHOLDER_IMAGE } from "@/lib/contants"
+import * as LucideIcons from "lucide-react"
 
 interface FooterProps {
   footer: FooterType
 }
 
-const socialIcons = {
-  Facebook: Facebook,
-  Instagram: Instagram,
-  LinkedIn: Linkedin,
+const getDynamicIcon = (iconName: string) => {
+  const normalizedName = iconName.charAt(0).toUpperCase() + iconName.slice(1).toLowerCase()
+  
+  if (normalizedName in LucideIcons) {
+    return (LucideIcons as unknown as Record<string, React.ComponentType>)[normalizedName]
+  }
+  
+  const lowerCaseName = iconName.toLowerCase()
+  const matchingIcon = Object.keys(LucideIcons).find(key => 
+    key.toLowerCase() === lowerCaseName && typeof (LucideIcons as Record<string, unknown>)[key] === 'function'
+  )
+  
+  if (matchingIcon) {
+    return (LucideIcons as unknown as Record<string, React.ComponentType>)[matchingIcon]
+  }
+  
+  return LucideIcons.X
 }
 
-export function Footer({ footer }: FooterProps) {
+export function Footer({ footer }: Readonly<FooterProps>) {
   return (
     <footer className="bg-background border-t">
-      {/* CTA Section */}
       {footer.cta && (
         <section className="relative bg-primary text-primary-foreground py-16 overflow-hidden">
           {footer.cta.background_image && (
             <div className="absolute inset-0 z-0">
               <Image
-                src={footer.cta.background_image.url || "/placeholder.svg"}
-                alt={footer.cta.background_image.alt || "Background"}
+                src={footer.cta.background_image.url ?? PLACEHOLDER_IMAGE}
+                alt={footer.cta.background_image.alt ?? "placeholder image"}
                 fill
                 className="object-cover opacity-20"
               />
@@ -34,14 +48,14 @@ export function Footer({ footer }: FooterProps) {
             <h2 className="text-3xl md:text-4xl font-bold mb-4">{footer.cta.title}</h2>
             <p className="text-lg md:text-xl mb-8 max-w-3xl mx-auto opacity-90">{footer.cta.description}</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button asChild variant="secondary" size="lg" className="bg-white text-primary hover:bg-gray-100">
+              <Button asChild variant="secondary" size="lg" className="bg-card text-primary hover:bg-none">
                 <Link href={footer.cta.primary_button.href}>{footer.cta.primary_button.label}</Link>
               </Button>
               <Button
                 asChild
                 variant="outline"
                 size="lg"
-                className="border-white text-white hover:bg-white hover:text-primary bg-transparent"
+                className="border-card text-card hover:bg-card hover:text-primary bg-transparent"
               >
                 <Link href={footer.cta.secondary_button.href}>{footer.cta.secondary_button.label}</Link>
               </Button>
@@ -50,10 +64,8 @@ export function Footer({ footer }: FooterProps) {
         </section>
       )}
 
-      {/* Main Footer */}
       <div className="container py-12 px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Brand Section */}
           <div className="lg:col-span-2">
             <h3 className="text-2xl font-bold text-primary mb-4">ADAF</h3>
             <p className="text-muted-foreground mb-6 max-w-md">
@@ -61,25 +73,25 @@ export function Footer({ footer }: FooterProps) {
               innovation.
             </p>
 
-            {/* Social Links */}
             <div className="flex space-x-4">
               {footer.social_links.map((social) => {
-                const IconComponent = socialIcons[social.platform as keyof typeof socialIcons]
-                return IconComponent ? (
+                const IconComponent = getDynamicIcon(social.icon ?? social.platform)
+                return (
                   <Link
                     key={social.platform}
                     href={social.url}
                     className="text-muted-foreground hover:text-primary transition-colors"
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     <IconComponent className="h-5 w-5" />
                     <span className="sr-only">{social.platform}</span>
                   </Link>
-                ) : null
+                )
               })}
             </div>
           </div>
 
-          {/* Quick Links */}
           <div>
             <h4 className="font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2">
@@ -93,7 +105,6 @@ export function Footer({ footer }: FooterProps) {
             </ul>
           </div>
 
-          {/* Contact Info */}
           <div>
             <h4 className="font-semibold mb-4">Contact Us</h4>
             <div className="space-y-3">
@@ -113,7 +124,6 @@ export function Footer({ footer }: FooterProps) {
           </div>
         </div>
 
-        {/* Copyright */}
         <div className="border-t mt-8 pt-8 text-center">
           <p className="text-sm text-muted-foreground">{footer.copyright_text}</p>
         </div>

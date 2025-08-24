@@ -2,20 +2,23 @@ import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import type { CTA } from "@/types"
+import { PLACEHOLDER_IMAGE } from "@/lib/contants"
 
 interface CTASectionProps {
   cta: CTA
   className?: string
 }
 
-export function CTASection({ cta, className = "" }: CTASectionProps) {
+export function CTASection({ cta, className = "" }: Readonly<CTASectionProps>) {
   return (
     <section className={`relative bg-primary text-primary-foreground py-16 overflow-hidden ${className}`}>
       {cta.background_image && (
         <div className="absolute inset-0 z-0">
           <Image
-            src={cta.background_image.url || "/placeholder.svg"}
-            alt={cta.background_image.alt || "Background"}
+            src={cta.background_image.url ?? PLACEHOLDER_IMAGE}
+            alt={cta.background_image.alt ?? "placeholder image"}
+            width={1920}
+            height={1080}
             fill
             className="object-cover opacity-20"
           />

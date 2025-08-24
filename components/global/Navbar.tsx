@@ -18,23 +18,12 @@ interface NavbarProps {
 
 export function Navbar({ header, languages, currentLocale }: Readonly<NavbarProps>) {
   const [isOpen, setIsOpen] = useState(false)
-
-  /**
-   * Generate localized href for navigation tabs
-   * @param href - The base href from navigation tab
-   * @returns Localized href with current locale
-   */
+  
   const getLocalizedHref = (href: string): string => {
     if (href === "#" || href === "/") return `/${currentLocale}`
     return href.startsWith("/") ? `/${currentLocale}${href}` : `/${currentLocale}/${href}`
   }
 
-  /**
-   * Render navigation tabs from global API data
-   * @param tabs - Navigation tabs from header data
-   * @param isMobile - Whether this is for mobile navigation
-   * @returns JSX elements for navigation tabs
-   */
   const renderNavigationTabs = (tabs: NavigationTab[], isMobile = false) => {
     return tabs.map((tab) => (
       <Link

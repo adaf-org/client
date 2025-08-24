@@ -214,7 +214,11 @@ export function BlogDetail({ post }: Readonly<BlogDetailProps>) {
                   <Clock className="h-4 w-4" />
                   <span className="text-sm">{calculateReadingTime(post.post_content)}</span>
                 </div>
-                <SharePost />
+                <SharePost 
+                  title="Share post"
+                  tooltipText="Share post link"
+                  successMessage="Post link copied!"
+                />
               </div>
             </div>
           </header>

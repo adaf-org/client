@@ -11,19 +11,16 @@ interface LanguageSwitcherProps {
   currentLocale: string
 }
 
-export function LanguageSwitcher({ languages, currentLocale }: LanguageSwitcherProps) {
+export function LanguageSwitcher({ languages, currentLocale }: Readonly<LanguageSwitcherProps>) {
   const router = useRouter()
   const pathname = usePathname()
 
   const handleLanguageChange = (locale: string) => {
     const segments = pathname.split("/").filter(Boolean)
 
-    // Remove current locale from path if it exists
     if (segments[0] === currentLocale) {
       segments.shift()
     }
-
-    // Construct new path with selected locale
     const newPath = `/${locale}${segments.length > 0 ? "/" + segments.join("/") : ""}`
     router.push(newPath)
   }
@@ -36,7 +33,7 @@ export function LanguageSwitcher({ languages, currentLocale }: LanguageSwitcherP
           <span className="sr-only">Switch language</span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
+      <DropdownMenuContent align="end" className="space-y-1">
         {languages.map((language) => (
           <DropdownMenuItem
             key={language.code}
