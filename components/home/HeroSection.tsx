@@ -13,7 +13,7 @@ export function HeroSection({ hero }: Readonly<HeroSectionProps>) {
   return (
     <section className="py-16 md:py-24 space-y-12">
       <Card className="border-0 shadow-none bg-transparent p-0">
-        <CardContent className="grid items-center justify-center md:text-center p-0 space-y-6">
+        <CardContent className="p-4 md:p-0 grid items-center justify-center md:text-center space-y-6">
           <TypographyH1 className="text-2xl md:text-3xl lg:text-5xl font-bold leading-tight">
             {hero.title.split("&").map((part, index) => (
               <span key={index}>
