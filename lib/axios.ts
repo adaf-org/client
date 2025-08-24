@@ -75,7 +75,7 @@ client.interceptors.response.use(
       const { status, message, method, url } = extractAxiosErrorInfo(error)
       console.warn(`[API] ${method} ${url} - ${status}: ${message}`)
     }
-    return Promise.reject(error)
+    return Promise.reject(error instanceof Error ? error : new Error(String(error)))
   },
 )
 

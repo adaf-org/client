@@ -5,7 +5,7 @@ import remarkGfm from 'remark-gfm'
 import rehypeRaw from 'rehype-raw'
 import { Badge } from "@/components/ui/badge"
 import { SharePost } from "@/components/global"
-import { calculateReadingTime } from "@/lib/reading-time"
+import { calculateReadingTime } from "@/lib/utils"
 import { Clock } from "lucide-react"
 import {
   TypographyH1,
