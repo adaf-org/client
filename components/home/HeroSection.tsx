@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { TypographyH1, TypographyLead } from "@/components/ui/typography"
 import type { Hero } from "@/types"
 import { PLACEHOLDER_IMAGE } from "@/lib/contants"
+import Link from "next/link"
 
 interface HeroSectionProps {
   hero: Hero
@@ -11,10 +12,10 @@ interface HeroSectionProps {
 
 export function HeroSection({ hero }: Readonly<HeroSectionProps>) {
   return (
-    <section className="py-16 md:py-24 space-y-12">
-      <Card className="border-0 shadow-none bg-transparent p-0">
+    <section className="py-16 md:py-24 pb-0 md:pb-0 space-y-12">
+      <Card className="border-0 shadow-none bg-transparent p-0 container mx-auto">
         <CardContent className="p-4 md:p-0 grid items-center justify-center md:text-center space-y-6">
-          <TypographyH1 className="text-2xl md:text-3xl lg:text-5xl font-bold leading-tight">
+          <TypographyH1 className="text-2xl md:text-3xl lg:text-5xl font-bold leading-tight w-full">
             {hero.title.split("&").map((part, index) => (
               <span key={index}>
                 {index > 0 && <span className="text-primary">&</span>}
@@ -25,11 +26,18 @@ export function HeroSection({ hero }: Readonly<HeroSectionProps>) {
           <TypographyLead className="text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
             {hero.description}
           </TypographyLead>
-          {hero.cta_button && (
-            <Button asChild size="lg" className="text-lg px-8 py-6">
-              <a href={hero.cta_button.href}>{hero.cta_button.label}</a>
+          <div className="flex items-center justify-center gap-4">
+          {hero.primary_button && (
+            <Button asChild size="lg" className="text-lg px-8 py-6" variant={"outline"}>
+              <Link href={hero.primary_button.href}>{hero.primary_button.label}</Link>
             </Button>
           )}
+          {hero.secondary_button && (
+            <Button asChild size="lg" className="text-lg px-8 py-6">
+              <Link href={hero.secondary_button.href}>{hero.secondary_button.label}</Link>
+            </Button>
+          )}
+          </div>
         </CardContent>
       </Card>
       <Card className="border-0 shadow-none bg-transparent p-0">

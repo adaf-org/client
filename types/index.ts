@@ -140,7 +140,8 @@ export interface Language {
   export interface Hero {
     title: string
     description: string
-    cta_button?: CTAButton
+    primary_button?: CTAButton
+    secondary_button?: CTAButton
     image: ImageAsset
   }
   

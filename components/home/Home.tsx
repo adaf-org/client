@@ -6,6 +6,8 @@ interface HomeProps {
 }
 
 export function Home({ homeData }: Readonly<HomeProps>) {
+  // console.log("about_intro", homeData.about_intro);
+  
   return (
     <>
       {homeData.hero && <HeroSection hero={homeData.hero} />}
