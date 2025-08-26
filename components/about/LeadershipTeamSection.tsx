@@ -1,47 +1,67 @@
 import Image from "next/image"
-import { Card, CardContent } from "@/components/ui/card"
+import Link from "next/link"
 import type { LeadershipTeam } from "@/types"
+import { TypographyH2, TypographyLead, TypographyH3 } from "@/components/ui/typography"
+import { PLACEHOLDER_IMAGE } from "@/lib/contants"
 
 interface LeadershipTeamSectionProps {
   team: LeadershipTeam
 }
 
-export function LeadershipTeamSection({ team }: LeadershipTeamSectionProps) {
+export function LeadershipTeamSection({ team }: Readonly<LeadershipTeamSectionProps>) {
   return (
-    <section className="py-20">
-      <div className="container px-4 mx-auto">
-        <div className="text-center space-y-4 mb-16">
-          <h2 className="text-3xl lg:text-4xl font-bold">
-            {team.title}
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            {team.description}
-          </p>
+    <section className="bg-gray-50 py-16 md:py-32 dark:bg-transparent">
+      <div className="mx-auto max-w-5xl border-t px-6">
+        <span className="text-caption -ml-6 -mt-3.5 block w-max bg-gray-50 px-6 dark:bg-gray-950">Team</span>
+
+        <div className="mt-12 gap-4 sm:grid sm:grid-cols-2 md:mt-24">
+          <div className="sm:w-2/5">
+            <TypographyH2 className="border-0 p-0 text-3xl font-bold sm:text-4xl">
+              {team.title ?? "Our dream team"}
+            </TypographyH2>
+          </div>
+          <div className="mt-6 sm:mt-0">
+            {team.description && (
+              <TypographyLead className="mt-0">
+                {team.description}
+              </TypographyLead>
+            )}
+          </div>
         </div>
-        
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {team.members.map((member, index) => (
-            <Card key={index} className="text-center">
-              <CardContent className="p-8">
-                {member.image && (
-                  <div className="relative w-24 h-24 mx-auto mb-4">
-                    <Image
-                      src={member.image.url}
-                      alt={member.image.alt || member.name}
-                      fill
-                      className="object-cover rounded-full"
-                    />
+
+        <div className="mt-12 md:mt-24">
+          <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {team.members.map((member, index) => (
+              <div key={index} className="group overflow-hidden">
+                <Image
+                  className="h-96 w-full rounded-md object-cover object-top grayscale transition-all duration-500 hover:grayscale-0 group-hover:h-[22.5rem] group-hover:rounded-xl"
+                  src={member.image?.url ?? PLACEHOLDER_IMAGE}
+                  alt={member.image?.alt || member.name}
+                  width={826}
+                  height={1239}
+                />
+                <div className="px-2 pt-2 sm:pb-0 sm:pt-4">
+                  <div className="flex justify-between">
+                    <TypographyH3 className="m-0 text-base font-medium transition-all duration-500 group-hover:tracking-wider">
+                      {member.name}
+                    </TypographyH3>
+                    <span className="text-xs">_{String(index + 1).padStart(2, "0")}</span>
                   </div>
-                )}
-                <h3 className="text-xl font-semibold mb-2">
-                  {member.name}
-                </h3>
-                <p className="text-muted-foreground">
-                  {member.position}
-                </p>
-              </CardContent>
-            </Card>
-          ))}
+                  <div className="mt-1 flex items-center justify-between">
+                    <span className="text-muted-foreground inline-block translate-y-6 text-sm opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                      {member.position}
+                    </span>
+                    <Link
+                      href="#"
+                      className="group-hover:text-primary inline-block translate-y-8 text-sm tracking-wide opacity-0 transition-all duration-500 hover:underline group-hover:translate-y-0 group-hover:opacity-100"
+                    >
+                      Linktree
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

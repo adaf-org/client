@@ -1,13 +1,13 @@
 import Image from "next/image"
-import { Card, CardContent } from "@/components/ui/card"
 import { CheckCircle } from "lucide-react"
 import type { WhyChooseUs } from "@/types"
+import { PLACEHOLDER_IMAGE } from "@/lib/contants"
 
 interface WhyChooseUsSectionProps {
   whyChooseUs: WhyChooseUs
 }
 
-export function WhyChooseUsSection({ whyChooseUs }: WhyChooseUsSectionProps) {
+export function WhyChooseUsSection({ whyChooseUs }: Readonly<WhyChooseUsSectionProps>) {
   return (
     <section className="py-20 bg-muted/50">
       <div className="container px-4 mx-auto">
@@ -21,34 +21,31 @@ export function WhyChooseUsSection({ whyChooseUs }: WhyChooseUsSectionProps) {
                 {whyChooseUs.description}
               </p>
             </div>
-            
-            <div className="space-y-4">
-              {whyChooseUs.benefits.map((benefit, index) => (
-                <Card key={index}>
-                  <CardContent className="p-6">
-                    <div className="flex items-start space-x-4">
-                      <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
-                      <div>
-                        <h3 className="font-semibold mb-2">
-                          {benefit.title}
-                        </h3>
-                        {benefit.description && (
-                          <p className="text-muted-foreground">
-                            {benefit.description}
-                          </p>
-                        )}
+                <div className="mx-auto max-w-xl">
+              <div className="bg-card ring-muted w-full rounded-2xl border px-4 py-2 shadow-sm ring-4 dark:ring-0 md:px-8 md:py-3">
+                {whyChooseUs.benefits.map((benefit, index) => (
+                  <details key={index} className="border-b border-dashed last:border-b-0 group">
+                    <summary className="cursor-pointer list-none py-4 text-base hover:no-underline flex items-start gap-3">
+                      <CheckCircle className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span className="font-medium transition-all duration-300 group-open:tracking-wide">
+                        {benefit.title}
+                      </span>
+                    </summary>
+                    {benefit.description && (
+                      <div className="pb-5 pl-8 pr-1 text-base text-muted-foreground">
+                        {benefit.description}
                       </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
+                    )}
+                  </details>
+                ))}
+              </div>
             </div>
           </div>
           
           <div className="relative">
             <div className="aspect-[4/3] rounded-2xl overflow-hidden">
               <Image
-                src={whyChooseUs.image.url}
+                src={whyChooseUs.image.url ?? PLACEHOLDER_IMAGE}
                 alt={whyChooseUs.image.alt || "Why choose us"}
                 fill
                 className="object-cover"
