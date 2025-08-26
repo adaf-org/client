@@ -11,7 +11,7 @@ interface BlogCardProps {
 
 export function BlogCard({ post, locale = "en" }: Readonly<BlogCardProps>) {
   return (
-    <Card className="overflow-hidden hover:shadow-lg transition-shadow duration-300 group">
+    <Card className="overflow-hidden hover:shadow-lg transition-shadow duration-300 group p-0">
       <Link href={`/${locale}/blog/${post.id}`}>
         <div className="relative h-48 overflow-hidden">
           {post.post_image && (
@@ -28,31 +28,12 @@ export function BlogCard({ post, locale = "en" }: Readonly<BlogCardProps>) {
             </Badge>
           </div>
         </div>
-        <CardHeader className="space-y-3">
-          <CardTitle className="text-xl leading-tight group-hover:text-primary transition-colors">
+        <div className="space-y-3 px-2 py-4">
+          <p className="text-[.625rem] text-muted-foreground flex items-center justify-between"><span>{post.author_name}</span> <span>july 10, 2025</span></p>
+          <h3 className="text-base text-foreground text-center leading-tight group-hover:text-primary transition-colors">
             {post.title}
-          </CardTitle>
-          <CardDescription className="line-clamp-3 leading-relaxed">
-            {post.description}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="flex items-center space-x-3">
-            {post.author_image && (
-              <Image
-                src={post.author_image.url}
-                alt={post.author_image.alt ?? post.author_name}
-                width={40}
-                height={40}
-                className="rounded-full object-cover"
-              />
-            )}
-            <div>
-              <p className="font-medium text-sm">{post.author_name}</p>
-              <p className="text-xs text-muted-foreground">Author</p>
-            </div>
-          </div>
-        </CardContent>
+          </h3>
+        </div>
       </Link>
     </Card>
   )
