@@ -6,7 +6,7 @@ interface BrandSectionProps {
   brand: BrandSection
 }
 
-export function BrandSection({ brand }: BrandSectionProps) {
+export function BrandSection({ brand }: Readonly<BrandSectionProps>) {
   return (
     <section className="py-20 bg-muted/50">
       <div className="container px-4 mx-auto">
