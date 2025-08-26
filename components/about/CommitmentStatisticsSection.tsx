@@ -1,4 +1,3 @@
-import { Card, CardContent } from "@/components/ui/card"
 import type { CommitmentStatistics } from "@/types"
 
 interface CommitmentStatisticsSectionProps {
@@ -7,29 +6,21 @@ interface CommitmentStatisticsSectionProps {
 
 export function CommitmentStatisticsSection({ statistics }: Readonly<CommitmentStatisticsSectionProps>) {
   return (
-    <section className="py-20 bg-muted/50">
-      <div className="container px-4 mx-auto">
-        <div className="text-center space-y-4 mb-16">
-          <h2 className="text-3xl lg:text-4xl font-bold">
-            {statistics.title}
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            {statistics.description}
-          </p>
+    <section className="py-12 md:py-20">
+      <div className="mx-auto max-w-5xl space-y-8 px-6 md:space-y-16">
+        <div className="relative z-10 mx-auto max-w-3xl space-y-6 text-center">
+          <h2 className="text-4xl font-semibold lg:text-5xl">{statistics.title}</h2>
+          {statistics.description && (
+            <p className="text-muted-foreground">{statistics.description}</p>
+          )}
         </div>
-        
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+        <div className="grid gap-0.5 *:text-center sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {statistics.statistics.map((stat, index) => (
-            <Card key={index} className="text-center">
-              <CardContent className="p-8">
-                <div className="text-4xl lg:text-5xl font-bold text-primary mb-2">
-                  {stat.value}
-                </div>
-                <div className="text-lg font-medium text-muted-foreground">
-                  {stat.label}
-                </div>
-              </CardContent>
-            </Card>
+            <div key={index} className="rounded-md space-y-4 border py-12 first:md:col-span-2 first:lg:col-span-1 last:md:col-span-2 last:lg:col-span-1">
+              <div className="text-5xl font-bold">{stat.value}</div>
+              <p>{stat.label}</p>
+            </div>
           ))}
         </div>
       </div>
