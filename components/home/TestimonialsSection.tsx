@@ -1,47 +1,41 @@
-import { Card, CardContent } from "@/components/ui/card"
-import { Quote } from "lucide-react"
-import Image from "next/image"
+"use client"
+
 import { TestimonialSectionData } from "@/types"
+import { Badge } from "@/components/ui/badge"
+import { InfiniteMovingCards } from "@/components/ui/infinite-moving-cards"
+import { TypographyH2 } from "@/components/ui/typography"
 
 interface TestimonialsSectionProps {
   data: TestimonialSectionData
 }
 
 export function TestimonialsSection({ data }: Readonly<TestimonialsSectionProps>) {
+  const transformedTestimonials = data.testimonials.map((testimonial) => ({
+    quote: testimonial.quote,
+    name: testimonial.author_name,
+    title: `${testimonial.author_role} • ${testimonial.author_location}`,
+  }))
+
   return (
-    <section className="py-16 bg-muted/30">
-      <div className="container px-4">
-        <div className="text-center mb-12">
-          <p className="text-primary font-semibold text-sm uppercase tracking-wide mb-2">{data.tagline}</p>
-          <h2 className="text-3xl md:text-4xl font-bold">{data.title}</h2>
+    <section className="py-20 bg-background">
+      <div className="px-4">
+        <div className="text-center mb-16">
+          <Badge variant="secondary" className="bg-primary/10 text-primary hover:bg-primary/20 text-sm font-semibold uppercase tracking-wide mb-4">
+            {data.tagline}
+          </Badge>
+          <TypographyH2 className="text-4xl md:text-5xl font-bold mb-6 border-0 pb-0">
+            {data.title}
+          </TypographyH2>
         </div>
-        <div className="max-w-4xl mx-auto">
-          {data.testimonials.map((testimonial, index) => (
-            <Card key={`testimonial-${testimonial.author_name}-${index}`} className="border-0 shadow-lg">
-              <CardContent className="p-8 text-center">
-                <Quote className="w-12 h-12 text-primary mx-auto mb-6" />
-                <blockquote className="text-lg md:text-xl italic text-muted-foreground mb-6 leading-relaxed">
-                  &ldquo;{testimonial.quote}&dquo;
-                </blockquote>
-                <div className="flex items-center justify-center space-x-4">
-                  {testimonial.avatar && (
-                    <Image
-                      src={testimonial.avatar.url}
-                      alt={testimonial.avatar.alt ?? testimonial.author_name}
-                      width={60}
-                      height={60}
-                      className="rounded-full object-cover"
-                    />
-                  )}
-                  <div className="space-y-1 text-left">
-                    <p className="font-semibold">{testimonial.author_name}</p>
-                    <p className="text-sm text-muted-foreground">{testimonial.author_role}</p>
-                    <p className="text-sm text-muted-foreground">{testimonial.author_location}</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+        
+        <div className="min-h-[12rem] rounded-md flex flex-col antialiased items-center justify-center relative overflow-hidden">
+          <InfiniteMovingCards
+            items={transformedTestimonials}
+            direction="right"
+            speed="slow"
+            pauseOnHover={true}
+            className="w-full"
+          />
         </div>
       </div>
     </section>

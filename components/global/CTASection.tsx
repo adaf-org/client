@@ -17,14 +17,12 @@ export function CTASection({ cta, className = "" }: Readonly<CTASectionProps>) {
           <Image
             src={cta.background_image.url ?? PLACEHOLDER_IMAGE}
             alt={cta.background_image.alt ?? "placeholder image"}
-            width={1920}
-            height={1080}
             fill
             className="object-cover opacity-20"
           />
         </div>
       )}
-      <div className="container relative z-10 text-center px-4">
+      <div className="mx-auto container relative z-10 text-center px-4">
         <h2 className="text-3xl md:text-4xl font-bold mb-4">{cta.title}</h2>
         <p className="text-lg md:text-xl mb-8 max-w-3xl mx-auto opacity-90">{cta.description}</p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">

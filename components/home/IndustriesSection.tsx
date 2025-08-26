@@ -1,13 +1,15 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Wheat, Heart, GraduationCap, Users } from "lucide-react"
 import { IndustrySectionData } from "@/types"
+import { Badge } from "../ui/badge"
+import { GlowingEffect } from "../ui/glowing-effect"
+import { TypographyH2, TypographyP, TypographyLarge, TypographyMuted } from "@/components/ui/typography"
+import Link from "next/link"
 
 interface IndustriesSectionProps {
   data: IndustrySectionData
 }
 
-// Icon mapping based on industry icon names from API
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Plant: Wheat,
   Health: Heart,
@@ -17,35 +19,56 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 
 export function IndustriesSection({ data }: Readonly<IndustriesSectionProps>) {
   return (
-    <section className="py-16">
-      <div className="container px-4">
-        <div className="text-center mb-12">
-          <p className="text-primary font-semibold text-sm uppercase tracking-wide mb-2">{data.tagline}</p>
-          <h2 className="text-3xl md:text-4xl font-bold">{data.title}</h2>
-          <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">{data.description}</p>
+    <div className="min-h-screen flex justify-center items-center py-12 px-6">
+      <div>
+        <div className="text-center mb-8 sm:mb-14">
+          <Badge variant="secondary" className="bg-primary/10 text-primary hover:bg-primary/20 text-sm font-semibold uppercase tracking-wide mb-4">
+            {data.tagline}
+          </Badge>
+          <TypographyH2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-6 border-0 pb-0">
+            {data.title}
+          </TypographyH2>
+          <TypographyP className="text-muted-foreground text-lg max-w-3xl mx-auto [&:not(:first-child)]:mt-0">{data.description}</TypographyP>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {data.industries.map((industry, index) => {
-            const IconComponent = iconMap[industry.icon] || Wheat
-            return (
-              <Card key={`industry-${industry.title.replace(/\s+/g, '-').toLowerCase()}-${index}`} className="text-center border-0 shadow-sm hover:shadow-md transition-shadow">
-                <CardHeader className="space-y-4">
-                  <div className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center">
-                    <IconComponent className="w-8 h-8 text-primary" />
+        
+        <div className="w-full max-w-screen-xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-1">
+            {data.industries.map((industry, index) => {
+              const IconComponent = iconMap[industry.icon] ?? Wheat
+              return (
+                <div
+                  key={`industry-${industry.title.replace(/\s+/g, '-').toLowerCase()}-${index}`}
+                  className="text-center relative flex flex-col gap-2 bg-background border border-border px-6 py-8 hover:bg-muted/30 transition-colors duration-300"
+                >
+                  <GlowingEffect
+                    disabled={false}
+                    proximity={50}
+                    spread={25}
+                    blur={1}
+                    borderWidth={1}
+                    movementDuration={1.2}
+                    className="opacity-80"
+                  />
+                  <div className="mx-auto w-12 h-12 bg-primary/10 text-primary-foreground rounded-[.5rem] flex items-center justify-center">
+                    <IconComponent className="w-6 h-6 text-primary" />
                   </div>
-                  <CardTitle className="text-lg font-bold">{industry.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <p className="text-muted-foreground text-sm leading-relaxed">{industry.description}</p>
-                  <Button asChild variant="link" size="sm" className="text-xs p-0 h-auto">
-                    <a href={industry.cta.href}>{industry.cta.label}</a>
+                  <TypographyLarge className="text-lg font-semibold">{industry.title}</TypographyLarge>
+                  <TypographyMuted className="mt-auto text-center max-w-md mx-auto [&:not(:first-child)]:mt-0">
+                    {industry.description}
+                  </TypographyMuted>
+                  <Button 
+                      asChild 
+                      variant="link" 
+                      className="text-sm text-primary hover:text-primary/80 p-0 font-normal w-auto"
+                      >
+                        <Link href={industry.cta.href}>{industry.cta.label}</Link>
                   </Button>
-                </CardContent>
-              </Card>
-            )
-          })}
+                </div>
+              )
+            })}
+          </div>
         </div>
       </div>
-    </section>
+    </div>
   )
 }

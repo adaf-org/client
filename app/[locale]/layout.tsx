@@ -159,7 +159,8 @@ export default async function RootLayout({
       </head>
       <body className={`${poppins.variable} ${roboto_mono.variable} antialiased`}>
         <AppProviders>
-          <div className="min-h-screen container mx-auto">
+          {/* <div className="min-h-screen container mx-auto"> */}
+          <div className="">
             <Navbar
               header={globalData.header}
               languages={supportedLanguages}

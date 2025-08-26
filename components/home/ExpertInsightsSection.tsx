@@ -1,7 +1,8 @@
-import Image from "next/image"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { ExpertInsightSectionData } from "@/types"
+import { TypographyH2, TypographyP, TypographyH3 } from "@/components/ui/typography"
+import { EvervaultCard, Icon } from "@/components/ui/evervault-card"
+import Link from "next/link"
 
 interface ExpertInsightsSectionProps {
   data: ExpertInsightSectionData
@@ -10,36 +11,35 @@ interface ExpertInsightsSectionProps {
 export function ExpertInsightsSection({ data }: Readonly<ExpertInsightsSectionProps>) {
   return (
     <section className="py-16 bg-muted/30">
-      <div className="container px-4">
+      <div className="px-4">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-4">
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-2">{data.title}</h2>
-            <p className="text-muted-foreground">
+            <TypographyH2 className="text-3xl md:text-4xl font-bold mb-2 border-0 pb-0">{data.title}</TypographyH2>
+            <TypographyP className="text-muted-foreground [&:not(:first-child)]:mt-0">
               {data.description}
-            </p>
+            </TypographyP>
           </div>
-          <Button asChild variant="outline">
-            <a href={data.cta_button.href}>{data.cta_button.label}</a>
+          <Button asChild variant="outline" className="rounded-none">
+            <Link href={data.cta_button.href}>{data.cta_button.label}</Link>
           </Button>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 auto-rows-fr">
           {data.insights.map((insight, index) => (
-            <Card key={`insight-${insight.title.replace(/\s+/g, '-').toLowerCase()}-${index}`} className="overflow-hidden hover:shadow-lg transition-shadow">
-              <div className="relative h-48">
-                <Image 
-                  src={insight.image.url} 
-                  alt={insight.image.alt ?? insight.title} 
-                  fill 
-                  className="object-cover" 
-                />
-              </div>
-              <CardHeader className="space-y-2">
-                <CardTitle className="text-xl leading-tight">{insight.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="leading-relaxed">{insight.description}</CardDescription>
-              </CardContent>
-            </Card>
+            <div 
+              key={`insight-${insight.title.replace(/\s+/g, '-').toLowerCase()}-${index}`}
+              className="h-[16.5rem] md:h-[20rem] border border-black/[0.2] dark:border-white/[0.2] flex flex-col items-start gap-4 w-full mx-auto p-4 relative last:md:col-span-2 last:lg:col-span-1"
+            >
+              <Icon className="absolute h-6 w-6 -top-3 -left-3 dark:text-white text-black" />
+              <Icon className="absolute h-6 w-6 -bottom-3 -left-3 dark:text-white text-black" />
+              <Icon className="absolute h-6 w-6 -top-3 -right-3 dark:text-white text-black" />
+              <Icon className="absolute h-6 w-6 -bottom-3 -right-3 dark:text-white text-black" />
+              
+              <EvervaultCard className="text-xs w-full h-[10rem] md:h-[13rem]" text={insight.title} contentClassName="h-auto w-auto mx-4" />
+              
+              <TypographyH3 className="dark:text-white text-black text-sm font-light w-full">
+                  {insight.description}
+              </TypographyH3>
+            </div>
           ))}
         </div>
       </div>
