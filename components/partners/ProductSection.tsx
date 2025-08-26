@@ -50,10 +50,10 @@ export function ProductSection({ product }: Readonly<ProductSectionProps>) {
   }))
 
   return (
-    <section className="py-20">
-      <div className="container px-4 mx-auto">
-        <div className="h-[20rem] md:h-[25rem] [perspective:1000px] relative b flex flex-col max-w-5xl mx-auto w-full  items-start justify-start my-20">
-          <Tabs tabs={tabs} containerClassName="" contentClassName="bg-muted group hover:shadow-lg transition-shadow " />
+    <section className="">
+      <div className="container px-4 pb-24 mx-auto border-t-1 border-accent">
+        <div className="h-[25rem] [perspective:1000px] relative b flex flex-col max-w-5xl mx-auto w-full  items-start justify-start my-12">
+          <Tabs tabs={tabs} contentClassName="bg-muted group hover:shadow-lg transition-shadow mt-16" />
         </div>
       </div>
     </section>
