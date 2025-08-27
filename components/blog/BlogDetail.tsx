@@ -1,3 +1,5 @@
+"use client"
+
 import { BlogPost } from "@/types"
 import Image from "next/image"
 import ReactMarkdown, { Components } from 'react-markdown'
@@ -6,7 +8,7 @@ import rehypeRaw from 'rehype-raw'
 import { Badge } from "@/components/ui/badge"
 import { SharePost } from "@/components/global"
 import { calculateReadingTime } from "@/lib/utils"
-import { Clock } from "lucide-react"
+import { ChevronLeft, Clock } from "lucide-react"
 import {
   TypographyH1,
   TypographyH2,
@@ -24,12 +26,16 @@ import {
   TypographyTableCell,
 } from "@/components/ui/typography"
 import Link from "next/link"
+import { Button } from "../ui/button"
+import { useRouter } from "next/navigation"
+import { BlogRecommendations } from "./BlogRecommendations"
 
 interface BlogDetailProps {
   post: BlogPost
+  allPosts?: BlogPost[]
+  locale?: string
 }
 
-// shadcn Typography components for enhanced markdown rendering
 const markdownComponents: Components = {
     h1: ({ children }) => (
       <TypographyH1 className="mt-12 mb-6">
@@ -172,18 +178,24 @@ const markdownComponents: Components = {
     ),
 };
 
-export function BlogDetail({ post }: Readonly<BlogDetailProps>) {
+export function BlogDetail({ post, allPosts = [], locale = "en" }: Readonly<BlogDetailProps>) {
+  const router = useRouter()
   return (
     <article className="py-16">
       <div className="container px-4 mx-auto">
         <div className="max-w-4xl mx-auto">
-          {/* Header */}
           <header className="mb-12">
             <div className="mb-6">
-              <Badge variant="secondary" className="mb-4">
+              <div className="flex justify-between items-end gap-4 mb-4">
+              <Badge variant="secondary" className="">
                 {post.tag}
               </Badge>
-              <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-6">
+              <Button variant={'outline'} size={'sm'} onClick={() => router.back()} className="cursor-pointer">
+                <ChevronLeft className="mr-1 h-4 w-4" />
+                Back
+              </Button>
+              </div>
+              <h1 className="text-3xl md:text-4xl font-bold leading-tight mb-6">
                 {post.title}
               </h1>
               <p className="text-xl text-muted-foreground leading-relaxed">
@@ -191,7 +203,6 @@ export function BlogDetail({ post }: Readonly<BlogDetailProps>) {
               </p>
             </div>
             
-            {/* Author info */}
             <div className="flex items-center justify-between py-6 border-y border-border">
               <div className="flex items-center space-x-4">
                 {post.author_image && (
@@ -223,7 +234,6 @@ export function BlogDetail({ post }: Readonly<BlogDetailProps>) {
             </div>
           </header>
 
-          {/* Featured image */}
           {post.post_image && (
             <div className="relative h-96 md:h-[500px] mb-12 rounded-lg overflow-hidden">
               <Image
@@ -235,7 +245,6 @@ export function BlogDetail({ post }: Readonly<BlogDetailProps>) {
             </div>
           )}
 
-          {/* Content */}
           <div className="prose prose-lg max-w-none prose-headings:font-semibold prose-headings:text-foreground prose-p:text-foreground prose-p:leading-relaxed prose-strong:text-foreground prose-a:text-primary prose-blockquote:border-primary prose-blockquote:bg-muted/30 prose-code:bg-muted prose-code:text-primary prose-pre:bg-muted prose-pre:border">
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
@@ -245,6 +254,16 @@ export function BlogDetail({ post }: Readonly<BlogDetailProps>) {
               {post.post_content}
             </ReactMarkdown>
           </div>
+          
+          {allPosts.length > 0 && (
+            <BlogRecommendations
+              currentPost={post}
+              allPosts={allPosts}
+              locale={locale}
+              maxRecommendations={3}
+              preferTagBased={true}
+            />
+          )}
         </div>
       </div>
     </article>

@@ -1,7 +1,7 @@
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { BlogDetail } from "@/components/blog"
-import { getBlogPost, getAllBlogPostIds } from "@/actions"
+import { getBlogPost, getAllBlogPostIds, getBlogData } from "@/actions"
 import { SupportedLocales } from "@/types"
 
 interface BlogDetailPageProps {
@@ -85,8 +85,20 @@ export default async function BlogDetailPage({ params }: Readonly<BlogDetailPage
   }
 
   try {
-    const post = await getBlogPost(postId, locale as SupportedLocales)
-    return <BlogDetail post={post} />
+    const [post, blogData] = await Promise.all([
+      getBlogPost(postId, locale as SupportedLocales),
+      getBlogData(locale as SupportedLocales)
+    ])
+    
+    const allPosts = blogData?.posts?.posts || []
+    
+    return (
+      <BlogDetail 
+        post={post} 
+        allPosts={allPosts}
+        locale={locale}
+      />
+    )
   } catch {
     notFound()
   }

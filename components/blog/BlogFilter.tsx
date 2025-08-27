@@ -1,6 +1,6 @@
 "use client"
 import { useForm } from "react-hook-form"
-import { BlogPost } from "@/types"
+import { BlogPost, BlogFilterOptions } from "@/types"
 import {
   Form,
   FormControl,
@@ -11,7 +11,6 @@ import {
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
-
 interface FilterFormData {
   search: string
   tag: string
@@ -37,7 +36,7 @@ export function BlogFilter({
   onSearchChange,
   onTagChange,
   onClearFilters
-}: BlogFilterProps) {
+}: Readonly<BlogFilterProps>) {
   const form = useForm<FilterFormData>({
     defaultValues: {
       search: searchTerm,
@@ -49,12 +48,12 @@ export function BlogFilter({
 
   const handleSearchChange = (value: string) => {
     onSearchChange(value)
-    form.setValue('search', value)
+    form.setValue(BlogFilterOptions.SEARCH, value)
   }
 
   const handleTagChange = (tag: string) => {
     onTagChange(tag)
-    form.setValue('tag', tag)
+    form.setValue(BlogFilterOptions.TAG, tag)
   }
 
   const handleClearFilters = () => {
@@ -75,7 +74,7 @@ export function BlogFilter({
         <div className="grid grid-cols-1 gap-4 items-end">
           <FormField
             control={form.control}
-            name="search"
+            name={BlogFilterOptions.SEARCH}
             render={({ field }) => (
               <FormItem>
                 <FormLabel className="text-muted-foreground my-1">
@@ -132,23 +131,6 @@ export function BlogFilter({
               ))}
             </div>
           </div>
-
-          {/* <div className="flex items-end">
-            <Button
-              type="button"
-              variant="ghost"
-              onClick={handleClearFilters}
-              className="w-full"
-            >
-              Clear Filters
-            </Button>
-          </div> */}
-
-          {/* <div className="flex items-end">
-            <div className="text-sm text-muted-foreground">
-              Showing {filteredCount} of {totalItems} posts
-            </div>
-          </div> */}
         </div>
       </Form>
     </div>

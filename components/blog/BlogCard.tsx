@@ -3,6 +3,7 @@ import Link from "next/link"
 import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { BlogPost } from "@/types"
+import { getTruncatedTextStyles } from "@/lib/utils"
 
 interface BlogCardProps {
   post: BlogPost
@@ -30,7 +31,11 @@ export function BlogCard({ post, locale = "en" }: Readonly<BlogCardProps>) {
         </div>
         <div className="space-y-3 px-2 py-4">
           <p className="text-[.625rem] text-muted-foreground flex items-center justify-between"><span>{post.author_name}</span> <span>july 10, 2025</span></p>
-          <h3 className="text-base text-foreground text-center leading-tight group-hover:text-primary transition-colors">
+          <h3 
+            className="text-base text-foreground text-center leading-tight group-hover:text-primary transition-colors"
+            style={getTruncatedTextStyles(2)}
+            title={post.title}
+          >
             {post.title}
           </h3>
         </div>

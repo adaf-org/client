@@ -29,3 +29,38 @@ export function calculateReadingTime(text: string): string {
   
   return `${minutes} min read`
 }
+
+/**
+ * Truncates text to fit within a specified number of lines with ellipsis
+ * 
+ * @param text - The text content to truncate
+ * @param maxLines - Maximum number of lines to display (default: 2)
+ * @returns CSS classes and styles for line clamping
+ * 
+ * @example
+ * ```typescript
+ * const titleClasses = getTruncatedTextClasses("Very long title that might overflow", 2)
+ * // Returns classes for 2-line truncation with ellipsis
+ * ```
+ */
+export function getTruncatedTextClasses(maxLines: number = 2): string {
+  return `line-clamp-${maxLines} overflow-hidden text-ellipsis`
+}
+
+/**
+ * Creates inline styles for text truncation when Tailwind line-clamp is not available
+ * 
+ * @param maxLines - Maximum number of lines to display (default: 2)
+ * @returns Inline style object for text truncation
+ */
+export function getTruncatedTextStyles(maxLines: number = 2): React.CSSProperties {
+  return {
+    display: '-webkit-box',
+    WebkitLineClamp: maxLines,
+    WebkitBoxOrient: 'vertical' as const,
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    wordWrap: 'break-word',
+    hyphens: 'auto'
+  }
+}
