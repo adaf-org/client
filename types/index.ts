@@ -262,4 +262,25 @@ export enum ApiEndpoints {
   CLIENT_PARTNER = "/api/client-partner/clean",
   CLIENT_BLOG = "/api/client-blog/clean",
 }
-  
+
+export enum BlogFilterOptions {
+  SEARCH = "search",
+  TAG = "tag"
+}
+
+export enum BlogTagOptions {
+  ALL = "all",
+}
+
+export enum EmptyStateType {
+  NO_DATA = "no_data",
+  NO_RESULTS = "no_results",
+  ERROR = "error",
+  LOADING = "loading"
+}
+
+export enum EmptyStateIcon {
+  CLOUD = "cloud",
+  SEARCH = "search",
+  TRIANGLE_ALERT = "triangle_alert"
+}

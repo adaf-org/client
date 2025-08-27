@@ -1,33 +1,58 @@
-import { useState, useMemo } from 'react'
+"use client"
+import { useState, useMemo, useEffect } from 'react'
 
-export interface UsePaginationProps {
-  totalItems: number
-  itemsPerPage: number
-  initialPage?: number
+export interface FilterOptions<T> {
+  searchTerm?: string
+  selectedTag?: string
+  filterFn?: (items: T[], searchTerm: string, selectedTag: string) => T[]
 }
 
-export interface UsePaginationReturn {
+export interface UsePaginationProps<T> {
+  items: T[]
+  itemsPerPage?: number
+  initialPage?: number
+  filterOptions?: FilterOptions<T>
+}
+
+export interface UsePaginationReturn<T> {
   currentPage: number
   totalPages: number
   startIndex: number
   endIndex: number
-  currentItems: <T>(items: T[]) => T[]
+  currentItems: T[]
+  filteredItems: T[]
   handlePageChange: (page: number) => void
   getPageNumbers: (number | 'ellipsis')[]
   canGoPrevious: boolean
   canGoNext: boolean
+  totalItems: number
+  filteredCount: number
 }
 
-export function usePagination({
-  totalItems,
-  itemsPerPage,
-  initialPage = 1
-}: UsePaginationProps): UsePaginationReturn {
+export function usePagination<T>({
+  items,
+  itemsPerPage = 9,
+  initialPage = 1,
+  filterOptions
+}: UsePaginationProps<T>): UsePaginationReturn<T> {
   const [currentPage, setCurrentPage] = useState(initialPage)
 
-  const totalPages = Math.ceil(totalItems / itemsPerPage)
+  const filteredItems = useMemo(() => {
+    if (!filterOptions?.filterFn) return items
+    
+    const searchTerm = filterOptions.searchTerm || ''
+    const selectedTag = filterOptions.selectedTag || ''
+    
+    return filterOptions.filterFn(items, searchTerm, selectedTag)
+  }, [items, filterOptions])
+
+  const totalPages = Math.ceil(filteredItems.length / itemsPerPage)
   const startIndex = (currentPage - 1) * itemsPerPage
   const endIndex = startIndex + itemsPerPage
+
+  useEffect(() => {
+    setCurrentPage(1)
+  }, [filteredItems.length])
 
   const handlePageChange = (page: number) => {
     if (page >= 1 && page <= totalPages) {
@@ -36,9 +61,7 @@ export function usePagination({
     }
   }
 
-  const currentItems = <T>(items: T[]): T[] => {
-    return items.slice(startIndex, endIndex)
-  }
+  const currentItems = filteredItems.slice(startIndex, endIndex)
 
   const getPageNumbers = useMemo((): (number | 'ellipsis')[] => {
     const pages: (number | 'ellipsis')[] = []
@@ -84,9 +107,12 @@ export function usePagination({
     startIndex,
     endIndex,
     currentItems,
+    filteredItems,
     handlePageChange,
     getPageNumbers,
     canGoPrevious,
-    canGoNext
+    canGoNext,
+    totalItems: items.length,
+    filteredCount: filteredItems.length
   }
 }
