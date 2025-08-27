@@ -13,11 +13,11 @@ interface ProductSectionProps {
 
 const ProductContent = ({ productItem }: { productItem: Product }) => {
   return (
-    <div className="w-full overflow-hidden relative h-full rounded-2xl p-10 text-xl md:text-4xl font-bold text-muted-foreground">
+    <div className="w-full overflow-hidden relative h-full rounded-2xl py-10 sm:px-4 text-xl md:text-4xl font-bold text-muted-foreground">
       <Card className="bg-transparent border-0 shadow-none">
-        <CardContent className="p-6 border-0 shadow-none">
-          <div className="flex items-center space-x-4 mb-4">
-            <div className="relative w-16 h-16 flex-shrink-0">
+        <CardContent className="border-0 shadow-none">
+          <div className="flex items-center gap-2 sm:gap-4 sm:mb-4">
+            <div className="relative left-[calc(50%-2rem)] -top-8 w-16 h-16 flex-shrink-0">
               <Image
                 src={productItem.logo.url ?? PLACEHOLDER_IMAGE}
                 alt={productItem.logo.alt ?? "Product logo"}
@@ -26,7 +26,7 @@ const ProductContent = ({ productItem }: { productItem: Product }) => {
               />
             </div>
           </div>
-          <p className="text-sm font-normal mb-6">
+          <p className="text-sm font-normal sm:mb-6">
             {productItem.description}
           </p>
           {productItem.cta_button && (
@@ -52,7 +52,7 @@ export function ProductSection({ product }: Readonly<ProductSectionProps>) {
   return (
     <section className="">
       <div className="container px-4 pb-24 mx-auto border-t-1 border-accent">
-        <div className="h-[25rem] [perspective:1000px] relative b flex flex-col max-w-5xl mx-auto w-full  items-start justify-start my-12">
+        <div className="h-[29rem] sm:h-[25rem] [perspective:1000px] relative b flex flex-col max-w-5xl mx-auto w-full  items-start justify-start my-12">
           <Tabs tabs={tabs} contentClassName="bg-muted group hover:shadow-lg transition-shadow mt-16" />
         </div>
       </div>

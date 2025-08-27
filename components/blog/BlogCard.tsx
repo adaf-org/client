@@ -24,7 +24,7 @@ export function BlogCard({ post, locale = "en" }: Readonly<BlogCardProps>) {
             />
           )}
           <div className="absolute top-4 left-4">
-            <Badge variant="secondary" className="bg-white/90 text-primary">
+            <Badge variant="secondary" className="bg-card/90 text-primary">
               {post.tag}
             </Badge>
           </div>

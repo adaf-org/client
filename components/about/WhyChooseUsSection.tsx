@@ -27,7 +27,7 @@ export function WhyChooseUsSection({ whyChooseUs }: Readonly<WhyChooseUsSectionP
                   <details key={index} className="border-b border-dashed last:border-b-0 group">
                     <summary className="cursor-pointer list-none py-4 text-base hover:no-underline flex items-start gap-3">
                       <CheckCircle className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                      <span className="font-medium transition-all duration-300 group-open:tracking-wide">
+                      <span className="font-medium transition-all duration-300 group-open:text-muted-foreground">
                         {benefit.title}
                       </span>
                     </summary>
@@ -46,7 +46,7 @@ export function WhyChooseUsSection({ whyChooseUs }: Readonly<WhyChooseUsSectionP
             <div className="aspect-[4/3] rounded-2xl overflow-hidden">
               <Image
                 src={whyChooseUs.image.url ?? PLACEHOLDER_IMAGE}
-                alt={whyChooseUs.image.alt || "Why choose us"}
+                alt={whyChooseUs.image.alt ?? "Why choose us"}
                 fill
                 className="object-cover"
               />

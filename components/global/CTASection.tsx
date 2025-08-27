@@ -11,14 +11,14 @@ interface CTASectionProps {
 
 export function CTASection({ cta, className = "" }: Readonly<CTASectionProps>) {
   return (
-    <section className={`relative bg-primary text-primary-foreground py-16 overflow-hidden ${className}`}>
+    <section className={`relative bg-primary dark:bg-accent text-primary-foreground dark:text-primary py-16 overflow-hidden ${className}`}>
       {cta.background_image && (
         <div className="absolute inset-0 z-0">
           <Image
             src={cta.background_image.url ?? PLACEHOLDER_IMAGE}
             alt={cta.background_image.alt ?? "placeholder image"}
             fill
-            className="object-cover opacity-20"
+            className="object-cover opacity-20 dark:hidden"
           />
         </div>
       )}
@@ -26,7 +26,7 @@ export function CTASection({ cta, className = "" }: Readonly<CTASectionProps>) {
         <h2 className="text-3xl md:text-4xl font-bold mb-4">{cta.title}</h2>
         <p className="text-lg md:text-xl mb-8 max-w-3xl mx-auto opacity-90">{cta.description}</p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button asChild variant="secondary" size="lg" className="bg-white text-primary hover:bg-gray-100">
+          <Button asChild variant="secondary" size="lg" className="bg-card text-primary">
             <Link href={cta.primary_button.href}>{cta.primary_button.label}</Link>
           </Button>
           <Button

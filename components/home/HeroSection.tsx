@@ -26,7 +26,7 @@ export function HeroSection({ hero }: Readonly<HeroSectionProps>) {
           <TypographyLead className="text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
             {hero.description}
           </TypographyLead>
-          <div className="flex items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
           {hero.primary_button && (
             <Button asChild size="lg" className="text-lg px-8 py-6" variant={"outline"}>
               <Link href={hero.primary_button.href}>{hero.primary_button.label}</Link>

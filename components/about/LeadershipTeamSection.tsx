@@ -3,6 +3,8 @@ import Link from "next/link"
 import type { LeadershipTeam } from "@/types"
 import { TypographyH2, TypographyLead, TypographyH3 } from "@/components/ui/typography"
 import { PLACEHOLDER_IMAGE } from "@/lib/contants"
+import { LinkIcon } from "lucide-react"
+import { Button } from "../ui/button"
 
 interface LeadershipTeamSectionProps {
   team: LeadershipTeam
@@ -12,7 +14,9 @@ export function LeadershipTeamSection({ team }: Readonly<LeadershipTeamSectionPr
   return (
     <section className="bg-gray-50 py-16 md:py-32 dark:bg-transparent">
       <div className="mx-auto max-w-5xl border-t px-6">
-        <span className="text-caption -ml-6 -mt-3.5 block w-max bg-gray-50 px-6 dark:bg-gray-950">Team</span>
+        <span className="text-caption -ml-6 -mt-3.5 block w-max bg-gray-50 px-6 dark:bg-gray-950">
+          Team
+        </span>
 
         <div className="mt-12 gap-4 sm:grid sm:grid-cols-2 md:mt-24">
           <div className="sm:w-2/5">
@@ -36,7 +40,7 @@ export function LeadershipTeamSection({ team }: Readonly<LeadershipTeamSectionPr
                 <Image
                   className="h-96 w-full rounded-md object-cover object-top grayscale transition-all duration-500 hover:grayscale-0 group-hover:h-[22.5rem] group-hover:rounded-xl"
                   src={member.image?.url ?? PLACEHOLDER_IMAGE}
-                  alt={member.image?.alt || member.name}
+                  alt={member.image?.alt ?? member.name}
                   width={826}
                   height={1239}
                 />
@@ -45,17 +49,20 @@ export function LeadershipTeamSection({ team }: Readonly<LeadershipTeamSectionPr
                     <TypographyH3 className="m-0 text-base font-medium transition-all duration-500 group-hover:tracking-wider">
                       {member.name}
                     </TypographyH3>
-                    <span className="text-xs">_{String(index + 1).padStart(2, "0")}</span>
+                    <span className="text-xs">
+                      _{String(index + 1).padStart(2, "0")}
+                    </span>
                   </div>
-                  <div className="mt-1 flex items-center justify-between">
+                  <div className="mt-1 flex gap-2 items-center justify-between">
                     <span className="text-muted-foreground inline-block translate-y-6 text-sm opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                       {member.position}
                     </span>
                     <Link
                       href="#"
+                      target="_blank"
                       className="group-hover:text-primary inline-block translate-y-8 text-sm tracking-wide opacity-0 transition-all duration-500 hover:underline group-hover:translate-y-0 group-hover:opacity-100"
                     >
-                      Linktree
+                      <LinkIcon className="h-4 w-4" />
                     </Link>
                   </div>
                 </div>
@@ -65,5 +72,5 @@ export function LeadershipTeamSection({ team }: Readonly<LeadershipTeamSectionPr
         </div>
       </div>
     </section>
-  )
+  );
 }

@@ -14,15 +14,15 @@ export function BrandSection({ brand }: Readonly<BrandSectionProps>) {
       <div className="container px-4 mx-auto">
         <div className="text-center space-y-4 mb-16">
           <h2 className="text-3xl lg:text-4xl font-bold">{brand.title}</h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+          <p className="sm:text-xl text-muted-foreground max-w-3xl mx-auto">
             {brand.description}
           </p>
         </div>
 
         <div className="relative overflow-hidden py-6">
           <div className="flex flex-col items-center md:flex-row">
-            <div className="md:max-w-44 md:border-r md:pr-6 mb-6 md:mb-0">
-              <p className="text-center md:text-end text-sm text-muted-foreground">
+            <div className="md:max-w-44 md:border-r md:pr-6 mb-12 md:mb-0">
+              <p className="text-center md:text-end text-lg md:text-sm text-muted-foreground">
                 Powering the best impact
               </p>
             </div>
