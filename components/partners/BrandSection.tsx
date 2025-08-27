@@ -19,12 +19,11 @@ export function BrandSection({ brand }: Readonly<BrandSectionProps>) {
           </p>
         </div>
 
-        {/* Infinite slider for brand logos */}
         <div className="relative overflow-hidden py-6">
           <div className="flex flex-col items-center md:flex-row">
             <div className="md:max-w-44 md:border-r md:pr-6 mb-6 md:mb-0">
               <p className="text-center md:text-end text-sm text-muted-foreground">
-                Powering the best teams
+                Powering the best impact
               </p>
             </div>
             <div className="relative flex-1 md:ml-0">
@@ -40,12 +39,12 @@ export function BrandSection({ brand }: Readonly<BrandSectionProps>) {
                       alt={brandItem.logo.alt ?? brandItem.name}
                       width={120}
                       height={32}
+                      title={brandItem.name}
                     />
                   </div>
                 ))}
               </InfiniteSlider>
 
-              {/* Gradient overlays for fade effect */}
               <ProgressiveBlur
                 className="pointer-events-none absolute left-0 top-0 h-full w-20"
                 direction="left"

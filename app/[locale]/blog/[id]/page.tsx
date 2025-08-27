@@ -90,7 +90,7 @@ export default async function BlogDetailPage({ params }: Readonly<BlogDetailPage
       getBlogData(locale as SupportedLocales)
     ])
     
-    const allPosts = blogData?.posts?.posts || []
+    const allPosts = blogData?.posts?.posts ?? []
     
     return (
       <BlogDetail 
