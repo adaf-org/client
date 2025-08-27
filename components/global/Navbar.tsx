@@ -79,7 +79,7 @@ export function Navbar({ header, languages, currentLocale }: Readonly<NavbarProp
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-              <nav className="flex flex-col space-y-4 mt-8">
+              <nav className="flex flex-col space-y-4 mt-8 p-4 items-center justify-center h-full">
                 {renderNavigationTabs(header.navigation_tabs, true)}
               </nav>
             </SheetContent>
