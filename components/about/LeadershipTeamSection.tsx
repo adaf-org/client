@@ -4,7 +4,6 @@ import type { LeadershipTeam } from "@/types"
 import { TypographyH2, TypographyLead, TypographyH3 } from "@/components/ui/typography"
 import { PLACEHOLDER_IMAGE } from "@/lib/contants"
 import { LinkIcon } from "lucide-react"
-import { Button } from "../ui/button"
 
 interface LeadershipTeamSectionProps {
   team: LeadershipTeam
@@ -58,7 +57,7 @@ export function LeadershipTeamSection({ team }: Readonly<LeadershipTeamSectionPr
                       {member.position}
                     </span>
                     <Link
-                      href={`#member-${index}`}
+                      href={member.social_network || "#"}
                       target="_blank"
                       className="group-hover:text-primary inline-block translate-y-8 text-sm tracking-wide opacity-0 transition-all duration-500 hover:underline group-hover:translate-y-0 group-hover:opacity-100"
                     >

@@ -86,6 +86,7 @@ export interface Language {
   export interface TeamMember {
     name: string
     position: string
+    social_network: string
     image: ImageAsset | null
   }
   
@@ -154,14 +155,6 @@ export interface Language {
     brand: BrandSection
     localizations: string[]
   }
-  
-  export interface AboutIntro {
-    tagline: string
-    title: string
-    description: string
-    cta_button: CTAButton
-    image: ImageAsset
-  }
 
   export interface FocusAreaItem {
     title: string
@@ -216,7 +209,6 @@ export interface Language {
 
 export interface HomeData {
   hero: Hero
-  about_intro: AboutIntro
   focus_area: FocusArea
   testimonial: TestimonialSectionData
   industrie: IndustrySectionData
