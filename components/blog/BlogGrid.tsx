@@ -130,7 +130,7 @@ export function BlogGrid({ posts, locale = "en" }: Readonly<BlogGridProps>) {
             <PaginationContent>
               <PaginationItem>
                 <PaginationPrevious 
-                  href="#"
+                  href={`#prev-${currentPage}`}
                   onClick={(e) => {
                     e.preventDefault()
                     if (canGoPrevious) {
@@ -147,7 +147,7 @@ export function BlogGrid({ posts, locale = "en" }: Readonly<BlogGridProps>) {
                     <PaginationEllipsis />
                   ) : (
                     <PaginationLink
-                      href="#"
+                      href={`#page-${page}`}
                       onClick={(e) => {
                         e.preventDefault()
                         handlePageChange(page as number)
@@ -162,7 +162,7 @@ export function BlogGrid({ posts, locale = "en" }: Readonly<BlogGridProps>) {
               
               <PaginationItem>
                 <PaginationNext 
-                  href="#"
+                  href={`#next-${currentPage}`}
                   onClick={(e) => {
                     e.preventDefault()
                     if (canGoNext) {

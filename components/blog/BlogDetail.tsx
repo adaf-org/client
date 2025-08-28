@@ -122,16 +122,20 @@ const markdownComponents: Components = {
         {children}
       </pre>
     ),
-    a: ({ href = "#", children }) => (
-      <Link 
-        href={href} 
-        className="text-primary hover:text-primary/80 underline underline-offset-4 transition-colors font-medium"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {children}
-      </Link>
-    ),
+    a: ({ href = "#", children, ...props }) => {
+      const uniqueHref = href === "#" ? `#link-${Math.random().toString(36).slice(2, 9)}` : href;
+      return (
+        <Link 
+          href={uniqueHref} 
+          className="text-primary hover:text-primary/80 underline underline-offset-4 transition-colors font-medium"
+          target="_blank"
+          rel="noopener noreferrer"
+          {...props}
+        >
+          {children}
+        </Link>
+      );
+    },
     img: ({ src, alt }) => (
       <div className="my-6 rounded-lg overflow-hidden">
         <Image

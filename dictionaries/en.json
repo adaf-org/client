@@ -1,0 +1,39 @@
+{
+  "footer": {
+    "contact_us": "Contact Us",
+    "quick_links": "Quick Links",
+    "follow_us": "Follow Us",
+    "newsletter": {
+      "title": "Stay Updated",
+      "description": "Subscribe to our newsletter for the latest updates",
+      "placeholder": "Enter your email",
+      "button": "Subscribe"
+    },
+    "copyright": "All rights reserved."
+  },
+  "navigation": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "common": {
+    "read_more": "Read More",
+    "learn_more": "Learn More",
+    "get_started": "Get Started",
+    "contact_us": "Contact Us",
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "try_again": "Try Again"
+  },
+  "blog": {
+    "read_article": "Read Article",
+    "published_on": "Published on",
+    "by_author": "By",
+    "categories": "Categories",
+    "tags": "Tags",
+    "share": "Share",
+    "related_posts": "Related Posts"
+  }
+}

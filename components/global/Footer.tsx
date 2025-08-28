@@ -6,9 +6,11 @@ import type { Footer as FooterType } from "@/types"
 import { PLACEHOLDER_IMAGE } from "@/lib/contants"
 import * as LucideIcons from "lucide-react"
 import { CTASection } from "./CTASection"
+import { type Dictionary } from "@/lib/dictionaries"
 
 interface FooterProps {
   footer: FooterType
+  dict: Dictionary
 }
 
 const getDynamicIcon = (iconName: string) => {
@@ -30,9 +32,9 @@ const getDynamicIcon = (iconName: string) => {
   return LucideIcons.X
 }
 
-export function Footer({ footer }: Readonly<FooterProps>) {
+export function Footer({ footer, dict }: Readonly<FooterProps>) {
   return (
-    <footer className="bg-background border-t">
+    <footer className="bg-background border-t" id="footer">
       {footer.cta && (
         <CTASection cta={footer.cta} />
       )}
@@ -66,7 +68,7 @@ export function Footer({ footer }: Readonly<FooterProps>) {
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4">Quick Links</h4>
+            <h4 className="font-semibold mb-4">{dict.footer.quick_links}</h4>
             <ul className="space-y-2">
               {footer.quick_links.map((link) => (
                 <li key={link.label}>
@@ -79,7 +81,7 @@ export function Footer({ footer }: Readonly<FooterProps>) {
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4">Contact Us</h4>
+            <h4 className="font-semibold mb-4">{dict.footer.contact_us}</h4>
             <div className="space-y-3">
               <div className="flex items-center space-x-3 text-muted-foreground">
                 <Phone className="h-4 w-4 flex-shrink-0" />
@@ -98,7 +100,7 @@ export function Footer({ footer }: Readonly<FooterProps>) {
         </div>
 
         <div className="border-t mt-8 pt-8 text-center">
-          <p className="text-sm text-muted-foreground">{footer.copyright_text}</p>
+          <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} {footer.copyright_text}</p>
         </div>
       </div>
     </footer>

@@ -58,7 +58,7 @@ export function LeadershipTeamSection({ team }: Readonly<LeadershipTeamSectionPr
                       {member.position}
                     </span>
                     <Link
-                      href="#"
+                      href={`#member-${index}`}
                       target="_blank"
                       className="group-hover:text-primary inline-block translate-y-8 text-sm tracking-wide opacity-0 transition-all duration-500 hover:underline group-hover:translate-y-0 group-hover:opacity-100"
                     >

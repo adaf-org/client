@@ -8,6 +8,7 @@ import { notFound } from "next/navigation"
 import { SupportedLocales } from "@/types"
 import "../globals.css"
 import { env } from "@/lib/env"
+import { getDictionary, mapToLocale } from "@/lib/dictionaries"
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -112,9 +113,10 @@ export default async function RootLayout({
     notFound()
   }
 
-  const [globalData, languagesData] = await Promise.all([
+  const [globalData, languagesData, dict] = await Promise.all([
     getGlobalPageData(locale),
     getAvailableLocales(),
+    getDictionary(mapToLocale(locale)),
   ]).catch(() => {
     notFound()
   })
@@ -166,7 +168,7 @@ export default async function RootLayout({
               currentLocale={locale}
             />
             <main className="flex-1">{children}</main>
-            <Footer footer={globalData.footer} />
+            <Footer footer={globalData.footer} dict={dict} />
           </div>
         </AppProviders>
       </body>

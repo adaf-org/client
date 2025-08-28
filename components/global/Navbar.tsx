@@ -25,9 +25,9 @@ export function Navbar({ header, languages, currentLocale }: Readonly<NavbarProp
   }
 
   const renderNavigationTabs = (tabs: NavigationTab[], isMobile = false) => {
-    return tabs.map((tab) => (
+    return tabs.map((tab, index) => (
       <Link
-        key={tab.href}
+        key={`${tab.label}-${index}`}
         href={getLocalizedHref(tab.href)}
         className={`${
           isMobile
