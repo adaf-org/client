@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Tabs } from "@/components/ui/animated-tabs"
 import type { Product, ProductSection as ProductSectionType } from "@/types"
-import { PLACEHOLDER_IMAGE } from "@/lib/contants"
+import { PARTNERS_PAGE_IDS, PLACEHOLDER_IMAGE } from "@/lib/contants"
 
 interface ProductSectionProps {
   product: ProductSectionType
@@ -50,7 +50,7 @@ export function ProductSection({ product }: Readonly<ProductSectionProps>) {
   }))
 
   return (
-    <section className="">
+    <section className="" id={PARTNERS_PAGE_IDS.PRODUCT}>
       <div className="container px-4 pb-24 mx-auto border-t-1 border-accent">
         <div className="h-[29rem] sm:h-[25rem] [perspective:1000px] relative b flex flex-col max-w-5xl mx-auto w-full  items-start justify-start my-12">
           <Tabs tabs={tabs} contentClassName="bg-muted group hover:shadow-lg transition-shadow mt-16" />

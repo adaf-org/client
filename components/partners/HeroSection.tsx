@@ -2,7 +2,7 @@ import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import type { Hero } from "@/types"
-import { PLACEHOLDER_IMAGE } from "@/lib/contants"
+import { PARTNERS_PAGE_IDS, PLACEHOLDER_IMAGE } from "@/lib/contants"
 
 interface HeroSectionProps {
   hero: Hero
@@ -23,7 +23,7 @@ export function HeroSection({ hero }: Readonly<HeroSectionProps>) {
   }
 
   return (
-    <section className="relative py-20 lg:py-32 overflow-hidden">
+    <section className="relative py-20 lg:py-32 overflow-hidden" id={PARTNERS_PAGE_IDS.HERO}>
       <div className="container px-4 mx-auto">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-8">
@@ -38,7 +38,7 @@ export function HeroSection({ hero }: Readonly<HeroSectionProps>) {
             
             {hero.cta_button && (
               <Button asChild size="lg" className="text-lg px-8 py-6">
-                <Link href={hero.cta_button.href}>
+                <Link href={hero.cta_button.href ?? `#${PARTNERS_PAGE_IDS.PRODUCT}`}>
                   {hero.cta_button.label}
                 </Link>
               </Button>

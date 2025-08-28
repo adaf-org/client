@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { BrandSection } from "@/types";
 import { InfiniteSlider } from "../ui/infinite-slider";
 import { ProgressiveBlur } from "@/components/ui/progressive-blur";
-import { PLACEHOLDER_IMAGE } from "@/lib/contants";
+import { PARTNERS_PAGE_IDS, PLACEHOLDER_IMAGE } from "@/lib/contants";
 
 interface BrandSectionProps {
   brand: BrandSection;
@@ -10,7 +10,7 @@ interface BrandSectionProps {
 
 export function BrandSection({ brand }: Readonly<BrandSectionProps>) {
   return (
-    <section className="py-20 bg-muted/50">
+    <section className="py-20 bg-muted/50" id={PARTNERS_PAGE_IDS.BRAND}>
       <div className="container px-4 mx-auto">
         <div className="text-center space-y-4 mb-16">
           <h2 className="text-3xl lg:text-4xl font-bold">{brand.title}</h2>

@@ -19,3 +19,9 @@ export const GLOBAL_IDS = {
     HEADER : 'header',
     FOOTER : 'footer',
 }
+
+export const PARTNERS_PAGE_IDS = {
+  HERO: 'hero',
+  PRODUCT: 'product',
+  BRAND: 'brand',
+}

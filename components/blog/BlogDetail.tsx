@@ -137,7 +137,7 @@ const markdownComponents: Components = {
       );
     },
     img: ({ src, alt }) => (
-      <div className="my-6 rounded-lg overflow-hidden">
+      <span className="block my-6 rounded-lg overflow-hidden">
         <Image
           src={typeof src === 'string' ? src : ''}
           alt={alt ?? "alternative text"}
@@ -145,7 +145,7 @@ const markdownComponents: Components = {
           height={400}
           className="w-full h-auto object-cover"
         />
-      </div>
+      </span>
     ),
     hr: () => (
       <hr className="border-border my-8" />
