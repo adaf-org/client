@@ -31,7 +31,7 @@ const ProductContent = ({ productItem }: { productItem: Product }) => {
           </p>
           {productItem.cta_button && (
             <Button asChild variant="outline">
-              <Link href={productItem.cta_button.href}>
+              <Link href={productItem.cta_button.href || "#"}>
                 {productItem.cta_button.label}
               </Link>
             </Button>

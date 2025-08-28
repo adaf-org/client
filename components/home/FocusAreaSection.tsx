@@ -1,8 +1,8 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
 import { TypographyH3, TypographyP } from "@/components/ui/typography"
 import { FocusArea } from "@/types"
 import Link from "next/link"
+import { HOME_PAGE_IDS, ROUTES_PAGES } from "@/lib/contants"
 
 interface FocusAreaSectionProps {
   data: FocusArea
@@ -10,7 +10,7 @@ interface FocusAreaSectionProps {
 
 export function FocusAreaSection({ data }: Readonly<FocusAreaSectionProps>) {
   return (
-    <section className="py-16 md:py-24 bg-muted/80">
+    <section className="py-16 md:py-24 bg-muted/80" id={HOME_PAGE_IDS.FOCUS_AREA}>
       <div className="px-2 sm:px-4">
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4 lg:gap-8 justify-center items-center">
           {data.home_areas.map((area) => {
@@ -27,7 +27,7 @@ export function FocusAreaSection({ data }: Readonly<FocusAreaSectionProps>) {
                   <TypographyP className="text-muted-foreground leading-relaxed">
                     {area.description}
                   </TypographyP>
-                    <Link href={area.cta.href} className="inline-flex items-center h-auto text-primary font-semibold hover:text-primary/80">
+                    <Link href={area.cta.href || ROUTES_PAGES.BLOG} className="inline-flex items-center h-auto text-primary font-semibold hover:text-primary/80">
                       {area.cta.label}
                       <span className="ml-1">→</span>
                     </Link>

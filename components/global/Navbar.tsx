@@ -9,6 +9,7 @@ import { LanguageSwitcher } from "./LanguageSwitcher"
 import type { Header, Language, NavigationTab } from "@/types"
 import Image from "next/image"
 import { ThemeToggle } from "./ThemeToggle"
+import { GLOBAL_IDS } from "@/lib/contants"
 
 interface NavbarProps {
   header: Header
@@ -42,7 +43,7 @@ export function Navbar({ header, languages, currentLocale }: Readonly<NavbarProp
   }
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60" id={GLOBAL_IDS.HEADER}>
       <div className="flex h-16 items-center justify-between px-4">
         <Link href={`/${currentLocale}`} className="flex items-center">
           <Image

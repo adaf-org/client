@@ -4,6 +4,7 @@ import { TestimonialSectionData } from "@/types"
 import { Badge } from "@/components/ui/badge"
 import { InfiniteMovingCards } from "@/components/ui/infinite-moving-cards"
 import { TypographyH2 } from "@/components/ui/typography"
+import { HOME_PAGE_IDS } from "@/lib/contants"
 
 interface TestimonialsSectionProps {
   data: TestimonialSectionData
@@ -17,7 +18,7 @@ export function TestimonialsSection({ data }: Readonly<TestimonialsSectionProps>
   }))
 
   return (
-    <section className="py-20 bg-background">
+    <section className="py-20 bg-background" id={HOME_PAGE_IDS.TESTIMONIAL}>
       <div className="px-4">
         <div className="text-center mb-16">
           <Badge variant="secondary" className="bg-primary/10 text-primary hover:bg-primary/20 text-sm font-semibold uppercase tracking-wide mb-4">

@@ -1,12 +1,10 @@
 import Link from "next/link"
-import Image from "next/image"
 import { Phone, Mail, MapPin } from "lucide-react"
-import { Button } from "@/components/ui/button"
 import type { Footer as FooterType } from "@/types"
-import { PLACEHOLDER_IMAGE } from "@/lib/contants"
 import * as LucideIcons from "lucide-react"
 import { CTASection } from "./CTASection"
 import { type Dictionary } from "@/lib/dictionaries"
+import { GLOBAL_IDS } from "@/lib/contants"
 
 interface FooterProps {
   footer: FooterType
@@ -34,7 +32,7 @@ const getDynamicIcon = (iconName: string) => {
 
 export function Footer({ footer, dict }: Readonly<FooterProps>) {
   return (
-    <footer className="bg-background border-t" id="footer">
+    <footer className="bg-background border-t" id={GLOBAL_IDS.FOOTER}>
       {footer.cta && (
         <CTASection cta={footer.cta} />
       )}

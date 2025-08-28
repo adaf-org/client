@@ -159,7 +159,7 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${poppins.variable} ${roboto_mono.variable} antialiased`}>
+      <body className={`${poppins.variable} ${roboto_mono.variable} antialiased scroll-smooth`}>
         <AppProviders>
           <div>
             <Navbar

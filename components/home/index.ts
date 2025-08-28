@@ -1,6 +1,5 @@
 export * from "./Home"
 export * from "./HeroSection"
-export * from "./AboutIntroSection"
 export * from "./FocusAreaSection"  
 export * from "./TestimonialsSection"
 export * from "./IndustriesSection"

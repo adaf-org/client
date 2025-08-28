@@ -3,6 +3,7 @@ import { ExpertInsightSectionData } from "@/types"
 import { TypographyH2, TypographyP, TypographyH3 } from "@/components/ui/typography"
 import { EvervaultCard, Icon } from "@/components/ui/evervault-card"
 import Link from "next/link"
+import { HOME_PAGE_IDS, ROUTES_PAGES } from "@/lib/contants"
 
 interface ExpertInsightsSectionProps {
   data: ExpertInsightSectionData
@@ -10,7 +11,7 @@ interface ExpertInsightsSectionProps {
 
 export function ExpertInsightsSection({ data }: Readonly<ExpertInsightsSectionProps>) {
   return (
-    <section className="py-16 bg-muted/30">
+    <section className="py-16 bg-muted/30" id={HOME_PAGE_IDS.EXPERT_INSIGHT}>
       <div className="px-4">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-4">
           <div>
@@ -20,7 +21,7 @@ export function ExpertInsightsSection({ data }: Readonly<ExpertInsightsSectionPr
             </TypographyP>
           </div>
           <Button asChild variant="outline" className="rounded-none">
-            <Link href={data.cta_button.href}>{data.cta_button.label}</Link>
+            <Link href={data.cta_button.href || ROUTES_PAGES.BLOG}>{data.cta_button.label}</Link>
           </Button>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 auto-rows-fr">

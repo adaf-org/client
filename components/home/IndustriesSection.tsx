@@ -5,6 +5,7 @@ import { Badge } from "../ui/badge"
 import { GlowingEffect } from "../ui/glowing-effect"
 import { TypographyH2, TypographyP, TypographyLarge, TypographyMuted } from "@/components/ui/typography"
 import Link from "next/link"
+import { HOME_PAGE_IDS, ROUTES_PAGES } from "@/lib/contants"
 
 interface IndustriesSectionProps {
   data: IndustrySectionData
@@ -19,7 +20,7 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 
 export function IndustriesSection({ data }: Readonly<IndustriesSectionProps>) {
   return (
-    <div className="min-h-screen flex justify-center items-center py-12 px-6">
+    <div className="min-h-screen flex justify-center items-center py-12 px-6" id={HOME_PAGE_IDS.INDUSTRIES}>
       <div>
         <div className="text-center mb-8 sm:mb-14">
           <Badge variant="secondary" className="bg-primary/10 text-primary hover:bg-primary/20 text-sm font-semibold uppercase tracking-wide mb-4">
@@ -61,7 +62,7 @@ export function IndustriesSection({ data }: Readonly<IndustriesSectionProps>) {
                       variant="link" 
                       className="text-sm text-primary hover:text-primary/80 p-0 font-normal w-auto"
                       >
-                        <Link href={industry.cta.href}>{industry.cta.label}</Link>
+                        <Link href={industry.cta.href || "#"}>{industry.cta.label}</Link>
                   </Button>
                 </div>
               )
