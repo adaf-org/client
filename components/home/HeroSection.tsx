@@ -5,6 +5,7 @@ import { TypographyH1, TypographyLead } from "@/components/ui/typography"
 import type { Hero } from "@/types"
 import { PLACEHOLDER_IMAGE } from "@/lib/contants"
 import Link from "next/link"
+import { BackgroundRippleEffect } from "@/components/ui/background-ripple-effect"
 
 interface HeroSectionProps {
   hero: Hero
@@ -12,8 +13,9 @@ interface HeroSectionProps {
 
 export function HeroSection({ hero }: Readonly<HeroSectionProps>) {
   return (
-    <section className="py-16 md:py-24 pb-0 md:pb-0 space-y-12">
-      <Card className="border-0 shadow-none bg-transparent p-0 container mx-auto">
+    <section className="relative py-16 md:py-24 pb-0 md:pb-0 space-y-12 overflow-hidden">
+      <BackgroundRippleEffect />
+      <Card className="relative z-10 border-0 shadow-none bg-transparent p-0 container mx-auto">
         <CardContent className="p-4 md:p-0 grid items-center justify-center md:text-center space-y-6">
           <TypographyH1 className="text-2xl md:text-3xl lg:text-5xl font-bold leading-tight w-full">
             {hero.title.split("&").map((part, index) => (
@@ -40,7 +42,7 @@ export function HeroSection({ hero }: Readonly<HeroSectionProps>) {
           </div>
         </CardContent>
       </Card>
-      <Card className="border-0 shadow-none bg-transparent p-0">
+      <Card className="relative z-10 border-0 shadow-none bg-transparent p-0">
         <CardContent className="p-0">
           <Image
             src={hero.image.url ?? PLACEHOLDER_IMAGE}

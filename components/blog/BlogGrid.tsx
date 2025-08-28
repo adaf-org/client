@@ -87,7 +87,7 @@ export function BlogGrid({ posts, locale = "en" }: Readonly<BlogGridProps>) {
   }
 
   return (
-    <section className="py-16">
+    <section className="pb-16">
       <div className="container px-4 mx-auto">
         <BlogFilter
           posts={posts}

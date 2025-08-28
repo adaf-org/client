@@ -44,7 +44,6 @@ export function Navbar({ header, languages, currentLocale }: Readonly<NavbarProp
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="flex h-16 items-center justify-between px-4">
-        {/* Logo */}
         <Link href={`/${currentLocale}`} className="flex items-center">
           <Image
             src={header.logo.url ?? "/placeholder.svg"}
@@ -56,18 +55,15 @@ export function Navbar({ header, languages, currentLocale }: Readonly<NavbarProp
           />
         </Link>
 
-        {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center space-x-8">
           {renderNavigationTabs(header.navigation_tabs)}
         </nav>
 
-        {/* Desktop Actions */}
         <div className="hidden md:flex items-center space-x-4">
           <LanguageSwitcher languages={languages} currentLocale={currentLocale} />
           <ThemeToggle />
         </div>
 
-        {/* Mobile Navigation */}
         <div className="flex md:hidden items-center space-x-2">
           <LanguageSwitcher languages={languages} currentLocale={currentLocale} />
           <ThemeToggle />
