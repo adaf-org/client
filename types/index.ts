@@ -49,6 +49,8 @@ export interface Language {
   }
   
   export interface Footer {
+    title: string
+    description: string
     contact_phone: string
     contact_email: string
     contact_address: string

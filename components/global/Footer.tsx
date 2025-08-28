@@ -40,10 +40,9 @@ export function Footer({ footer, dict }: Readonly<FooterProps>) {
       <div className="mx-auto py-12 px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="lg:col-span-2">
-            <h3 className="text-2xl font-bold text-primary mb-4">ADAF</h3>
+            <h3 className="text-2xl font-bold text-primary mb-4">{footer.title}</h3>
             <p className="text-muted-foreground mb-6 max-w-md">
-              Empowering African communities through sustainable development, inclusive finance, and grassroots
-              innovation.
+              {footer.description}
             </p>
 
             <div className="flex space-x-4">
