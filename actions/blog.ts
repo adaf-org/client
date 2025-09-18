@@ -1,0 +1,33 @@
+import { ApiEndpoints, BlogData, SupportedLocales, BlogPost } from "@/types"
+import { apiClient } from "@/lib/axios"
+
+export async function getBlogData(locale: SupportedLocales): Promise<BlogData> {
+  const response = await apiClient.get<BlogData>(`${ApiEndpoints.CLIENT_BLOG}?locale=${locale}`)
+  return response.data
+}
+
+export async function getBlogPost(id: number, locale: SupportedLocales = SupportedLocales.EN): Promise<BlogPost> {
+  const blogData = await getBlogData(locale)
+  
+  if (!blogData?.posts?.posts) {
+    throw new Error(`No blog data available for locale ${locale}`)
+  }
+  
+  const post = blogData.posts.posts.find(post => post.id === id)
+  
+  if (!post) {
+    throw new Error(`Blog post with id ${id} not found`)
+  }
+  
+  return post
+}
+
+export async function getAllBlogPostIds(locale: SupportedLocales = SupportedLocales.EN): Promise<number[]> {
+  const blogData = await getBlogData(locale)
+  
+  if (!blogData?.posts?.posts) {
+    return []
+  }
+  
+  return blogData.posts.posts.map(post => post.id)
+}
