@@ -1,0 +1,15 @@
+{
+  "defaultLocale": "en",
+  "supportedLocales": [
+    {
+      "code": "en",
+      "name": "English",
+      "nativeName": "English"
+    },
+    {
+      "code": "fr", 
+      "name": "French",
+      "nativeName": "Français"
+    }
+  ]
+}
