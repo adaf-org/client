@@ -24,4 +24,5 @@ COPY --chown=node:node . .
 EXPOSE 3000
 
 # Default command to start the Next.js development server
-CMD ["npm", "run", "dev"]
+# CMD ["npm", "run", "dev"]
+CMD ["npm", "run", "start"]
