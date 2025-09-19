@@ -1,27 +1,27 @@
-# Use a lightweight Node.js base image
+# Use lightweight Node.js base image
 ARG NODE_VERSION=22.14.0-alpine
 FROM node:${NODE_VERSION} AS base
 
-# Set working directory inside the container
+# Set working directory
 WORKDIR /app
 
-# Copy package.json and package-lock.json first for caching
+# Copy package files first (better cache)
 COPY package.json package-lock.json ./
 
-# Ensure the correct permissions for the non-root user
-RUN chown -R node:node /app
+# Install all dependencies
+RUN npm ci --no-audit
 
-# Switch to the node user BEFORE installing dependencies
+# Copy project files
+COPY . .
+
+# Build the Next.js app for production
+RUN npm run build
+
+# Use non-root user for security
 USER node
-
-# Install dependencies (including devDependencies for development)
-RUN npm install --no-audit
-
-# Copy the entire project (after dependencies for better caching)
-COPY --chown=node:node . .
 
 # Expose Next.js default port
 EXPOSE 3000
 
-# Default command to start the Next.js development server
-CMD ["npm", "run", "dev"]
+# Start Next.js in production
+CMD ["npm", "run", "start"]
