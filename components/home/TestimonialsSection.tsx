@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge"
 import { InfiniteMovingCards } from "@/components/ui/infinite-moving-cards"
 import { TypographyH2 } from "@/components/ui/typography"
 import { HOME_PAGE_IDS } from "@/lib/contants"
+import { getHighlightedTitleParts } from "@/lib/utils"
 
 interface TestimonialsSectionProps {
   data: TestimonialSectionData
@@ -25,7 +26,9 @@ export function TestimonialsSection({ data }: Readonly<TestimonialsSectionProps>
             {data.tagline}
           </Badge>
           <TypographyH2 className="text-4xl md:text-5xl font-bold mb-6 border-0 pb-0">
-            {data.title}
+            {getHighlightedTitleParts(data.title, { mode: 'indices', indices: [1, 3] }).map((p, i) => (
+              <span key={i} className={p.isWord && p.highlight ? 'text-primary' : undefined}>{p.text}</span>
+            ))}
           </TypographyH2>
         </div>
         

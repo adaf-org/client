@@ -23,8 +23,8 @@ export const BackgroundRippleEffect = ({
       ref={ref}
       className={cn(
         "absolute inset-0 h-full w-full",
-        "[--cell-border-color:var(--color-neutral-300)] [--cell-fill-color:var(--color-neutral-100)] [--cell-shadow-color:var(--color-neutral-500)]",
-        "dark:[--cell-border-color:var(--color-neutral-700)] dark:[--cell-fill-color:var(--color-neutral-900)] dark:[--cell-shadow-color:var(--color-neutral-800)]",
+        "[--cell-border-color:color-mix(in_oklch,_var(--primary)_20%,_var(--border))] [--cell-fill-color:color-mix(in_oklch,_var(--primary)_4%,_var(--card))] [--cell-shadow-color:color-mix(in_oklch,_var(--primary)_42%,_transparent)] [--cell-accent-fill-color:color-mix(in_oklch,_var(--primary)_26%,_var(--card))] [--cell-accent-border-color:color-mix(in_oklch,_var(--primary)_68%,_var(--border))]",
+        "dark:[--cell-border-color:color-mix(in_oklch,_var(--primary)_26%,_var(--border))] dark:[--cell-fill-color:color-mix(in_oklch,_var(--primary)_7%,_var(--card))] dark:[--cell-shadow-color:color-mix(in_oklch,_var(--primary)_52%,_transparent)] dark:[--cell-accent-fill-color:color-mix(in_oklch,_var(--primary)_30%,_var(--card))] dark:[--cell-accent-border-color:color-mix(in_oklch,_var(--primary)_72%,_var(--border))]",
       )}
     >
       <div className="relative h-auto w-auto overflow-hidden">
@@ -99,8 +99,8 @@ const DivGrid = ({
         const distance = clickedCell
           ? Math.hypot(clickedCell.row - rowIdx, clickedCell.col - colIdx)
           : 0;
-        const delay = clickedCell ? Math.max(0, distance * 55) : 0; // ms
-        const duration = 200 + distance * 80; // ms
+        const delay = clickedCell ? Math.max(0, distance * 40) : 0; // ms
+        const duration = 280 + distance * 70; // ms
 
         const style: CellStyle = clickedCell
           ? {
@@ -113,7 +113,7 @@ const DivGrid = ({
           <div
             key={idx}
             className={cn(
-              "cell relative border-[0.5px] opacity-40 transition-opacity duration-150 will-change-transform hover:opacity-80 dark:shadow-[0px_0px_40px_1px_var(--cell-shadow-color)_inset]",
+              "cell relative border-[0.5px] opacity-20 transition-all duration-200 will-change-transform hover:opacity-60 dark:shadow-[0px_0px_40px_1px_var(--cell-shadow-color)_inset]",
               clickedCell && "animate-cell-ripple [animation-fill-mode:none]",
               !interactive && "pointer-events-none",
             )}

@@ -6,6 +6,7 @@ import { GlowingEffect } from "../ui/glowing-effect"
 import { TypographyH2, TypographyP, TypographyLarge, TypographyMuted } from "@/components/ui/typography"
 import Link from "next/link"
 import { HOME_PAGE_IDS, ROUTES_PAGES } from "@/lib/contants"
+import { getHighlightedTitleParts } from "@/lib/utils"
 
 interface IndustriesSectionProps {
   data: IndustrySectionData
@@ -20,14 +21,16 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 
 export function IndustriesSection({ data }: Readonly<IndustriesSectionProps>) {
   return (
-    <div className="min-h-screen flex justify-center items-center py-12 px-6" id={HOME_PAGE_IDS.INDUSTRIES}>
+    <div className="min-h-screen flex justify-center items-center py-12 px-6 bg-muted/30" id={HOME_PAGE_IDS.INDUSTRIES}>
       <div>
         <div className="text-center mb-8 sm:mb-14">
           <Badge variant="secondary" className="bg-primary/10 text-primary hover:bg-primary/20 text-sm font-semibold uppercase tracking-wide mb-4">
             {data.tagline}
           </Badge>
           <TypographyH2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-6 border-0 pb-0">
-            {data.title}
+            {getHighlightedTitleParts(data.title, { mode: 'indices', indices: [1, 3] }).map((p, i) => (
+              <span key={i} className={p.isWord && p.highlight ? 'text-primary' : undefined}>{p.text}</span>
+            ))}
           </TypographyH2>
           <TypographyP className="text-muted-foreground text-lg max-w-3xl mx-auto [&:not(:first-child)]:mt-0">{data.description}</TypographyP>
         </div>
@@ -62,7 +65,7 @@ export function IndustriesSection({ data }: Readonly<IndustriesSectionProps>) {
                       variant="link" 
                       className="text-sm text-primary hover:text-primary/80 p-0 font-normal w-auto"
                       >
-                        <Link href={industry.cta.href || "#"}>{industry.cta.label}</Link>
+                        <Link href={industry.cta.href || ROUTES_PAGES.BLOG}>{industry.cta.label}</Link>
                   </Button>
                 </div>
               )

@@ -1,11 +1,12 @@
 import Image from "next/image"
 import type { Section } from "@/types"
+import { getHighlightedTitleParts } from "@/lib/utils"
 
 interface MissionSectionProps {
   mission: Section
 }
 
-export function MissionSection({ mission }: MissionSectionProps) {
+export function MissionSection({ mission }: Readonly<MissionSectionProps>) {
   return (
     <section className="py-20">
       <div className="container px-4 mx-auto">
@@ -25,7 +26,9 @@ export function MissionSection({ mission }: MissionSectionProps) {
           
           <div className="space-y-6">
             <h2 className="text-3xl lg:text-4xl font-bold">
-              {mission.title}
+              {getHighlightedTitleParts(mission.title, { mode: 'index', index: 1 }).map((p, i) => (
+                <span key={i} className={p.isWord && p.highlight ? 'text-primary' : undefined}>{p.text}</span>
+              ))}
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed">
               {mission.description}
