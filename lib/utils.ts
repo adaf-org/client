@@ -64,3 +64,104 @@ export function getTruncatedTextStyles(maxLines: number = 2): React.CSSPropertie
     hyphens: 'auto'
   }
 }
+
+/**
+ * Title highlighting utilities
+ */
+
+export type HighlightStrategy =
+  | { mode: 'index'; index: number } // highlight a single 1-based index
+  | { mode: 'indices'; indices: number[] } // highlight specific 1-based indices
+  | { mode: 'all' } // highlight all words
+  | { mode: 'allExceptIndices'; indices: number[] } // highlight all except these 1-based indices
+  | { mode: 'includeWords'; words: string[]; caseSensitive?: boolean }
+  | { mode: 'excludeWords'; words: string[]; caseSensitive?: boolean }
+  | { mode: 'regex'; pattern: RegExp } // per-word regex test
+  | { mode: 'everyNth'; n: number; offset?: number } // highlight every n-th word (1-based), optional offset
+
+export interface HighlightedPart {
+  text: string
+  isWord: boolean
+  index?: number // 1-based index for words only
+  highlight: boolean
+}
+
+type Token = { text: string; isWord: boolean; wordIndex?: number }
+
+/**
+ * Splits a title into word and separator tokens while preserving spacing and punctuation.
+ * Supports basic latin letters plus common accented letters and digits.
+ */
+function tokenizeTitle(title: string): Token[] {
+  const tokens: Token[] = []
+  // Word characters: letters (basic latin + accents) and digits; everything else treated as separator
+  const re = /([A-Za-zÀ-ÖØ-öø-ÿ0-9]+|[^A-Za-zÀ-ÖØ-öø-ÿ0-9]+)/g
+  const parts = title.match(re) ?? [title]
+  let wordCount = 0
+  for (const part of parts) {
+    const isWord = /[A-Za-zÀ-ÖØ-öø-ÿ0-9]/.test(part)
+    if (isWord) {
+      wordCount += 1
+      tokens.push({ text: part, isWord, wordIndex: wordCount })
+    } else {
+      tokens.push({ text: part, isWord })
+    }
+  }
+  return tokens
+}
+
+function normalizeWord(word: string, caseSensitive?: boolean): string {
+  return caseSensitive ? word : word.toLowerCase()
+}
+
+function shouldHighlightWord(wordRaw: string, wordIndex1: number, strategy: HighlightStrategy): boolean {
+  switch (strategy.mode) {
+    case 'index':
+      return wordIndex1 === strategy.index
+    case 'indices':
+      return strategy.indices.includes(wordIndex1)
+    case 'all':
+      return true
+    case 'allExceptIndices':
+      return !strategy.indices.includes(wordIndex1)
+    case 'includeWords': {
+      const set = new Set(strategy.words.map(w => normalizeWord(w, strategy.caseSensitive)))
+      return set.has(normalizeWord(wordRaw, strategy.caseSensitive))
+    }
+    case 'excludeWords': {
+      const set = new Set(strategy.words.map(w => normalizeWord(w, strategy.caseSensitive)))
+      return !set.has(normalizeWord(wordRaw, strategy.caseSensitive))
+    }
+    case 'regex':
+      return strategy.pattern.test(wordRaw)
+    case 'everyNth': {
+      const offset = strategy.offset ?? 1 // 1-based first highlight index by default
+      if (strategy.n <= 0) return false
+      // Highlight if (index - offset) is divisible by n and index >= offset
+      const diff = wordIndex1 - offset
+      return diff >= 0 && diff % strategy.n === 0
+    }
+    default:
+      return false
+  }
+}
+
+/**
+ * Returns an array of parts describing which segments of the title should be highlighted.
+ * - Word indices are 1-based (first word is index 1).
+ * - Non-word separators (spaces, punctuation) are preserved with highlight=false.
+ */
+export function getHighlightedTitleParts(title: string, strategy: HighlightStrategy): HighlightedPart[] {
+  const tokens = tokenizeTitle(title)
+  return tokens.map(t => {
+    if (!t.isWord || !t.wordIndex) {
+      return { text: t.text, isWord: false, highlight: false }
+    }
+    return {
+      text: t.text,
+      isWord: true,
+      index: t.wordIndex,
+      highlight: shouldHighlightWord(t.text, t.wordIndex, strategy),
+    }
+  })
+}

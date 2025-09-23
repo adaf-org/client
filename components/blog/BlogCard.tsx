@@ -13,8 +13,8 @@ interface BlogCardProps {
 export function BlogCard({ post, locale = "en" }: Readonly<BlogCardProps>) {
   return (
     <Card className="overflow-hidden hover:shadow-lg transition-shadow duration-300 group p-0">
-      <Link href={`/${locale}/blog/${post.id}-${post.title}` || "#"}>
-        <div className="relative h-48 overflow-hidden">
+      <Link href={`/${locale}/blog/${post.id}-${post.title}`}>
+        <div className="relative h-56 overflow-hidden">
           {post.post_image && (
             <Image
               src={post.post_image.url}

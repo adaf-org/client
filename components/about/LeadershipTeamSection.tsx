@@ -4,6 +4,7 @@ import type { LeadershipTeam } from "@/types"
 import { TypographyH2, TypographyLead, TypographyH3 } from "@/components/ui/typography"
 import { PLACEHOLDER_IMAGE } from "@/lib/contants"
 import { LinkIcon } from "lucide-react"
+import { getHighlightedTitleParts } from "@/lib/utils"
 
 interface LeadershipTeamSectionProps {
   team: LeadershipTeam
@@ -11,16 +12,18 @@ interface LeadershipTeamSectionProps {
 
 export function LeadershipTeamSection({ team }: Readonly<LeadershipTeamSectionProps>) {
   return (
-    <section className="bg-gray-50 py-16 md:py-32 dark:bg-transparent">
+    <section className="bg-muted/30 py-16 md:py-32 dark:bg-transparent">
       <div className="mx-auto max-w-5xl border-t px-6">
-        <span className="text-caption -ml-6 -mt-3.5 block w-max bg-gray-50 px-6 dark:bg-gray-950">
+        <span className="text-caption text-primary -ml-6 -mt-3.5 block w-max bg-gray-50 px-6 dark:bg-gray-950">
           Team
         </span>
 
         <div className="mt-12 gap-4 sm:grid sm:grid-cols-2 md:mt-24">
           <div className="sm:w-2/5">
             <TypographyH2 className="border-0 p-0 text-3xl font-bold sm:text-4xl">
-              {team.title ?? "Our dream team"}
+            {getHighlightedTitleParts(team.title ?? "Our dream team", { mode: 'indices', indices: [2, 4] }).map((p, i) => (
+              <span key={i} className={p.isWord && p.highlight ? 'text-primary' : undefined}>{p.text}</span>
+            ))}
             </TypographyH2>
           </div>
           <div className="mt-6 sm:mt-0">

@@ -3,6 +3,7 @@ import type { BrandSection } from "@/types";
 import { InfiniteSlider } from "../ui/infinite-slider";
 import { ProgressiveBlur } from "@/components/ui/progressive-blur";
 import { PARTNERS_PAGE_IDS, PLACEHOLDER_IMAGE } from "@/lib/contants";
+import { getHighlightedTitleParts } from "@/lib/utils";
 
 interface BrandSectionProps {
   brand: BrandSection;
@@ -13,7 +14,11 @@ export function BrandSection({ brand }: Readonly<BrandSectionProps>) {
     <section className="py-20 bg-muted/50" id={PARTNERS_PAGE_IDS.BRAND}>
       <div className="container px-4 mx-auto">
         <div className="text-center space-y-4 mb-16">
-          <h2 className="text-3xl lg:text-4xl font-bold">{brand.title}</h2>
+          <h2 className="text-3xl lg:text-4xl font-bold">
+            {getHighlightedTitleParts(brand.title, { mode: 'indices', indices: [2, 4] }).map((p, i) => (
+              <span key={i} className={p.isWord && p.highlight ? 'text-primary' : undefined}>{p.text}</span>
+            ))}
+          </h2>
           <p className="sm:text-xl text-muted-foreground max-w-3xl mx-auto">
             {brand.description}
           </p>

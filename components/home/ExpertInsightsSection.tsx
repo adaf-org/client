@@ -4,6 +4,7 @@ import { TypographyH2, TypographyP, TypographyH3 } from "@/components/ui/typogra
 import { EvervaultCard, Icon } from "@/components/ui/evervault-card"
 import Link from "next/link"
 import { HOME_PAGE_IDS, ROUTES_PAGES } from "@/lib/contants"
+import { getHighlightedTitleParts } from "@/lib/utils"
 
 interface ExpertInsightsSectionProps {
   data: ExpertInsightSectionData
@@ -15,7 +16,11 @@ export function ExpertInsightsSection({ data }: Readonly<ExpertInsightsSectionPr
       <div className="px-4">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-4">
           <div>
-            <TypographyH2 className="text-3xl md:text-4xl font-bold mb-2 border-0 pb-0">{data.title}</TypographyH2>
+            <TypographyH2 className="text-3xl md:text-4xl font-bold mb-2 border-0 pb-0">
+              {getHighlightedTitleParts(data.title, { mode: 'indices', indices: [1, 3] }).map((p, i) => (
+                <span key={i} className={p.isWord && p.highlight ? 'text-primary' : undefined}>{p.text}</span>
+              ))}
+            </TypographyH2>
             <TypographyP className="text-muted-foreground [&:not(:first-child)]:mt-0">
               {data.description}
             </TypographyP>

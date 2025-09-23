@@ -2,6 +2,7 @@ import Image from "next/image"
 import { CheckCircle } from "lucide-react"
 import type { WhyChooseUs } from "@/types"
 import { PLACEHOLDER_IMAGE } from "@/lib/contants"
+import { getHighlightedTitleParts } from "@/lib/utils"
 
 interface WhyChooseUsSectionProps {
   whyChooseUs: WhyChooseUs
@@ -15,7 +16,9 @@ export function WhyChooseUsSection({ whyChooseUs }: Readonly<WhyChooseUsSectionP
           <div className="space-y-8">
             <div className="space-y-4">
               <h2 className="text-3xl lg:text-4xl font-bold">
-                {whyChooseUs.title}
+                {getHighlightedTitleParts(whyChooseUs.title, { mode: 'indices', indices: [2, 4] }).map((p, i) => (
+                  <span key={i} className={p.isWord && p.highlight ? 'text-primary' : undefined}>{p.text}</span>
+                ))}
               </h2>
               <p className="text-lg text-muted-foreground">
                 {whyChooseUs.description}
