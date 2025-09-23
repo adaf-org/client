@@ -71,25 +71,6 @@ export function HeroSection({ hero }: Readonly<HeroSectionProps>) {
             className="object-cover w-full h-[25rem]"
             priority
           />
-          {/* <PixelatedCanvas
-            src={hero.image.url ?? PLACEHOLDER_IMAGE}
-            height={400}
-            cellSize={4}
-            dotScale={0.9}
-            shape="square"
-            backgroundColor="transparent"
-            dropoutStrength={0.1}
-            responsive
-            interactive
-            distortionStrength={0.15}
-            distortionRadius={180}
-            distortionMode="repel"
-            followSpeed={0.2}
-            jitterStrength={2}
-            jitterSpeed={1}
-            sampleAverage
-            className="w-full rounded-none bg-primary/45"
-          /> */}
         </CardContent>
       </Card>
     </section>
