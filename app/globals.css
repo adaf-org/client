@@ -43,6 +43,11 @@
   --radius-xl: calc(var(--radius) + 4px);
   --animate-scroll: scroll var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite;
   --animate-cell-ripple: cell-ripple var(--duration, 200ms) ease-out none 1 var(--delay, 0ms);
+  --cell-fill-color: var(--color-card);
+  --cell-border-color: var(--color-border);
+  --cell-shadow-color: var(--color-accent);
+  --cell-accent-fill-color: var(--color-accent);
+  --cell-accent-border-color: var(--color-accent);
 
   @keyframes scroll {
     to {
@@ -52,13 +57,28 @@
 
   @keyframes cell-ripple {
     0% {
-      opacity: 0.4;
+      opacity: 0.1;
+      background-color: var(--cell-fill-color);
+      border-color: var(--cell-border-color);
+      box-shadow: 0 0 0 0 var(--cell-shadow-color) inset;
     }
     50% {
-      opacity: 0.8;
+      opacity: 0.3;
+      background-color: var(
+        --cell-accent-fill-color,
+        var(--cell-fill-color)
+      );
+      border-color: var(
+        --cell-accent-border-color,
+        var(--cell-border-color)
+      );
+      box-shadow: 0 0 22 1px var(--cell-shadow-color) inset;
     }
     100% {
-      opacity: 0.4;
+      opacity: 0.1;
+      background-color: var(--cell-fill-color);
+      border-color: var(--cell-border-color);
+      box-shadow: 0 0 0 0 var(--cell-shadow-color) inset;
     }
   }
 }
