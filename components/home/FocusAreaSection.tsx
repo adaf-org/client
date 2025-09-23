@@ -10,7 +10,7 @@ interface FocusAreaSectionProps {
 
 export function FocusAreaSection({ data }: Readonly<FocusAreaSectionProps>) {
   return (
-    <section className="py-16 md:py-24 bg-muted/80" id={HOME_PAGE_IDS.FOCUS_AREA}>
+    <section className="py-16 md:py-24 bg-muted/30" id={HOME_PAGE_IDS.FOCUS_AREA}>
       <div className="px-2 sm:px-4">
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4 lg:gap-8 justify-center items-center">
           {data.home_areas.map((area) => {

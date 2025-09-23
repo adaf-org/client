@@ -42,7 +42,6 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
 export default async function BlogPage({ params }: Readonly<BlogPageProps>) {
   const { locale } = await params
 
-  // Validate locale
   if (!Object.values(SupportedLocales).includes(locale as SupportedLocales)) {
     notFound()
   }
@@ -62,5 +61,4 @@ export default async function BlogPage({ params }: Readonly<BlogPageProps>) {
   }
 }
 
-// ISR Configuration - Revalidate every 10 minutes (600 seconds)
 export const revalidate = 600

@@ -1,3 +1,4 @@
+import { getHighlightedTitleParts } from "@/lib/utils"
 import type { CommitmentStatistics } from "@/types"
 
 interface CommitmentStatisticsSectionProps {
@@ -6,10 +7,14 @@ interface CommitmentStatisticsSectionProps {
 
 export function CommitmentStatisticsSection({ statistics }: Readonly<CommitmentStatisticsSectionProps>) {
   return (
-    <section className="py-12 md:py-20">
+    <section className="py-12 md:py-20 bg-muted/30">
       <div className="mx-auto max-w-5xl space-y-8 px-6 md:space-y-16">
         <div className="relative z-10 mx-auto max-w-3xl space-y-6 text-center">
-          <h2 className="text-4xl font-semibold lg:text-5xl">{statistics.title}</h2>
+          <h2 className="text-4xl font-semibold lg:text-5xl">
+            {getHighlightedTitleParts(statistics.title, { mode: 'indices', indices: [2, 4] }).map((p, i) => (
+              <span key={i} className={p.isWord && p.highlight ? 'text-primary' : undefined}>{p.text}</span>
+            ))}
+          </h2>
           {statistics.description && (
             <p className="text-muted-foreground">{statistics.description}</p>
           )}
@@ -18,8 +23,8 @@ export function CommitmentStatisticsSection({ statistics }: Readonly<CommitmentS
         <div className="grid gap-0.5 *:text-center sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {statistics.statistics.map((stat, index) => (
             <div key={index} className="rounded-md space-y-4 border py-12 first:md:col-span-2 first:lg:col-span-1 last:md:col-span-2 last:lg:col-span-1">
-              <div className="text-5xl font-bold">{stat.value}</div>
-              <p>{stat.label}</p>
+              <div className="text-5xl font-bold text-primary">{stat.value}</div>
+              <p className="text-muted-foreground">{stat.label}</p>
             </div>
           ))}
         </div>

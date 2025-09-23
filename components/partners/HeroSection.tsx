@@ -3,33 +3,26 @@ import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import type { Hero } from "@/types"
 import { PARTNERS_PAGE_IDS, PLACEHOLDER_IMAGE } from "@/lib/contants"
+import { getHighlightedTitleParts } from "@/lib/utils"
+import { BackgroundRippleEffect } from "@/components/ui/background-ripple-effect"
 
 interface HeroSectionProps {
   hero: Hero
 }
 
 export function HeroSection({ hero }: Readonly<HeroSectionProps>) {
-  const renderTitle = (title: string) => {
-    const m = title.match(/^(.*?)(\s*)(\S+)\s*$/)
-    if (!m) return title
-    const [, before, space, last] = m
-    return (
-      <>
-        {before}
-        {space}
-        <span className="text-primary">{last}</span>
-      </>
-    )
-  }
 
   return (
     <section className="relative py-20 lg:py-32 overflow-hidden" id={PARTNERS_PAGE_IDS.HERO}>
-      <div className="container px-4 mx-auto">
+      <BackgroundRippleEffect rows={15} />
+      <div className="relative z-10 container px-4 mx-auto">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-8">
             <div className="space-y-4">
               <h1 className="text-2xl md:text-3xl lg:text-5xl leading-tight font-bold tracking-tight">
-                {renderTitle(hero.title)}
+                {getHighlightedTitleParts(hero.title, { mode: 'indices', indices: [1, 3] }).map((p, i) => (
+                  <span key={i} className={p.isWord && p.highlight ? 'text-primary' : undefined}>{p.text}</span>
+                ))}
               </h1>
               <p className="text-xl text-muted-foreground leading-relaxed">
                 {hero.description}
