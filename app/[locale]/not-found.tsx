@@ -1,6 +1,6 @@
-import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { TypographyH1, TypographyP } from '@/components/ui/typography'
+import { LocalizedLink } from '@/components/global'
 
 export default function NotFound() {
   return (
@@ -17,10 +17,10 @@ export default function NotFound() {
         </TypographyP>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button asChild>
-            <Link href="/">Go Home</Link>
+            <LocalizedLink href="/">Go Home</LocalizedLink>
           </Button>
           <Button variant="outline" asChild>
-            <Link href="/blog">Visit Blog</Link>
+            <LocalizedLink href="/blog">Visit Blog</LocalizedLink>
           </Button>
         </div>
       </div>

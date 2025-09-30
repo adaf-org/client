@@ -10,6 +10,7 @@ import type { Header, Language, NavigationTab } from "@/types"
 import Image from "next/image"
 import { ThemeToggle } from "./ThemeToggle"
 import { GLOBAL_IDS } from "@/lib/contants"
+import { localizeHref } from "@/lib/utils"
 
 interface NavbarProps {
   header: Header
@@ -19,17 +20,13 @@ interface NavbarProps {
 
 export function Navbar({ header, languages, currentLocale }: Readonly<NavbarProps>) {
   const [isOpen, setIsOpen] = useState(false)
-  
-  const getLocalizedHref = (href: string): string => {
-    if (href === "#" || href === "/") return `/${currentLocale}`
-    return href.startsWith("/") ? `/${currentLocale}${href}` : `/${currentLocale}/${href}`
-  }
+
 
   const renderNavigationTabs = (tabs: NavigationTab[], isMobile = false) => {
     return tabs.map((tab, index) => (
       <Link
         key={`${tab.label}-${index}`}
-        href={getLocalizedHref(tab.href)}
+        href={localizeHref(tab.href, currentLocale)}
         className={`${
           isMobile
             ? "text-lg font-medium text-muted-foreground transition-colors hover:text-primary"

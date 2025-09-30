@@ -25,7 +25,7 @@ export function TestimonialsSection({ data }: Readonly<TestimonialsSectionProps>
           <Badge variant="secondary" className="bg-primary/10 text-primary hover:bg-primary/20 text-sm font-semibold uppercase tracking-wide mb-4">
             {data.tagline}
           </Badge>
-          <TypographyH2 className="text-4xl md:text-5xl font-bold mb-6 border-0 pb-0">
+          <TypographyH2 className="font-bold mb-6 border-0 pb-0">
             {getHighlightedTitleParts(data.title, { mode: 'indices', indices: [1, 3] }).map((p, i) => (
               <span key={i} className={p.isWord && p.highlight ? 'text-primary' : undefined}>{p.text}</span>
             ))}

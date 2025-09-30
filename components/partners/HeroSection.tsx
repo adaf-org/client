@@ -1,10 +1,11 @@
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
-import Link from "next/link"
 import type { Hero } from "@/types"
 import { PARTNERS_PAGE_IDS, PLACEHOLDER_IMAGE } from "@/lib/contants"
 import { getHighlightedTitleParts } from "@/lib/utils"
 import { BackgroundRippleEffect } from "@/components/ui/background-ripple-effect"
+import { LocalizedLink } from "@/components/global"
+import { TypographyH1 } from "../ui/typography"
 
 interface HeroSectionProps {
   hero: Hero
@@ -19,11 +20,11 @@ export function HeroSection({ hero }: Readonly<HeroSectionProps>) {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-8">
             <div className="space-y-4">
-              <h1 className="text-2xl md:text-3xl lg:text-5xl leading-tight font-bold tracking-tight">
+              <TypographyH1 className="leading-tight font-bold tracking-tight">
                 {getHighlightedTitleParts(hero.title, { mode: 'indices', indices: [1, 3] }).map((p, i) => (
                   <span key={i} className={p.isWord && p.highlight ? 'text-primary' : undefined}>{p.text}</span>
                 ))}
-              </h1>
+              </TypographyH1>
               <p className="text-xl text-muted-foreground leading-relaxed">
                 {hero.description}
               </p>
@@ -31,9 +32,9 @@ export function HeroSection({ hero }: Readonly<HeroSectionProps>) {
             
             {hero.cta_button && (
               <Button asChild size="lg" className="text-lg px-8 py-6">
-                <Link href={hero.cta_button.href ?? `#${PARTNERS_PAGE_IDS.PRODUCT}`}>
+                <LocalizedLink href={hero.cta_button.href ?? `#${PARTNERS_PAGE_IDS.PRODUCT}`}>
                   {hero.cta_button.label}
-                </Link>
+                </LocalizedLink>
               </Button>
             )}
           </div>

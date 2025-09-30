@@ -25,7 +25,7 @@ import {
   TypographyTableHead,
   TypographyTableCell,
 } from "@/components/ui/typography"
-import Link from "next/link"
+import { LocalizedLink } from "@/components/global"
 import { Button } from "../ui/button"
 import { useRouter } from "next/navigation"
 import { BlogRecommendations } from "./BlogRecommendations"
@@ -125,15 +125,15 @@ const markdownComponents: Components = {
     a: ({ href = "#", children, ...props }) => {
       const uniqueHref = href === "#" ? `#link-${Math.random().toString(36).slice(2, 9)}` : href;
       return (
-        <Link 
-          href={uniqueHref} 
+        <LocalizedLink 
+          href={uniqueHref as string} 
           className="text-primary hover:text-primary/80 underline underline-offset-4 transition-colors font-medium"
           target="_blank"
           rel="noopener noreferrer"
           {...props}
         >
           {children}
-        </Link>
+        </LocalizedLink>
       );
     },
     img: ({ src, alt }) => (
@@ -215,7 +215,7 @@ export function BlogDetail({ post, allPosts = [], locale = "en" }: Readonly<Blog
                     alt={post.author_image.alt ?? post.author_name}
                     width={60}
                     height={60}
-                    className="rounded-full object-cover"
+                    className="rounded-full object-cover w-12 h-12"
                   />
                 )}
                 <div>

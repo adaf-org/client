@@ -25,6 +25,6 @@ function getOptionalEnvVar(name: string, value: string | undefined): string | un
     STRAPI_API_URL: validateEnvVar("NEXT_PUBLIC_STRAPI_API_URL", process.env.NEXT_PUBLIC_STRAPI_API_URL),
     NODE_ENV: process.env.NODE_ENV ?? "development",
     STRAPI_API_TOKEN: getOptionalEnvVar("STRAPI_API_TOKEN", process.env.STRAPI_API_TOKEN),
-    CLIENT_URL: getOptionalEnvVar("CLIENT_URL", process.env.CLIENT_URL)
+    CLIENT_URL: validateEnvVar("CLIENT_URL", process.env.NEXT_PUBLIC_CLIENT_URL)
   }
   
