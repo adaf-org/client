@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import { BlogDetail } from "@/components/blog"
 import { getBlogPost, getAllBlogPostIds, getBlogData } from "@/actions"
 import { SupportedLocales } from "@/types"
+import { getDictionary, mapToLocale } from "@/lib/dictionaries"
 
 interface BlogDetailPageProps {
   params: Promise<{
@@ -85,9 +86,10 @@ export default async function BlogDetailPage({ params }: Readonly<BlogDetailPage
   }
 
   try {
-    const [post, blogData] = await Promise.all([
+    const [post, blogData, dict] = await Promise.all([
       getBlogPost(postId, locale as SupportedLocales),
-      getBlogData(locale as SupportedLocales)
+      getBlogData(locale as SupportedLocales),
+      getDictionary(mapToLocale(locale)),
     ])
     
     const allPosts = blogData?.posts?.posts ?? []
@@ -97,6 +99,13 @@ export default async function BlogDetailPage({ params }: Readonly<BlogDetailPage
         post={post} 
         allPosts={allPosts}
         locale={locale}
+        labels={{
+          back: dict.common.back,
+          author: dict.common.author,
+          share_post: dict.common.share_post,
+          share_post_link: dict.common.share_post_link,
+          share_post_copied: dict.common.share_post_copied,
+        }}
       />
     )
   } catch {

@@ -4,9 +4,9 @@ import { IndustrySectionData } from "@/types"
 import { Badge } from "../ui/badge"
 import { GlowingEffect } from "../ui/glowing-effect"
 import { TypographyH2, TypographyP, TypographyLarge, TypographyMuted } from "@/components/ui/typography"
-import Link from "next/link"
 import { HOME_PAGE_IDS, ROUTES_PAGES } from "@/lib/contants"
 import { getHighlightedTitleParts } from "@/lib/utils"
+import { LocalizedLink } from "@/components/global"
 
 interface IndustriesSectionProps {
   data: IndustrySectionData
@@ -65,7 +65,7 @@ export function IndustriesSection({ data }: Readonly<IndustriesSectionProps>) {
                       variant="link" 
                       className="text-sm text-primary hover:text-primary/80 p-0 font-normal w-auto"
                       >
-                        <Link href={industry.cta.href || ROUTES_PAGES.BLOG}>{industry.cta.label}</Link>
+                        <LocalizedLink href={industry.cta.href || ROUTES_PAGES.BLOG}>{industry.cta.label}</LocalizedLink>
                   </Button>
                 </div>
               )

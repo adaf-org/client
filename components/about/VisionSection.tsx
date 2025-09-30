@@ -1,6 +1,7 @@
 import Image from "next/image"
 import type { Section } from "@/types"
 import { getHighlightedTitleParts } from "@/lib/utils"
+import { TypographyH2 } from "../ui/typography"
 
 interface VisionSectionProps {
   vision: Section
@@ -12,11 +13,11 @@ export function VisionSection({ vision }: Readonly<VisionSectionProps>) {
       <div className="container px-4 mx-auto">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
-            <h2 className="text-3xl lg:text-4xl font-bold">
+            <TypographyH2 className="text-3xl lg:text-4xl font-bold">
               {getHighlightedTitleParts(vision.title, { mode: 'index', index: 1 }).map((p, i) => (
                 <span key={i} className={p.isWord && p.highlight ? 'text-primary' : undefined}>{p.text}</span>
               ))}
-            </h2>
+            </TypographyH2>
             <p className="text-lg text-muted-foreground leading-relaxed">
               {vision.description}
             </p>

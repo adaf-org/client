@@ -2,6 +2,7 @@ import { getPartnersPageData } from "@/actions"
 import { Partners } from "@/components/partners"
 import { SupportedLocales } from "@/types"
 import { notFound } from "next/navigation"
+import { getDictionary, mapToLocale } from "@/lib/dictionaries"
 
 interface PartnersPageProps {
   params: Promise<{ locale: string }>
@@ -15,8 +16,11 @@ export default async function PartnersPage({ params }: Readonly<PartnersPageProp
   }
 
   try {
-    const partnersData = await getPartnersPageData(locale)
-    return <Partners partnersData={partnersData} />
+    const [partnersData, dict] = await Promise.all([
+      getPartnersPageData(locale),
+      getDictionary(mapToLocale(locale)),
+    ])
+    return <Partners partnersData={partnersData} dict={dict} />
   } catch {
     notFound()
   }

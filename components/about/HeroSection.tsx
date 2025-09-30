@@ -16,12 +16,12 @@ export function HeroSection({ hero }: Readonly<HeroSectionProps>) {
       <BackgroundRippleEffect />
       <Card className="relative z-10 border-0 shadow-none bg-transparent p-0 container mx-auto">
         <CardContent className="p-4 md:p-0 grid items-center justify-center md:text-center space-y-6">
-          <TypographyH1 className="text-2xl md:text-3xl lg:text-5xl font-bold leading-tight w-full">
+          <TypographyH1 className="font-bold leading-tight max-w-6xl mx-auto">
             {getHighlightedTitleParts(hero.title, { mode: 'indices', indices: [1, 3, 5] }).map((p, i) => (
               <span key={i} className={p.isWord && p.highlight ? 'text-primary' : undefined}>{p.text}</span>
             ))}
           </TypographyH1>
-          <TypographyLead className="text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
+          <TypographyLead className="leading-relaxed max-w-3xl mx-auto">
             {hero.description}
           </TypographyLead>
         </CardContent>

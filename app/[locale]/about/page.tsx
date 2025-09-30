@@ -2,6 +2,7 @@ import { getAboutPageData } from "@/actions"
 import { About } from "@/components/about"
 import { SupportedLocales } from "@/types"
 import { notFound } from "next/navigation"
+import { getDictionary, mapToLocale } from "@/lib/dictionaries"
 
 interface AboutPageProps {
   params: Promise<{ locale: string }>
@@ -15,8 +16,11 @@ export default async function AboutPage({ params }: Readonly<AboutPageProps>) {
   }
 
   try {
-    const aboutData = await getAboutPageData(locale)
-    return <About aboutData={aboutData} />
+    const [aboutData, dict] = await Promise.all([
+      getAboutPageData(locale),
+      getDictionary(mapToLocale(locale)),
+    ])
+    return <About aboutData={aboutData} dict={dict} />
   } catch {
     notFound()
   }

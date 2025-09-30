@@ -5,6 +5,7 @@ import * as LucideIcons from "lucide-react"
 import { CTASection } from "./CTASection"
 import { type Dictionary } from "@/lib/dictionaries"
 import { GLOBAL_IDS } from "@/lib/contants"
+import { LocalizedLink } from "@/components/global"
 
 interface FooterProps {
   footer: FooterType
@@ -69,9 +70,9 @@ export function Footer({ footer, dict }: Readonly<FooterProps>) {
             <ul className="space-y-2">
               {footer.quick_links.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="text-muted-foreground hover:text-primary transition-colors">
+                  <LocalizedLink href={link.href} className="text-muted-foreground hover:text-primary transition-colors">
                     {link.label}
-                  </Link>
+                  </LocalizedLink>
                 </li>
               ))}
             </ul>

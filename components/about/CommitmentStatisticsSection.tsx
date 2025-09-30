@@ -1,5 +1,6 @@
 import { getHighlightedTitleParts } from "@/lib/utils"
 import type { CommitmentStatistics } from "@/types"
+import { TypographyH2 } from "../ui/typography"
 
 interface CommitmentStatisticsSectionProps {
   statistics: CommitmentStatistics
@@ -10,11 +11,11 @@ export function CommitmentStatisticsSection({ statistics }: Readonly<CommitmentS
     <section className="py-12 md:py-20 bg-muted/30">
       <div className="mx-auto max-w-5xl space-y-8 px-6 md:space-y-16">
         <div className="relative z-10 mx-auto max-w-3xl space-y-6 text-center">
-          <h2 className="text-4xl font-semibold lg:text-5xl">
+          <TypographyH2 className="text-3xl font-semibold lg:text-4xl">
             {getHighlightedTitleParts(statistics.title, { mode: 'indices', indices: [2, 4] }).map((p, i) => (
               <span key={i} className={p.isWord && p.highlight ? 'text-primary' : undefined}>{p.text}</span>
             ))}
-          </h2>
+          </TypographyH2>
           {statistics.description && (
             <p className="text-muted-foreground">{statistics.description}</p>
           )}

@@ -1,8 +1,8 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { TypographyH3, TypographyP } from "@/components/ui/typography"
 import { FocusArea } from "@/types"
-import Link from "next/link"
 import { HOME_PAGE_IDS, ROUTES_PAGES } from "@/lib/contants"
+import { LocalizedLink } from "@/components/global"
 
 interface FocusAreaSectionProps {
   data: FocusArea
@@ -18,7 +18,7 @@ export function FocusAreaSection({ data }: Readonly<FocusAreaSectionProps>) {
               <Card key={area.title} className="text-left flex-none border-0 shadow-none rounded-none bg-transparent p-0 w-full sm:w-auto">
                 <CardHeader className="space-y-6 p-0 md:pb-6">
                   <CardTitle className="p-0">
-                    <TypographyH3 className="text-xl md:text-2xl font-bold text-primary/60 group-hover:text-primary/80 transition-colors leading-tight">
+                    <TypographyH3 className="text-lg sm:text-xl font-bold text-primary/60 group-hover:text-primary/80 transition-colors leading-tight">
                       {area.title}
                     </TypographyH3>
                   </CardTitle>
@@ -27,10 +27,10 @@ export function FocusAreaSection({ data }: Readonly<FocusAreaSectionProps>) {
                   <TypographyP className="text-muted-foreground leading-relaxed">
                     {area.description}
                   </TypographyP>
-                    <Link href={area.cta.href || ROUTES_PAGES.BLOG} className="inline-flex items-center h-auto text-primary font-semibold hover:text-primary/80">
+                    <LocalizedLink href={area.cta.href || ROUTES_PAGES.BLOG} className="inline-flex items-center h-auto text-primary font-semibold hover:text-primary/80">
                       {area.cta.label}
                       <span className="ml-1">→</span>
-                    </Link>
+                    </LocalizedLink>
                 </CardContent>
               </Card>
             )
