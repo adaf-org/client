@@ -25,7 +25,14 @@
     "contact_us": "Nous Contacter",
     "loading": "Chargement...",
     "error": "Une erreur s'est produite",
-    "try_again": "Réessayer"
+    "try_again": "Réessayer",
+    "back": "Retour",
+    "author": "Auteur",
+    "share_post": "Partager l'article",
+    "share_post_link": "Partager le lien de l'article",
+    "share_post_copied": "Lien de l'article copié !",
+    "powering_best_impact": "Meilleur impact",
+    "team": "Équipe"
   },
   "blog": {
     "read_article": "Lire l'Article",

@@ -5,12 +5,14 @@ import { ProgressiveBlur } from "@/components/ui/progressive-blur";
 import { PARTNERS_PAGE_IDS, PLACEHOLDER_IMAGE } from "@/lib/contants";
 import { getHighlightedTitleParts } from "@/lib/utils";
 import { TypographyH2, TypographyLead } from "../ui/typography";
+import type { Dictionary } from "@/lib/dictionaries";
 
 interface BrandSectionProps {
   brand: BrandSection;
+  dict: Dictionary;
 }
 
-export function BrandSection({ brand }: Readonly<BrandSectionProps>) {
+export function BrandSection({ brand, dict }: Readonly<BrandSectionProps>) {
   return (
     <section className="py-20 bg-muted/50" id={PARTNERS_PAGE_IDS.BRAND}>
       <div className="container px-4 mx-auto">
@@ -29,7 +31,7 @@ export function BrandSection({ brand }: Readonly<BrandSectionProps>) {
           <div className="flex flex-col items-center md:flex-row">
             <div className="md:max-w-44 md:border-r md:pr-6 mb-12 md:mb-0">
               <p className="text-center md:text-end text-lg md:text-sm text-muted-foreground">
-                Powering the best impact
+                {dict.common.powering_best_impact}
               </p>
             </div>
             <div className="relative flex-1 md:ml-0">

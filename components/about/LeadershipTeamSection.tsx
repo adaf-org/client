@@ -5,17 +5,19 @@ import { TypographyH2, TypographyLead } from "@/components/ui/typography"
 import { PLACEHOLDER_IMAGE } from "@/lib/contants"
 import { LinkIcon } from "lucide-react"
 import { getHighlightedTitleParts } from "@/lib/utils"
+import type { Dictionary } from "@/lib/dictionaries"
 
 interface LeadershipTeamSectionProps {
   team: LeadershipTeam
+  dict: Dictionary
 }
 
-export function LeadershipTeamSection({ team }: Readonly<LeadershipTeamSectionProps>) {
+export function LeadershipTeamSection({ team, dict }: Readonly<LeadershipTeamSectionProps>) {
   return (
     <section className="bg-muted/30 py-16 md:py-32 dark:bg-transparent">
       <div className="mx-auto max-w-5xl border-t px-6">
         <span className="text-caption text-primary -ml-6 -mt-3.5 block w-max bg-gray-50 px-6 dark:bg-gray-950">
-          Team
+          {dict.common.team}
         </span>
 
         <div className="mt-12 gap-4 sm:grid sm:grid-cols-2 md:mt-24">

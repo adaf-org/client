@@ -25,7 +25,14 @@
     "contact_us": "Contact Us",
     "loading": "Loading...",
     "error": "Something went wrong",
-    "try_again": "Try Again"
+    "try_again": "Try Again",
+    "back": "Back",
+    "author": "Author",
+    "share_post": "Share post",
+    "share_post_link": "Share post link",
+    "share_post_copied": "Post link copied!",
+    "powering_best_impact": "Powering the best impact",
+    "team": "Team"
   },
   "blog": {
     "read_article": "Read Article",

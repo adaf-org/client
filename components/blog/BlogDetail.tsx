@@ -34,6 +34,13 @@ interface BlogDetailProps {
   post: BlogPost
   allPosts?: BlogPost[]
   locale?: string
+  labels?: {
+    back: string
+    author: string
+    share_post: string
+    share_post_link: string
+    share_post_copied: string
+  }
 }
 
 const markdownComponents: Components = {
@@ -182,8 +189,15 @@ const markdownComponents: Components = {
     ),
 };
 
-export function BlogDetail({ post, allPosts = [], locale = "en" }: Readonly<BlogDetailProps>) {
+export function BlogDetail({ post, allPosts = [], locale = "en", labels }: Readonly<BlogDetailProps>) {
   const router = useRouter()
+  const i18n = {
+    back: labels?.back ?? "Back",
+    author: labels?.author ?? "Author",
+    share_post: labels?.share_post ?? "Share post",
+    share_post_link: labels?.share_post_link ?? "Share post link",
+    share_post_copied: labels?.share_post_copied ?? "Post link copied!",
+  }
   return (
     <article className="py-16">
       <div className="container px-4 mx-auto">
@@ -196,7 +210,7 @@ export function BlogDetail({ post, allPosts = [], locale = "en" }: Readonly<Blog
               </Badge>
               <Button variant={'outline'} size={'sm'} onClick={() => router.back()} className="cursor-pointer">
                 <ChevronLeft className="mr-1 h-4 w-4" />
-                Back
+                {i18n.back}
               </Button>
               </div>
               <h1 className="text-3xl md:text-4xl font-bold leading-tight mb-6">
@@ -220,7 +234,7 @@ export function BlogDetail({ post, allPosts = [], locale = "en" }: Readonly<Blog
                 )}
                 <div>
                   <p className="font-semibold text-lg">{post.author_name}</p>
-                  <p className="text-muted-foreground">Author</p>
+                  <p className="text-muted-foreground">{i18n.author}</p>
                 </div>
               </div>
               
@@ -230,9 +244,9 @@ export function BlogDetail({ post, allPosts = [], locale = "en" }: Readonly<Blog
                   <span className="text-sm">{calculateReadingTime(post.post_content)}</span>
                 </div>
                 <SharePost 
-                  title="Share post"
-                  tooltipText="Share post link"
-                  successMessage="Post link copied!"
+                  title={i18n.share_post}
+                  tooltipText={i18n.share_post_link}
+                  successMessage={i18n.share_post_copied}
                 />
               </div>
             </div>
