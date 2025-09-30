@@ -1,26 +1,28 @@
 import Image from "next/image"
 import Link from "next/link"
 import type { LeadershipTeam } from "@/types"
-import { TypographyH2, TypographyLead, TypographyH3 } from "@/components/ui/typography"
+import { TypographyH2, TypographyLead } from "@/components/ui/typography"
 import { PLACEHOLDER_IMAGE } from "@/lib/contants"
 import { LinkIcon } from "lucide-react"
 import { getHighlightedTitleParts } from "@/lib/utils"
+import type { Dictionary } from "@/lib/dictionaries"
 
 interface LeadershipTeamSectionProps {
   team: LeadershipTeam
+  dict: Dictionary
 }
 
-export function LeadershipTeamSection({ team }: Readonly<LeadershipTeamSectionProps>) {
+export function LeadershipTeamSection({ team, dict }: Readonly<LeadershipTeamSectionProps>) {
   return (
     <section className="bg-muted/30 py-16 md:py-32 dark:bg-transparent">
       <div className="mx-auto max-w-5xl border-t px-6">
         <span className="text-caption text-primary -ml-6 -mt-3.5 block w-max bg-gray-50 px-6 dark:bg-gray-950">
-          Team
+          {dict.common.team}
         </span>
 
         <div className="mt-12 gap-4 sm:grid sm:grid-cols-2 md:mt-24">
           <div className="sm:w-2/5">
-            <TypographyH2 className="border-0 p-0 text-3xl font-bold sm:text-4xl">
+            <TypographyH2 className="border-0 p-0 text-2xl font-bold sm:text-3xl">
             {getHighlightedTitleParts(team.title ?? "Our dream team", { mode: 'indices', indices: [2, 4] }).map((p, i) => (
               <span key={i} className={p.isWord && p.highlight ? 'text-primary' : undefined}>{p.text}</span>
             ))}
@@ -48,9 +50,9 @@ export function LeadershipTeamSection({ team }: Readonly<LeadershipTeamSectionPr
                 />
                 <div className="px-2 pt-2 sm:pb-0 sm:pt-4">
                   <div className="flex justify-between">
-                    <TypographyH3 className="m-0 text-base font-medium transition-all duration-500 group-hover:tracking-wider">
+                    <TypographyLead className="m-0 text-base font-medium transition-all duration-500 group-hover:tracking-wider">
                       {member.name}
-                    </TypographyH3>
+                    </TypographyLead>
                     <span className="text-xs">
                       _{String(index + 1).padStart(2, "0")}
                     </span>

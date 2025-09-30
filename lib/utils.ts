@@ -1,5 +1,7 @@
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
+import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from "@/lib/language-config"
+import { env } from "@/lib/env"
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -28,6 +30,21 @@ export function calculateReadingTime(text: string): string {
   }
   
   return `${minutes} min read`
+}
+
+/**
+ * Formats an ISO date string into a readable localized date, e.g., "July 10, 2025"
+ */
+export function formatDate(
+  dateString: string | null,
+  locale: string = 'en',
+  options?: Intl.DateTimeFormatOptions
+): string {
+  if (!dateString) return ""
+  const date = new Date(dateString)
+  if (Number.isNaN(date.getTime())) return ""
+  const fmt: Intl.DateTimeFormatOptions = options ?? { year: 'numeric', month: 'long', day: 'numeric' }
+  return new Intl.DateTimeFormat(locale, fmt).format(date)
 }
 
 /**
@@ -164,4 +181,55 @@ export function getHighlightedTitleParts(title: string, strategy: HighlightStrat
       highlight: shouldHighlightWord(t.text, t.wordIndex, strategy),
     }
   })
+}
+
+// -----------------------------
+// Locale-aware link utilities
+// -----------------------------
+
+/** Returns true for external or non-http paths that should not be localized */
+export function isExternalUrl(href: string): boolean {
+  const lower = href.toLowerCase().trim()
+  return (
+    lower.startsWith("http://") ||
+    lower.startsWith("https://") ||
+    lower.startsWith("mailto:") ||
+    lower.startsWith("tel:") ||
+    lower.startsWith("data:") ||
+    lower.startsWith("javascript:")
+  )
+}
+
+/** Extract the locale from a pathname like "/fr/partners". Falls back to DEFAULT_LOCALE. */
+export function getLocaleFromPathname(pathname: string): string {
+  const segments = pathname.split("/").filter(Boolean)
+  const maybeLocale = segments[0]
+  return SUPPORTED_LOCALES.includes(maybeLocale) ? maybeLocale : DEFAULT_LOCALE
+}
+
+/**
+ * Prefix an internal href with the provided locale.
+ * - Keeps anchors (e.g. "#section") unchanged
+ * - Leaves external URLs as-is
+ * - Normalizes already-localized paths to the target locale
+ * - Preserves query string and hash
+ */
+export function localizeHref(href: string, locale: string): string {
+  const raw = href.trim()
+  if (!raw) return `/${locale}`
+  if (raw.startsWith("#")) return raw
+  if (isExternalUrl(raw)) return raw
+
+  const base = env.CLIENT_URL
+  const url = new URL(raw, base)
+  const pathname = url.pathname
+  const segments = pathname.split("/").filter(Boolean)
+
+  if (segments.length > 0 && SUPPORTED_LOCALES.includes(segments[0])) {
+    segments.shift()
+  }
+
+  const normalizedPath = segments.length ? `/${segments.join('/')}` : ""
+  const localized = `/${locale}${normalizedPath || ""}`
+  return `${localized}${url.search}${url.hash}`
 }

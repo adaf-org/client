@@ -47,6 +47,13 @@ export type Dictionary = {
     loading: string
     error: string
     try_again: string
+    back: string
+    author: string
+    share_post: string
+    share_post_link: string
+    share_post_copied: string
+    powering_best_impact: string
+    team: string
   }
   blog: {
     read_article: string

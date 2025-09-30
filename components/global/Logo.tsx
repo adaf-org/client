@@ -1,7 +1,7 @@
 import Image from "next/image"
-import Link from "next/link"
 import type { ImageAsset } from "@/types"
 import { PLACEHOLDER_IMAGE } from "@/lib/contants"
+import { LocalizedLink } from "@/components/global"
 
 interface LogoProps {
   logo: ImageAsset
@@ -10,7 +10,7 @@ interface LogoProps {
 
 export function Logo({ logo, className = "" }: Readonly<LogoProps>) {
   return (
-    <Link href="/" className={`flex items-center ${className}`}>
+    <LocalizedLink href="/" className={`flex items-center ${className}`}>
       <Image
         src={logo.url ?? PLACEHOLDER_IMAGE}
         alt={logo.alt ?? "ADAF Logo"}
@@ -19,6 +19,6 @@ export function Logo({ logo, className = "" }: Readonly<LogoProps>) {
         className="h-10 w-auto"
         priority
       />
-    </Link>
+    </LocalizedLink>
   )
 }

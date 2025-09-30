@@ -1,11 +1,11 @@
 import Image from "next/image"
-import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Tabs } from "@/components/ui/animated-tabs"
 import type { Product, ProductSection as ProductSectionType } from "@/types"
 import { PARTNERS_PAGE_IDS, PLACEHOLDER_IMAGE } from "@/lib/contants"
+import { LocalizedLink } from "@/components/global"
 
 interface ProductSectionProps {
   product: ProductSectionType
@@ -31,9 +31,9 @@ const ProductContent = ({ productItem }: { productItem: Product }) => {
           </p>
           {productItem.cta_button && (
             <Button asChild variant="outline">
-              <Link href={productItem.cta_button.href || "#"}>
+              <LocalizedLink href={productItem.cta_button.href || "#"}>
                 {productItem.cta_button.label}
-              </Link>
+              </LocalizedLink>
             </Button>
           )}
         </CardContent>

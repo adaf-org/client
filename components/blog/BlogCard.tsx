@@ -3,7 +3,7 @@ import Link from "next/link"
 import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { BlogPost } from "@/types"
-import { getTruncatedTextStyles } from "@/lib/utils"
+import { getTruncatedTextStyles, formatDate } from "@/lib/utils"
 
 interface BlogCardProps {
   post: BlogPost
@@ -11,6 +11,7 @@ interface BlogCardProps {
 }
 
 export function BlogCard({ post, locale = "en" }: Readonly<BlogCardProps>) {
+  const displayDate = formatDate(post.published_at ?? post.created_at, locale)
   return (
     <Card className="overflow-hidden hover:shadow-lg transition-shadow duration-300 group p-0">
       <Link href={`/${locale}/blog/${post.id}-${post.title}`}>
@@ -30,7 +31,7 @@ export function BlogCard({ post, locale = "en" }: Readonly<BlogCardProps>) {
           </div>
         </div>
         <div className="space-y-3 px-2 py-4">
-          <p className="text-[.625rem] text-muted-foreground flex items-center justify-between"><span>{post.author_name}</span> <span>july 10, 2025</span></p>
+          <p className="text-[.625rem] text-muted-foreground flex items-center justify-between"><span>{post.author_name}</span> <span>{displayDate}</span></p>
           <h3 
             className="text-base text-foreground text-center leading-tight group-hover:text-primary transition-colors"
             style={getTruncatedTextStyles(2)}
