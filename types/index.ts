@@ -225,6 +225,8 @@ export interface BlogPost {
   author_image: ImageAsset | null
   post_image: ImageAsset | null
   post_content: string
+  published_at: string | null
+  created_at: string | null
 }
 
 export interface BlogPostsSection {

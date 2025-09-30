@@ -33,6 +33,21 @@ export function calculateReadingTime(text: string): string {
 }
 
 /**
+ * Formats an ISO date string into a readable localized date, e.g., "July 10, 2025"
+ */
+export function formatDate(
+  dateString: string | null,
+  locale: string = 'en',
+  options?: Intl.DateTimeFormatOptions
+): string {
+  if (!dateString) return ""
+  const date = new Date(dateString)
+  if (Number.isNaN(date.getTime())) return ""
+  const fmt: Intl.DateTimeFormatOptions = options ?? { year: 'numeric', month: 'long', day: 'numeric' }
+  return new Intl.DateTimeFormat(locale, fmt).format(date)
+}
+
+/**
  * Truncates text to fit within a specified number of lines with ellipsis
  * 
  * @param text - The text content to truncate
