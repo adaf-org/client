@@ -25,3 +25,66 @@ export const PARTNERS_PAGE_IDS = {
   PRODUCT: 'product',
   BRAND: 'brand',
 }
+
+/**
+ * Centralized cache tags for ISR revalidation
+ * Used across API client and webhook revalidation
+ */
+export const CACHE_TAGS = {
+  // Blog content
+  BLOG_POSTS: 'blog-posts',
+  BLOG_POSTS_EN: 'blog-posts-en',
+  BLOG_POSTS_FR: 'blog-posts-fr',
+  
+  // Page content
+  HOME_PAGE: 'home-page',
+  HOME_PAGE_EN: 'home-page-en',
+  HOME_PAGE_FR: 'home-page-fr',
+  
+  ABOUT_PAGE: 'about-page',
+  ABOUT_PAGE_EN: 'about-page-en',
+  ABOUT_PAGE_FR: 'about-page-fr',
+  
+  PARTNERS_PAGE: 'partners-page',
+  PARTNERS_PAGE_EN: 'partners-page-en',
+  PARTNERS_PAGE_FR: 'partners-page-fr',
+  
+  // Global data
+  GLOBAL_DATA: 'global-data',
+  GLOBAL_DATA_EN: 'global-data-en',
+  GLOBAL_DATA_FR: 'global-data-fr',
+  
+  // System data
+  LOCALES: 'locales',
+  PAGES: 'pages',
+} as const
+
+/**
+ * Helper functions to generate locale-specific cache tags
+ */
+export const getCacheTags = {
+  blogPosts: (locale?: string) => [
+    CACHE_TAGS.BLOG_POSTS,
+    ...(locale ? [`${CACHE_TAGS.BLOG_POSTS}-${locale}` as const] : [])
+  ],
+  
+  homePage: (locale?: string) => [
+    CACHE_TAGS.HOME_PAGE,
+    ...(locale ? [`${CACHE_TAGS.HOME_PAGE}-${locale}` as const] : [])
+  ],
+  
+  aboutPage: (locale?: string) => [
+    CACHE_TAGS.ABOUT_PAGE,
+    ...(locale ? [`${CACHE_TAGS.ABOUT_PAGE}-${locale}` as const] : [])
+  ],
+  
+  partnersPage: (locale?: string) => [
+    CACHE_TAGS.PARTNERS_PAGE,
+    ...(locale ? [`${CACHE_TAGS.PARTNERS_PAGE}-${locale}` as const] : [])
+  ],
+  
+  globalData: (locale?: string) => [
+    CACHE_TAGS.GLOBAL_DATA,
+    ...(locale ? [`${CACHE_TAGS.GLOBAL_DATA}-${locale}` as const] : [])
+  ],
+}
