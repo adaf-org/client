@@ -1,6 +1,5 @@
 /**
  * Centralized API client with ISR support
- * Combines the benefits of fetch (ISR) with axios-like reusability
  */
 
 import { env } from "./env.server"

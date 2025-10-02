@@ -1,10 +1,11 @@
 import { ApiEndpoints, BlogData, SupportedLocales, BlogPost } from "@/types"
 import { api } from "@/lib/api.client"
+import { getCacheTags } from "@/lib/contants"
 
 export async function getBlogData(locale: SupportedLocales): Promise<BlogData> {
   const url = `${ApiEndpoints.CLIENT_BLOG}?locale=${locale}`
   return await api.get<BlogData>(url, {
-    tags: ['blog-posts', `blog-posts-${locale}`],
+    tags: getCacheTags.blogPosts(locale),
     revalidate: 600,
   })
 }

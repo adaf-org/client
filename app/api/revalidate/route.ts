@@ -2,6 +2,7 @@
 
 import { revalidateTag } from 'next/cache'
 import { NextRequest, NextResponse } from 'next/server'
+import { CACHE_TAGS } from '@/lib/contants'
 
 export async function POST(request: NextRequest) {
   try {
@@ -21,52 +22,52 @@ export async function POST(request: NextRequest) {
     switch (model) {
       case 'blog-post':
       case 'post':
-        revalidateTag('blog-posts')
-        revalidateTag('blog-posts-en')
-        revalidateTag('blog-posts-fr')
+        revalidateTag(CACHE_TAGS.BLOG_POSTS)
+        revalidateTag(CACHE_TAGS.BLOG_POSTS_EN)
+        revalidateTag(CACHE_TAGS.BLOG_POSTS_FR)
         console.log(`✅ Revalidated blog posts cache due to ${event} event`)
         break
       
       case 'home-page':
       case 'homepage':
-        revalidateTag('home-page')
-        revalidateTag('home-page-en')
-        revalidateTag('home-page-fr')
+        revalidateTag(CACHE_TAGS.HOME_PAGE)
+        revalidateTag(CACHE_TAGS.HOME_PAGE_EN)
+        revalidateTag(CACHE_TAGS.HOME_PAGE_FR)
         console.log(`✅ Revalidated home page cache due to ${event} event`)
         break
         
       case 'about-page':
       case 'about':
-        revalidateTag('about-page')
-        revalidateTag('about-page-en')
-        revalidateTag('about-page-fr')
+        revalidateTag(CACHE_TAGS.ABOUT_PAGE)
+        revalidateTag(CACHE_TAGS.ABOUT_PAGE_EN)
+        revalidateTag(CACHE_TAGS.ABOUT_PAGE_FR)
         console.log(`✅ Revalidated about page cache due to ${event} event`)
         break
         
       case 'partner':
       case 'partners-page':
-        revalidateTag('partners-page')
-        revalidateTag('partners-page-en')
-        revalidateTag('partners-page-fr')
+        revalidateTag(CACHE_TAGS.PARTNERS_PAGE)
+        revalidateTag(CACHE_TAGS.PARTNERS_PAGE_EN)
+        revalidateTag(CACHE_TAGS.PARTNERS_PAGE_FR)
         console.log(`✅ Revalidated partners page cache due to ${event} event`)
         break
 
       case 'global':
       case 'global-data':
-        revalidateTag('global-data')
-        revalidateTag('global-data-en')
-        revalidateTag('global-data-fr')
+        revalidateTag(CACHE_TAGS.GLOBAL_DATA)
+        revalidateTag(CACHE_TAGS.GLOBAL_DATA_EN)
+        revalidateTag(CACHE_TAGS.GLOBAL_DATA_FR)
         console.log(`✅ Revalidated global data cache due to ${event} event`)
         break
 
       case 'locale':
       case 'language':
-        revalidateTag('locales')
+        revalidateTag(CACHE_TAGS.LOCALES)
         console.log(`✅ Revalidated locales cache due to ${event} event`)
         break
       
       case 'page':
-        revalidateTag('pages')
+        revalidateTag(CACHE_TAGS.PAGES)
         console.log(`✅ Revalidated general pages cache due to ${event} event`)
         break
         
