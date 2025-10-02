@@ -20,40 +20,35 @@ export async function POST(request: NextRequest) {
     const { model, event } = body
 
     switch (model) {
-      case 'blog-post':
-      case 'post':
+      case 'client-blog':
         revalidateTag(CACHE_TAGS.BLOG_POSTS)
         revalidateTag(CACHE_TAGS.BLOG_POSTS_EN)
         revalidateTag(CACHE_TAGS.BLOG_POSTS_FR)
         console.log(`✅ Revalidated blog posts cache due to ${event} event`)
         break
       
-      case 'home-page':
-      case 'homepage':
+      case 'client-home':
         revalidateTag(CACHE_TAGS.HOME_PAGE)
         revalidateTag(CACHE_TAGS.HOME_PAGE_EN)
         revalidateTag(CACHE_TAGS.HOME_PAGE_FR)
         console.log(`✅ Revalidated home page cache due to ${event} event`)
         break
         
-      case 'about-page':
-      case 'about':
+      case 'client-about':
         revalidateTag(CACHE_TAGS.ABOUT_PAGE)
         revalidateTag(CACHE_TAGS.ABOUT_PAGE_EN)
         revalidateTag(CACHE_TAGS.ABOUT_PAGE_FR)
         console.log(`✅ Revalidated about page cache due to ${event} event`)
         break
         
-      case 'partner':
-      case 'partners-page':
+      case 'client-partner':
         revalidateTag(CACHE_TAGS.PARTNERS_PAGE)
         revalidateTag(CACHE_TAGS.PARTNERS_PAGE_EN)
         revalidateTag(CACHE_TAGS.PARTNERS_PAGE_FR)
         console.log(`✅ Revalidated partners page cache due to ${event} event`)
         break
 
-      case 'global':
-      case 'global-data':
+      case 'client-global':
         revalidateTag(CACHE_TAGS.GLOBAL_DATA)
         revalidateTag(CACHE_TAGS.GLOBAL_DATA_EN)
         revalidateTag(CACHE_TAGS.GLOBAL_DATA_FR)
@@ -73,6 +68,7 @@ export async function POST(request: NextRequest) {
         
       default:
         console.log(`ℹ️ No revalidation configured for model: ${model}`)
+        console.log(`📝 Received webhook payload:`, JSON.stringify(body, null, 2))
     }
 
     return NextResponse.json({
