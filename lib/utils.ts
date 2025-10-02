@@ -1,7 +1,7 @@
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
 import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from "@/lib/language-config"
-import { env } from "@/lib/env"
+import { clientEnv } from "@/lib/env"
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -220,7 +220,7 @@ export function localizeHref(href: string, locale: string): string {
   if (raw.startsWith("#")) return raw
   if (isExternalUrl(raw)) return raw
 
-  const base = env.CLIENT_URL
+  const base = clientEnv.CLIENT_URL
   const url = new URL(raw, base)
   const pathname = url.pathname
   const segments = pathname.split("/").filter(Boolean)
