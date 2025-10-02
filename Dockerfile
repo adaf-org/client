@@ -17,6 +17,10 @@ COPY . .
 # Build the Next.js app for production
 RUN npm run build
 
+# Create cache directory with proper permissions
+RUN mkdir -p .next/cache/images && \
+    chown -R node:node .next
+
 # Use non-root user for security
 USER node
 
