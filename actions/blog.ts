@@ -1,9 +1,12 @@
 import { ApiEndpoints, BlogData, SupportedLocales, BlogPost } from "@/types"
-import { apiClient } from "@/lib/axios"
+import { api } from "@/lib/api.client"
 
 export async function getBlogData(locale: SupportedLocales): Promise<BlogData> {
-  const response = await apiClient.get<BlogData>(`${ApiEndpoints.CLIENT_BLOG}?locale=${locale}`)
-  return response.data
+  const url = `${ApiEndpoints.CLIENT_BLOG}?locale=${locale}`
+  return await api.get<BlogData>(url, {
+    tags: ['blog-posts', `blog-posts-${locale}`],
+    revalidate: 600,
+  })
 }
 
 export async function getBlogPost(id: number, locale: SupportedLocales = SupportedLocales.EN): Promise<BlogPost> {

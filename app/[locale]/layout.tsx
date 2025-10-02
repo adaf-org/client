@@ -7,7 +7,7 @@ import { AppProviders } from "@/providers"
 import { notFound } from "next/navigation"
 import { SupportedLocales } from "@/types"
 import "../globals.css"
-import { env } from "@/lib/env"
+import { clientEnv } from "@/lib/env"
 import { getDictionary, mapToLocale } from "@/lib/dictionaries"
 
 const poppins = Poppins({
@@ -22,7 +22,7 @@ const roboto_mono = Roboto_Mono({
   weight: ["400"],
 })
 
-const defaultUrl = env.CLIENT_URL!
+const defaultUrl = clientEnv.CLIENT_URL
 
 export const metadata: Metadata = {
   alternates: {
