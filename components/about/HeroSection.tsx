@@ -16,7 +16,7 @@ export function HeroSection({ hero }: Readonly<HeroSectionProps>) {
       <Card className="border-0 shadow-none bg-transparent px-0 py-12 container mx-auto">
         <CardContent className="h-full px-6 md:px-8 grid place-content-center md:text-center space-y-8">
           <TypographyH1 className="font-bold leading-tight tracking-tight max-w-5xl mx-auto">
-            {getHighlightedTitleParts(hero.title, { mode: 'indices', indices: [1, 3, 5] }).map((p, i) => (
+            {getHighlightedTitleParts(hero.title, { mode: 'indices', indices: [2,5,6] }).map((p, i) => (
               <span key={i} className={p.isWord && p.highlight ? 'text-primary' : undefined}>{p.text}</span>
             ))}
           </TypographyH1>

@@ -8,7 +8,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { LanguageSwitcher } from "./LanguageSwitcher"
 import type { Header, Language, NavigationTab } from "@/types"
 import Image from "next/image"
-import { ThemeToggle } from "./ThemeToggle"
+// import { ThemeToggle } from "./ThemeToggle"
 import { GLOBAL_IDS } from "@/lib/contants"
 import { localizeHref } from "@/lib/utils"
 
@@ -59,12 +59,12 @@ export function Navbar({ header, languages, currentLocale }: Readonly<NavbarProp
 
         <div className="hidden md:flex items-center space-x-4">
           <LanguageSwitcher languages={languages} currentLocale={currentLocale} />
-          <ThemeToggle />
+          {/*<ThemeToggle />*/}
         </div>
 
         <div className="flex md:hidden items-center space-x-2">
           <LanguageSwitcher languages={languages} currentLocale={currentLocale} />
-          <ThemeToggle />
+          {/*<ThemeToggle />*/}
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" aria-label="Toggle navigation menu">

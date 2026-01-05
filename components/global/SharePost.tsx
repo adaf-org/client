@@ -47,12 +47,12 @@ export function SharePost({
           <Button
             variant="ghost"
             size="sm"
-            className={`h-8 w-8 p-0 hover:bg-muted ${className}`}
+            className={`h-8 w-8 p-0 hover:bg-accent ${className}`}
             onClick={copyToClipboard}
             aria-label={copied ? successMessage : title}
           >
             {copied ? (
-              <Check className="h-4 w-4 text-green-600" />
+              <Check className="h-4 w-4 text-background" />
             ) : (
               <Share2 className="h-4 w-4" />
             )}
