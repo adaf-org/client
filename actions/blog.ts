@@ -26,6 +26,22 @@ export async function getBlogPost(id: number, locale: SupportedLocales = Support
   return post
 }
 
+export async function getBlogPostBySlug(slug: string, locale: SupportedLocales = SupportedLocales.EN): Promise<BlogPost> {
+  const blogData = await getBlogData(locale)
+  
+  if (!blogData?.posts?.posts) {
+    throw new Error(`No blog data available for locale ${locale}`)
+  }
+  
+  const post = blogData.posts.posts.find(post => post.slug === slug)
+  
+  if (!post) {
+    throw new Error(`Blog post with slug ${slug} not found`)
+  }
+  
+  return post
+}
+
 export async function getAllBlogPostIds(locale: SupportedLocales = SupportedLocales.EN): Promise<number[]> {
   const blogData = await getBlogData(locale)
   
@@ -34,4 +50,14 @@ export async function getAllBlogPostIds(locale: SupportedLocales = SupportedLoca
   }
   
   return blogData.posts.posts.map(post => post.id)
+}
+
+export async function getAllBlogPostSlugs(locale: SupportedLocales = SupportedLocales.EN): Promise<string[]> {
+  const blogData = await getBlogData(locale)
+  
+  if (!blogData?.posts?.posts) {
+    return []
+  }
+  
+  return blogData.posts.posts.map(post => post.slug)
 }

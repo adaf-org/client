@@ -14,7 +14,7 @@ export function BlogCard({ post, locale = "en" }: Readonly<BlogCardProps>) {
   const displayDate = formatDate(post.published_at ?? post.created_at, locale)
   return (
     <Card className="overflow-hidden hover:shadow-lg transition-shadow duration-300 group p-0">
-      <Link href={`/${locale}/blog/${post.id}-${post.title}`}>
+      <Link href={`/${locale}/blog/${post.slug}`}>
         <div className="relative h-56 overflow-hidden">
           {post.post_image && (
             <Image

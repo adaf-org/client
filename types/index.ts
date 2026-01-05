@@ -218,6 +218,7 @@ export interface HomeData {
 
 export interface BlogPost {
   id: number
+  slug: string
   title: string
   description: string
   tag: string

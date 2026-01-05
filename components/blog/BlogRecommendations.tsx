@@ -82,7 +82,7 @@ export function BlogRecommendations({
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {recommendations.map((post) => (
           <BlogCard
-            key={`recommendation-${post.id}`}
+            key={`recommendation-${post.slug}`}
             post={post}
             locale={locale}
           />
