@@ -59,5 +59,7 @@ export async function getAllBlogPostSlugs(locale: SupportedLocales = SupportedLo
     return []
   }
   
-  return blogData.posts.posts.map(post => post.slug)
+  return blogData.posts.posts
+    .filter(post => post.slug && typeof post.slug === 'string')
+    .map(post => post.slug)
 }

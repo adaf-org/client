@@ -1,14 +1,63 @@
-## Getting Started
+# ADAF Client - Frontend Application
 
-# Client (Frontend)
+[![Next.js](https://img.shields.io/badge/Next.js-15-black)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-blue)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38bdf8)](https://tailwindcss.com/)
 
-A Next.js 15 + React 19 frontend for the ADAF (Appropriate Development For Africa Foundation). It provides ... and integrates with the `cms` API.
+Modern, multilingual web platform for the **Appropriate Development For Africa Foundation (ADAF)**, showcasing grassroots development initiatives, microfinance programs, and community empowerment across Africa.
 
 ---
 
-## Overview
-- **Framework**: Next.js App Router (TypeScript)
-- **UI**: Tailwind CSS + Radix U (ShadcnUI)
+## 📋 Table of Contents
+
+- [Overview](#overview)
+- [Key Features](#key-features)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+- [Project Structure](#project-structure)
+- [Architecture](#architecture)
+- [Internationalization](#internationalization)
+- [Blog System](#blog-system)
+- [Development](#development)
+- [Deployment](#deployment)
+- [Quality Assurance](#quality-assurance)
+- [Troubleshooting](#troubleshooting)
+
+---
+
+## 🎯 Overview
+
+The ADAF Client is a server-side rendered (SSR) and statically generated (SSG) web application built with Next.js 15 App Router. It provides a fast, SEO-optimized, multilingual experience for visitors exploring ADAF's mission, programs, and impact across Africa.
+
+### Key Features
+
+✅ **Multilingual Support** - Full internationalization (EN/FR) with URL-based routing  
+✅ **Blog System** - Dynamic blog with slug-based routing and ISR  
+✅ **Static Generation** - Pre-rendered pages for optimal performance  
+✅ **Incremental Regeneration** - ISR for fresh content without full rebuilds  
+✅ **Responsive Design** - Mobile-first UI with Tailwind CSS  
+✅ **Component Library** - Custom UI built on shadcn/ui and Radix UI  
+✅ **Type Safety** - Full TypeScript coverage with strict mode  
+✅ **Pre-commit Hooks** - Automated linting and type checking  
+✅ **SEO Optimized** - Metadata, Open Graph, and structured data  
+
+---
+
+## 🛠 Tech Stack
+
+| Category | Technologies |
+|----------|-------------|
+| **Framework** | Next.js 15 (App Router) |
+| **Runtime** | React 19, Node.js 20+ |
+| **Language** | TypeScript 5 |
+| **Styling** | Tailwind CSS 4, PostCSS |
+| **UI Components** | shadcn/ui, Radix UI |
+| **State Management** | React Server Components, Server Actions |
+| **Data Fetching** | Native fetch with ISR/SSG |
+| **Forms** | React Hook Form, Zod |
+| **Icons** | Lucide React |
+| **Code Quality** | ESLint 9, Husky, lint-staged |
 
 ## Folder structure
 ```
@@ -46,13 +95,18 @@ npm run dev
 
 Open http://localhost:3000
 
-## Useful scripts
-```bash
-npm run dev        # Start dev server
-npm run build      # Production build
-npm run start      # Start production server
-npm run lint       # ESLint
-```
+## 📜 Available Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server with hot reload |
+| `npm run build` | Create optimized production build |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint on all files |
+| `npm run lint:fix` | Run ESLint and auto-fix issues |
+| `npm run type-check` | Run TypeScript type checking |
+| `npm run dev:all` | Start both client and CMS (via mprocs) |
+| `npm run cms` | Navigate to CMS and start it |
 
 ## Docker
 This service is included in the root `docker/docker-compose.yml`.
@@ -79,14 +133,86 @@ docker run --env-file .env -p 3000:3000 client
 
 - **Data source**: both pages call the CMS endpoint defined by `ApiEndpoints.CLIENT_BLOG` with `?locale=...` through the shared axios client in `client/lib/axios`.
 
-## Quality
-- ESLint config at `eslint.config.mjs`
-- TypeScript strict mode recommended
+## ✅ Quality Assurance
 
-## Troubleshooting
-- 401/403 → Check NextAuth config and tokens
-- Network errors → Verify `NEXT_PUBLIC_STRAPI_API_URL` and CORS on `cms`
-- Styles missing → Ensure Tailwind is compiled; restart dev server
+### Pre-commit Hooks
+Automated quality checks run before every commit:
+- **ESLint** - Code linting and style enforcement
+- **TypeScript** - Type checking (no-emit mode)
+- **Prettier** - Code formatting (optional)
+
+Configuration files:
+- `.husky/pre-commit` - Git hook configuration
+- `eslint.config.mjs` - ESLint rules
+- `tsconfig.json` - TypeScript configuration
+
+### Code Standards
+- ✅ TypeScript strict mode enabled
+- ✅ ESLint with Next.js recommended rules
+- ✅ Consistent code formatting
+- ✅ Type-safe API calls
+- ✅ Component prop validation
+
+### Testing Recommendations
+```bash
+# Type checking
+npm run type-check
+
+# Linting
+npm run lint
+
+# Build test
+npm run build
+```
+
+## 🆘 Troubleshooting
+
+### Common Issues
+
+#### Build Errors
+```bash
+# Clear cache and rebuild
+rm -rf .next
+npm run build
+```
+
+#### API Connection Issues
+- **401/403 Errors**: Check `STRAPI_API_TOKEN` in `.env`
+- **Network Errors**: Verify `NEXT_PUBLIC_STRAPI_API_URL` points to running CMS
+- **CORS Issues**: Configure CORS in CMS `config/middlewares.ts`
+
+#### Styling Issues
+- **Missing Styles**: Restart dev server after changing Tailwind config
+- **Hydration Errors**: Check for client/server rendering mismatches
+- **CSS Not Loading**: Verify `globals.css` is imported in root layout
+
+#### Blog 404 Errors
+- **Slug Issues**: Ensure all blog posts have valid slugs (lowercase, hyphens only)
+- **Locale Mismatch**: Verify blog posts exist for requested locale
+- **Cache Issues**: Clear Next.js cache and rebuild
+
+#### Type Errors
+```bash
+# Regenerate types
+npm run type-check
+
+# Update dependencies
+npm update
+```
+
+### Debug Mode
+```bash
+# Run with debug logging
+NODE_OPTIONS='--inspect' npm run dev
+
+# Build with detailed output
+npm run build -- --debug
+```
+
+### Getting Help
+- Check [Next.js Documentation](https://nextjs.org/docs)
+- Review CMS API responses in browser DevTools
+- Check server logs for detailed error messages
 
 ## SSG pages (static generation)
 - **Home**: `app/[locale]/page.tsx` uses `getHomePageData()` and `generateStaticParams()` for locales
