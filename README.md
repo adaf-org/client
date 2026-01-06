@@ -5,7 +5,9 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38bdf8)](https://tailwindcss.com/)
 
-Modern, multilingual web platform for the **Appropriate Development For Africa Foundation (ADAF)**, showcasing grassroots development initiatives, microfinance programs, and community empowerment across Africa.
+Application web frontend moderne et multilingue pour la **Fondation ADAF (Appropriate Development For Africa)**, présentant les initiatives de développement communautaire, les programmes de microfinance et l'autonomisation des communautés à travers l'Afrique.
+
+> **Note importante**: Cette documentation est complète et autosuffisante. Pour le CMS, voir `../cms/README.md`. Pour Docker, voir `../docker/README.md`.
 
 ---
 
@@ -26,38 +28,56 @@ Modern, multilingual web platform for the **Appropriate Development For Africa F
 
 ---
 
-## 🎯 Overview
+## 🎯 Vue d'ensemble
 
-The ADAF Client is a server-side rendered (SSR) and statically generated (SSG) web application built with Next.js 15 App Router. It provides a fast, SEO-optimized, multilingual experience for visitors exploring ADAF's mission, programs, and impact across Africa.
+ADAF Client est une application web avec rendu côté serveur (SSR) et génération statique (SSG), construite avec Next.js 15 App Router. Elle offre une expérience rapide, optimisée pour le SEO et multilingue pour les visiteurs explorant la mission, les programmes et l'impact d'ADAF à travers l'Afrique.
 
-### Key Features
+### Fonctionnalités principales
 
-✅ **Multilingual Support** - Full internationalization (EN/FR) with URL-based routing  
-✅ **Blog System** - Dynamic blog with slug-based routing and ISR  
-✅ **Static Generation** - Pre-rendered pages for optimal performance  
-✅ **Incremental Regeneration** - ISR for fresh content without full rebuilds  
-✅ **Responsive Design** - Mobile-first UI with Tailwind CSS  
-✅ **Component Library** - Custom UI built on shadcn/ui and Radix UI  
-✅ **Type Safety** - Full TypeScript coverage with strict mode  
-✅ **Pre-commit Hooks** - Automated linting and type checking  
-✅ **SEO Optimized** - Metadata, Open Graph, and structured data  
+✅ **Support multilingue** - Internationalisation complète (EN/FR) avec routage basé sur l'URL  
+✅ **Système de blog** - Blog dynamique avec routage basé sur les slugs et ISR  
+✅ **Génération statique** - Pages pré-rendues pour des performances optimales  
+✅ **Régénération incrémentale** - ISR pour du contenu frais sans rebuild complet  
+✅ **Design responsive** - Interface mobile-first avec Tailwind CSS  
+✅ **Bibliothèque de composants** - UI personnalisée basée sur shadcn/ui et Radix UI  
+✅ **Type Safety** - Couverture TypeScript complète avec mode strict  
+✅ **Pre-commit Hooks** - Linting et vérification des types automatisés  
+✅ **SEO optimisé** - Métadonnées, Open Graph et données structurées  
+
+### Architecture technique
+
+Le client utilise le **App Router** de Next.js 15 avec:
+- **React Server Components** pour un rendu optimal côté serveur
+- **Server Actions** pour les mutations de données
+- **Parallel Routes** pour des layouts complexes
+- **Intercepting Routes** pour les modals et overlays
+- **Static Site Generation (SSG)** pour les pages de contenu
+- **Incremental Static Regeneration (ISR)** pour les mises à jour automatiques  
 
 ---
 
-## 🛠 Tech Stack
+## 🛠 Stack technique complet
 
-| Category | Technologies |
-|----------|-------------|
-| **Framework** | Next.js 15 (App Router) |
-| **Runtime** | React 19, Node.js 20+ |
-| **Language** | TypeScript 5 |
-| **Styling** | Tailwind CSS 4, PostCSS |
-| **UI Components** | shadcn/ui, Radix UI |
-| **State Management** | React Server Components, Server Actions |
-| **Data Fetching** | Native fetch with ISR/SSG |
-| **Forms** | React Hook Form, Zod |
-| **Icons** | Lucide React |
-| **Code Quality** | ESLint 9, Husky, lint-staged |
+| Catégorie | Technologies | Version | Description |
+|-----------|--------------|---------|-------------|
+| **Framework** | Next.js | 15.x | App Router avec RSC |
+| **Runtime** | React | 19.x | Dernière version stable |
+| **Language** | TypeScript | 5.x | Mode strict activé |
+| **Node.js** | Node.js | 20+ LTS | Runtime serveur |
+| **Styling** | Tailwind CSS | 4.x | Utility-first CSS |
+| **PostCSS** | PostCSS | Latest | Traitement CSS |
+| **UI Library** | shadcn/ui | Latest | Composants accessibles |
+| **Primitives** | Radix UI | Latest | Headless UI components |
+| **Animations** | Framer Motion | Latest | Animations fluides |
+| **Icons** | Lucide React | Latest | Icônes optimisées |
+| **Forms** | React Hook Form | Latest | Gestion de formulaires |
+| **Validation** | Zod | Latest | Validation schéma |
+| **Image Optimization** | Next/Image | Built-in | Optimisation automatique |
+| **SEO** | next-seo | Latest | Métadonnées SEO |
+| **Linting** | ESLint | 9.x | Analyse statique |
+| **Formatting** | Prettier | Latest | Format code (optionnel) |
+| **Git Hooks** | Husky | Latest | Pre-commit validation |
+| **Staged Files** | lint-staged | Latest | Lint fichiers stagés |
 
 ## Folder structure
 ```
