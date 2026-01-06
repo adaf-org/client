@@ -234,21 +234,7 @@ export function BlogDetail({ post, allPosts = [], locale = "en", labels }: Reado
                 )}
                 <div>
                   <p className="font-semibold text-lg">{post.author_name}</p>
-                  <div className="flex items-center gap-3 text-sm text-muted-foreground">
-                    <span>{i18n.author}</span>
-                    {post.published_at && (
-                      <>
-                        <span className="text-muted-foreground/50">•</span>
-                        <time dateTime={post.published_at}>
-                          {new Date(post.published_at).toLocaleDateString(locale === 'fr' ? 'fr-FR' : 'en-US', {
-                            year: 'numeric',
-                            month: 'long',
-                            day: 'numeric'
-                          })}
-                        </time>
-                      </>
-                    )}
-                  </div>
+                  <p className="text-muted-foreground">{i18n.author}</p>
                 </div>
               </div>
               
