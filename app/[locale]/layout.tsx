@@ -1,6 +1,5 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Poppins, Roboto_Mono } from "next/font/google"
 import { getGlobalPageData, getAvailableLocales } from "@/actions"
 import { Footer, Navbar } from "@/components/global"
 import { AppProviders } from "@/providers"
@@ -9,18 +8,9 @@ import { SupportedLocales } from "@/types"
 import "../globals.css"
 import { clientEnv } from "@/lib/env"
 import { getDictionary, mapToLocale } from "@/lib/dictionaries"
+import { TextureBackground } from "@/components/global/TextureBackground"
 
-const poppins = Poppins({
-  variable: "--font-poppins",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-})
-
-const roboto_mono = Roboto_Mono({
-  variable: "--font-roboto-mono",
-  subsets: ["latin"],
-  weight: ["400"],
-})
+// Fonts are provided via CSS variables in globals.css to avoid build-time network fetch.
 
 const defaultUrl = clientEnv.CLIENT_URL
 
@@ -159,15 +149,16 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${poppins.variable} ${roboto_mono.variable} antialiased scroll-smooth`}>
+      <body className={`antialiased scroll-smooth`}>
         <AppProviders>
-          <div>
+          <div className="relative min-h-screen w-full bg-neutral-50 text-neutral-900 font-sans selection:bg-neutral-900 selection:text-white">
+            <TextureBackground />
             <Navbar
               header={globalData.header}
               languages={supportedLanguages}
               currentLocale={locale}
             />
-            <main className="flex-1">{children}</main>
+            <main className="flex-1 relative z-0">{children}</main>
             <Footer footer={globalData.footer} dict={dict} />
           </div>
         </AppProviders>

@@ -4,7 +4,6 @@ import { Card, CardContent } from "@/components/ui/card"
 import { TypographyH1, TypographyLead } from "@/components/ui/typography"
 import type { Hero } from "@/types"
 import { HOME_PAGE_IDS, PLACEHOLDER_IMAGE, ROUTES_PAGES } from "@/lib/contants"
-import { BackgroundRippleEffect } from "@/components/ui/background-ripple-effect"
 import { LocalizedLink } from "@/components/global"
 
 interface HeroSectionProps {
@@ -14,13 +13,12 @@ interface HeroSectionProps {
 export function HeroSection({ hero }: Readonly<HeroSectionProps>) {
   return (
     <section
-      className="relative py-16 md:py-24 pb-0 md:pb-0 space-y-12 overflow-hidden"
+      className="py-12 md:py-20"
       id={HOME_PAGE_IDS.HERO}
     >
-      <BackgroundRippleEffect />
-      <Card className="relative z-10 border-0 shadow-none bg-transparent p-0 container mx-auto">
-        <CardContent className="p-4 md:p-0 grid items-center justify-center md:text-center space-y-6">
-          <TypographyH1 className="font-bold leading-tight max-w-6xl mx-auto">
+      <Card className="border-0 shadow-none bg-transparent px-0 py-12 container mx-auto">
+        <CardContent className="h-full px-6 md:px-8 grid place-content-center md:text-center space-y-8">
+          <TypographyH1 className="font-bold leading-tight tracking-tight max-w-5xl mx-auto">
             {hero.title.split("&").map((part, index) => (
               <span key={index}>
                 {index > 0 && <span className="text-primary">&</span>}
@@ -28,7 +26,7 @@ export function HeroSection({ hero }: Readonly<HeroSectionProps>) {
               </span>
             ))}
           </TypographyH1>
-          <TypographyLead className="text-lg md:text-xl leading-relaxed max-w-3xl mx-auto">
+          <TypographyLead className="text-base md:text-lg leading-relaxed max-w-[65ch] mx-auto text-muted-foreground">
             {hero.description}
           </TypographyLead>
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
@@ -36,7 +34,7 @@ export function HeroSection({ hero }: Readonly<HeroSectionProps>) {
               <Button
                 asChild
                 size="lg"
-                className="text-lg px-8 py-6"
+                className="text-base md:text-lg px-6 md:px-8 py-5"
                 variant={"outline"}
               >
                 <LocalizedLink
@@ -49,7 +47,7 @@ export function HeroSection({ hero }: Readonly<HeroSectionProps>) {
               </Button>
             )}
             {hero.secondary_button && (
-              <Button asChild size="lg" className="text-lg px-8 py-6">
+              <Button asChild size="lg" className="text-base md:text-lg px-6 md:px-8 py-5">
                 <LocalizedLink
                   href={hero.secondary_button.href || ROUTES_PAGES.PARTNERS}
                 >

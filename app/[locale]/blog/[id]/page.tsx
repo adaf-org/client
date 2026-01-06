@@ -1,7 +1,7 @@
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { BlogDetail } from "@/components/blog"
-import { getBlogPost, getAllBlogPostIds, getBlogData } from "@/actions"
+import { getBlogPostBySlug, getAllBlogPostSlugs, getBlogData } from "@/actions"
 import { SupportedLocales } from "@/types"
 import { getDictionary, mapToLocale } from "@/lib/dictionaries"
 
@@ -17,10 +17,10 @@ export async function generateStaticParams() {
   
   for (const locale of Object.values(SupportedLocales)) {
     try {
-      const postIds = await getAllBlogPostIds(locale)
-      const localePaths = postIds.map(id => ({
+      const postSlugs = await getAllBlogPostSlugs(locale)
+      const localePaths = postSlugs.map(slug => ({
         locale,
-        id: id.toString()
+        id: slug
       }))
       paths.push(...localePaths)
     } catch {
@@ -33,17 +33,10 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: BlogDetailPageProps): Promise<Metadata> {
   const { locale, id } = await params
-  const postId = parseInt(id)
-  
-  if (isNaN(postId)) {
-    return {
-      title: "Blog Post Not Found",
-      description: "The requested blog post could not be found.",
-    }
-  }
+  const slug = id
 
   try {
-    const post = await getBlogPost(postId, locale as SupportedLocales)
+    const post = await getBlogPostBySlug(slug, locale as SupportedLocales)
     
     return {
       title: post.title,
@@ -76,18 +69,15 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
 
 export default async function BlogDetailPage({ params }: Readonly<BlogDetailPageProps>) {
   const { locale, id } = await params
-  const postId = parseInt(id)
+  const slug = id
 
   if (!Object.values(SupportedLocales).includes(locale as SupportedLocales)) {
-    notFound()
-  }
-  if (isNaN(postId)) {
     notFound()
   }
 
   try {
     const [post, blogData, dict] = await Promise.all([
-      getBlogPost(postId, locale as SupportedLocales),
+      getBlogPostBySlug(slug, locale as SupportedLocales),
       getBlogData(locale as SupportedLocales),
       getDictionary(mapToLocale(locale)),
     ])

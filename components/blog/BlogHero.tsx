@@ -1,5 +1,4 @@
 import { BlogPostsSection } from "@/types"
-import { BackgroundRippleEffect } from "@/components/ui/background-ripple-effect"
 import { getHighlightedTitleParts } from "@/lib/utils"
 import { TypographyH1, TypographyLead } from "@/components/ui/typography"
 
@@ -10,7 +9,6 @@ interface BlogHeroProps {
 export function BlogHero({ data }: Readonly<BlogHeroProps>) {
   return (
     <section className="relative py-20 md:py-24 overflow-hidden">
-      <BackgroundRippleEffect />
       <div className="relative z-10 container px-4 mx-auto">
         <div className="max-w-4xl mx-auto text-center">
           <TypographyH1 className=" font-bold mb-6 max-w-6xl mx-auto">

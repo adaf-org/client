@@ -33,7 +33,7 @@ const getDynamicIcon = (iconName: string) => {
 
 export function Footer({ footer, dict }: Readonly<FooterProps>) {
   return (
-    <footer className="bg-background border-t" id={GLOBAL_IDS.FOOTER}>
+    <footer className="relative z-0 bg-muted border-t" id={GLOBAL_IDS.FOOTER}>
       {footer.cta && (
         <CTASection cta={footer.cta} />
       )}

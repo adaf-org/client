@@ -104,7 +104,7 @@ export function BlogGrid({ posts, locale = "en" }: Readonly<BlogGridProps>) {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
             {currentItems.map((post) => (
               <BlogCard 
-                key={`blog-post-${post.id}`} 
+                key={`blog-post-${post.slug}`} 
                 post={post} 
                 locale={locale} 
               />
