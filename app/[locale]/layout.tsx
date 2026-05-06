@@ -16,7 +16,6 @@ const defaultUrl = clientEnv.CLIENT_URL
 
 export const metadata: Metadata = {
   alternates: {
-    canonical: "/",
     languages: {
       "en-US": "/en",
       "fr-FR": "/fr",
@@ -58,7 +57,6 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
-    url: "/",
     title: "ADAF - Appropriate Development for Africa Foundation",
     description:
       "Empowering African communities through sustainable development, inclusive finance, and grassroots innovation.",
