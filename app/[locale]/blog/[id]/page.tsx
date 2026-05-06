@@ -14,20 +14,20 @@ interface BlogDetailPageProps {
 
 export async function generateStaticParams() {
   const paths: { locale: string; id: string }[] = []
-  
+
   for (const locale of Object.values(SupportedLocales)) {
     try {
       const postSlugs = await getAllBlogPostSlugs(locale)
-      const localePaths = postSlugs.map(slug => ({
+      const localePaths = postSlugs.map((slug) => ({
         locale,
-        id: slug
+        id: slug,
       }))
       paths.push(...localePaths)
     } catch {
       continue
     }
   }
-  
+
   return paths
 }
 
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
 
   try {
     const post = await getBlogPostBySlug(slug, locale as SupportedLocales)
-    
+
     return {
       title: post.title,
       description: post.description,
@@ -45,12 +45,14 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
         title: post.title,
         description: post.description,
         type: "article",
-        images: post.post_image ? [
-          {
-            url: post.post_image.url,
-            alt: post.post_image.alt ?? post.title,
-          }
-        ] : undefined,
+        images: post.post_image
+          ? [
+              {
+                url: post.post_image.url,
+                alt: post.post_image.alt ?? post.title,
+              },
+            ]
+          : undefined,
       },
       twitter: {
         card: "summary_large_image",
@@ -81,12 +83,12 @@ export default async function BlogDetailPage({ params }: Readonly<BlogDetailPage
       getBlogData(locale as SupportedLocales),
       getDictionary(mapToLocale(locale)),
     ])
-    
-    const allPosts = blogData?.posts?.posts ?? []
-    
+
+    const allPosts = blogData?.posts ?? []
+
     return (
-      <BlogDetail 
-        post={post} 
+      <BlogDetail
+        post={post}
         allPosts={allPosts}
         locale={locale}
         labels={{

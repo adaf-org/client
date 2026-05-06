@@ -1,9 +1,9 @@
-import { BlogPostsSection } from "@/types"
+import { BlogPageData } from "@/types"
 import { getHighlightedTitleParts } from "@/lib/utils"
 import { TypographyH1, TypographyLead } from "@/components/ui/typography"
 
 interface BlogHeroProps {
-  data: BlogPostsSection
+  data: BlogPageData
 }
 
 export function BlogHero({ data }: Readonly<BlogHeroProps>) {

@@ -230,15 +230,15 @@ export interface BlogPost {
   created_at: string | null
 }
 
-export interface BlogPostsSection {
+export interface BlogPageData {
   title: string
   description: string
-  posts: BlogPost[]
+  localizations: string[]
 }
 
 export interface BlogData {
-  posts: BlogPostsSection
-  localizations: string[]
+  pageData: BlogPageData
+  posts: BlogPost[]
 }
 
 export interface ApiResponse<T> {
@@ -258,6 +258,7 @@ export enum ApiEndpoints {
   CLIENT_ABOUT = "/api/client-about/clean",
   CLIENT_PARTNER = "/api/client-partner/clean",
   CLIENT_BLOG = "/api/client-blog/clean",
+  CLIENT_POST = "/api/client-posts/clean",
 }
 
 export enum BlogFilterOptions {

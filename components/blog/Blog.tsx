@@ -8,7 +8,7 @@ interface BlogProps {
 }
 
 export function Blog({ blogData, locale = "en" }: Readonly<BlogProps>) {
-  if (!blogData?.posts) {
+  if (!blogData?.pageData) {
     return (
       <div className="py-16">
         <div className="container px-4 mx-auto text-center">
@@ -21,8 +21,8 @@ export function Blog({ blogData, locale = "en" }: Readonly<BlogProps>) {
 
   return (
     <>
-      <BlogHero data={blogData.posts} />
-      <BlogGrid posts={blogData.posts.posts || []} locale={locale} />
+      <BlogHero data={blogData.pageData} />
+      <BlogGrid posts={blogData.posts ?? []} locale={locale} />
     </>
   )
 }
