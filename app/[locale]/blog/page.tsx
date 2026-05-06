@@ -10,23 +10,23 @@ interface BlogPageProps {
 
 export async function generateMetadata({ params }: BlogPageProps): Promise<Metadata> {
   const { locale } = await params
-  
+
   try {
     const blogData = await getBlogData(locale as SupportedLocales)
-    
-    if (!blogData?.posts) {
+
+    if (!blogData?.pageData) {
       return {
         title: "Blog",
         description: "Stay connected to Africa's grassroots development",
       }
     }
-    
+
     return {
-      title: blogData.posts.title,
-      description: blogData.posts.description,
+      title: blogData.pageData.title,
+      description: blogData.pageData.description,
       openGraph: {
-        title: blogData.posts.title,
-        description: blogData.posts.description,
+        title: blogData.pageData.title,
+        description: blogData.pageData.description,
         type: "website",
       },
     }
@@ -48,12 +48,12 @@ export default async function BlogPage({ params }: Readonly<BlogPageProps>) {
 
   try {
     const blogData = await getBlogData(locale as SupportedLocales)
-    
-    if (!blogData?.posts) {
+
+    if (!blogData?.pageData) {
       console.error("Blog data structure is invalid:", blogData)
       notFound()
     }
-    
+
     return <Blog blogData={blogData} locale={locale} />
   } catch (error) {
     console.error("Failed to fetch blog data:", error)

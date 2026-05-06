@@ -1,5 +1,3 @@
-'use server'
-
 import { revalidateTag } from 'next/cache'
 import { NextRequest, NextResponse } from 'next/server'
 import { CACHE_TAGS } from '@/lib/contants'
@@ -8,7 +6,7 @@ export async function POST(request: NextRequest) {
   try {
     const authHeader = request.headers.get('authorization')
     const expectedSecret = process.env.WEBHOOK_SECRET
-    
+
     if (!expectedSecret || authHeader !== `Bearer ${expectedSecret}`) {
       return NextResponse.json(
         { message: 'Unauthorized' },
@@ -21,6 +19,13 @@ export async function POST(request: NextRequest) {
 
     switch (model) {
       case 'client-blog':
+        revalidateTag(CACHE_TAGS.BLOG_PAGE)
+        revalidateTag(CACHE_TAGS.BLOG_PAGE_EN)
+        revalidateTag(CACHE_TAGS.BLOG_PAGE_FR)
+        console.log(`✅ Revalidated blog page meta cache due to ${event} event`)
+        break
+
+      case 'client-post':
         revalidateTag(CACHE_TAGS.BLOG_POSTS)
         revalidateTag(CACHE_TAGS.BLOG_POSTS_EN)
         revalidateTag(CACHE_TAGS.BLOG_POSTS_FR)
