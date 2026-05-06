@@ -137,4 +137,7 @@ export default async function BlogDetailPage({ params }: Readonly<BlogDetailPage
   }
 }
 
+// Route-segment cache lifetime (Next.js ISR layer).
+// The fetch-level revalidate: 600 in getBlogPostBySlug controls data freshness
+// independently; this value covers the full page HTML cache on the CDN edge.
 export const revalidate = 1800
