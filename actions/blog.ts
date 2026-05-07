@@ -33,15 +33,19 @@ export async function getBlogPostBySlug(
 export async function getAllBlogPostSlugs(
   locale: SupportedLocales = SupportedLocales.EN
 ): Promise<string[]> {
-  const posts = await api.get<BlogPost[]>(
-    `${ApiEndpoints.CLIENT_POST}?locale=${locale}`,
-    {
-      tags: getCacheTags.blogPosts(locale),
-      revalidate: 600,
-    }
-  )
+  try {
+    const posts = await api.get<BlogPost[]>(
+      `${ApiEndpoints.CLIENT_POST}?locale=${locale}`,
+      {
+        tags: getCacheTags.blogPosts(locale),
+        revalidate: 600,
+      }
+    )
 
-  return (posts ?? [])
-    .filter((post) => post.slug && typeof post.slug === "string")
-    .map((post) => post.slug)
+    return (posts ?? [])
+      .filter((post) => post.slug && typeof post.slug === "string")
+      .map((post) => post.slug)
+  } catch {
+    return []
+  }
 }
