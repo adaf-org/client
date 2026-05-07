@@ -55,6 +55,9 @@ export const metadata: Metadata = {
   creator: "Mr. Évariste Takam",
   publisher: "ADAF Foundation",
   robots: { index: true, follow: true },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+  },
   openGraph: {
     type: "website",
     title: "ADAF - Appropriate Development for Africa Foundation",
