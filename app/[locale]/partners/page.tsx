@@ -3,6 +3,8 @@ import { Partners } from "@/components/partners"
 import { SupportedLocales } from "@/types"
 import { notFound } from "next/navigation"
 import { getDictionary, mapToLocale } from "@/lib/dictionaries"
+import { DEFAULT_OG_IMAGE } from "@/lib/contants"
+import { buildLocaleAlternates } from "@/lib/utils"
 
 interface PartnersPageProps {
   params: Promise<{ locale: string }>
@@ -43,8 +45,25 @@ export async function generateMetadata({ params }: PartnersPageProps) {
     fr: "Découvrez les partenariats stratégiques et collaborations d'ADAF qui nous aident à autonomiser les communautés africaines grâce à des solutions innovantes.",
   }
 
+  const title = titles[locale as keyof typeof titles] ?? titles.en
+  const description = descriptions[locale as keyof typeof descriptions] ?? descriptions.en
+
   return {
-    title: titles[locale as keyof typeof titles] ?? titles.en,
-    description: descriptions[locale as keyof typeof descriptions] ?? descriptions.en,
+    title,
+    description,
+    alternates: buildLocaleAlternates(locale, "/partners"),
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      url: `/${locale}/partners`,
+      images: [DEFAULT_OG_IMAGE],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [DEFAULT_OG_IMAGE.url],
+    },
   }
 }

@@ -234,3 +234,28 @@ export function localizeHref(href: string, locale: string): string {
   const localized = `/${locale}${normalizedPath || ""}`
   return `${localized}${url.search}${url.hash}`
 }
+
+/**
+ * Builds a page's `alternates` metadata: a self-referencing canonical for the
+ * current locale plus hreflang entries for every locale of the same page.
+ *
+ * Next.js does not deep-merge `alternates` between a layout and a page — a
+ * page that sets its own `alternates.canonical` replaces the parent's
+ * `alternates.languages` (hreflang) entirely instead of merging with it. Any
+ * page-level `generateMetadata` that needs a canonical must go through this
+ * helper (or otherwise repeat `languages` itself) or hreflang silently
+ * disappears from that route.
+ *
+ * @param locale - the current page's locale
+ * @param pathSuffix - the locale-independent part of the path, e.g. "/about" (default "" for the homepage)
+ */
+export function buildLocaleAlternates(locale: string, pathSuffix: string = "") {
+  return {
+    canonical: `/${locale}${pathSuffix}`,
+    languages: {
+      "en-US": `/en${pathSuffix}`,
+      "fr-FR": `/fr${pathSuffix}`,
+      "x-default": `/${DEFAULT_LOCALE}${pathSuffix}`,
+    },
+  }
+}

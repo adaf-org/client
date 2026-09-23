@@ -2,6 +2,8 @@ import { getHomePageData } from "@/actions"
 import { Home } from "@/components/home"
 import { SupportedLocales } from "@/types"
 import { notFound } from "next/navigation"
+import { DEFAULT_OG_IMAGE } from "@/lib/contants"
+import { buildLocaleAlternates } from "@/lib/utils"
 
 interface HomePageProps {
   params: Promise<{ locale: string }>
@@ -39,8 +41,25 @@ export async function generateMetadata({ params }: HomePageProps) {
     fr: "Faire progresser le développement africain par l'autonomisation et l'action. ADAF autonomise les communautés à travers l'Afrique grâce à la finance inclusive, la formation et le développement.",
   }
 
+  const title = titles[locale as keyof typeof titles] ?? titles.en
+  const description = descriptions[locale as keyof typeof descriptions] ?? descriptions.en
+
   return {
-    title: titles[locale as keyof typeof titles] ?? titles.en,
-    description: descriptions[locale as keyof typeof descriptions] ?? descriptions.en,
+    title,
+    description,
+    alternates: buildLocaleAlternates(locale),
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      url: `/${locale}`,
+      images: [DEFAULT_OG_IMAGE],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [DEFAULT_OG_IMAGE.url],
+    },
   }
 }

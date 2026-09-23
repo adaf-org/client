@@ -1,5 +1,14 @@
 export const PLACEHOLDER_IMAGE = '/file.svg'
 
+export const SITE_NAME = 'ADAF'
+
+export const DEFAULT_OG_IMAGE = {
+  url: 'https://res.cloudinary.com/daw6bzj8m/image/upload/v1755099530/Adaf_logo_19c3319273.png',
+  width: 1200,
+  height: 630,
+  alt: 'ADAF Logo',
+}
+
 export const ROUTES_PAGES = {
   HOME: '/',
   ABOUT: '/about',

@@ -3,6 +3,8 @@ import { About } from "@/components/about"
 import { SupportedLocales } from "@/types"
 import { notFound } from "next/navigation"
 import { getDictionary, mapToLocale } from "@/lib/dictionaries"
+import { DEFAULT_OG_IMAGE } from "@/lib/contants"
+import { buildLocaleAlternates } from "@/lib/utils"
 
 interface AboutPageProps {
   params: Promise<{ locale: string }>
@@ -43,8 +45,25 @@ export async function generateMetadata({ params }: AboutPageProps) {
     fr: "Découvrez la mission d'ADAF d'autonomiser les communautés africaines grâce au développement durable, à la finance inclusive et à l'innovation communautaire.",
   }
 
+  const title = titles[locale as keyof typeof titles] ?? titles.en
+  const description = descriptions[locale as keyof typeof descriptions] ?? descriptions.en
+
   return {
-    title: titles[locale as keyof typeof titles] ?? titles.en,
-    description: descriptions[locale as keyof typeof descriptions] ?? descriptions.en,
+    title,
+    description,
+    alternates: buildLocaleAlternates(locale, "/about"),
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      url: `/${locale}/about`,
+      images: [DEFAULT_OG_IMAGE],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [DEFAULT_OG_IMAGE.url],
+    },
   }
 }

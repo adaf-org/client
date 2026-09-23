@@ -9,6 +9,8 @@ import "../globals.css"
 import { clientEnv } from "@/lib/env"
 import { getDictionary, mapToLocale } from "@/lib/dictionaries"
 import { TextureBackground } from "@/components/global/TextureBackground"
+import { DEFAULT_LOCALE } from "@/lib/language-config"
+import { DEFAULT_OG_IMAGE, SITE_NAME } from "@/lib/contants"
 
 // Fonts are provided via CSS variables in globals.css to avoid build-time network fetch.
 
@@ -19,6 +21,7 @@ export const metadata: Metadata = {
     languages: {
       "en-US": "/en",
       "fr-FR": "/fr",
+      "x-default": `/${DEFAULT_LOCALE}`,
     },
   },
   metadataBase: new URL(defaultUrl),
@@ -60,27 +63,19 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
+    url: defaultUrl,
     title: "ADAF - Appropriate Development for Africa Foundation",
     description:
       "Empowering African communities through sustainable development, inclusive finance, and grassroots innovation.",
-    images: [
-      {
-        url: "https://res.cloudinary.com/daw6bzj8m/image/upload/v1755099530/Adaf_logo_19c3319273.png",
-        width: 1200,
-        height: 630,
-        alt: "ADAF Logo",
-      },
-    ],
-    siteName: "ADAF",
+    images: [DEFAULT_OG_IMAGE],
+    siteName: SITE_NAME,
   },
   twitter: {
     card: "summary_large_image",
     title: "ADAF - Appropriate Development for Africa Foundation",
     description:
       "Empowering African communities through sustainable development, inclusive finance, and grassroots innovation.",
-    images: [
-      "https://res.cloudinary.com/daw6bzj8m/image/upload/v1755099530/Adaf_logo_19c3319273.png",
-    ],
+    images: [DEFAULT_OG_IMAGE.url],
     creator: "@mrvin100",
   },
 }
@@ -120,8 +115,8 @@ export default async function RootLayout({
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "ADAF - Appropriate Development for Africa Foundation",
-    url: "https://www.adaf-amc2.com",
-    logo: "https://res.cloudinary.com/daw6bzj8m/image/upload/v1755099530/Adaf_logo_19c3319273.png",
+    url: defaultUrl,
+    logo: DEFAULT_OG_IMAGE.url,
     foundingDate: "1992",
     founders: [
       {
@@ -138,7 +133,7 @@ export default async function RootLayout({
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
-      email: "contact@adaf-amc2.com",
+      email: globalData.footer.contact_email,
     },
   }
 
