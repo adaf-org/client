@@ -109,11 +109,12 @@ type Token = { text: string; isWord: boolean; wordIndex?: number }
  * Splits a title into word and separator tokens while preserving spacing and punctuation.
  * Supports basic latin letters plus common accented letters and digits.
  */
-function tokenizeTitle(title: string): Token[] {
+function tokenizeTitle(title: string | null | undefined): Token[] {
   const tokens: Token[] = []
   // Word characters: letters (basic latin + accents) and digits; everything else treated as separator
   const re = /([A-Za-zÀ-ÖØ-öø-ÿ0-9]+|[^A-Za-zÀ-ÖØ-öø-ÿ0-9]+)/g
-  const parts = title.match(re) ?? [title]
+  const safeTitle = title ?? ""
+  const parts = safeTitle.match(re) ?? [safeTitle]
   let wordCount = 0
   for (const part of parts) {
     const isWord = /[A-Za-zÀ-ÖØ-öø-ÿ0-9]/.test(part)
@@ -168,7 +169,7 @@ function shouldHighlightWord(wordRaw: string, wordIndex1: number, strategy: High
  * - Word indices are 1-based (first word is index 1).
  * - Non-word separators (spaces, punctuation) are preserved with highlight=false.
  */
-export function getHighlightedTitleParts(title: string, strategy: HighlightStrategy): HighlightedPart[] {
+export function getHighlightedTitleParts(title: string | null | undefined, strategy: HighlightStrategy): HighlightedPart[] {
   const tokens = tokenizeTitle(title)
   return tokens.map(t => {
     if (!t.isWord || !t.wordIndex) {
