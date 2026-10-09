@@ -11,6 +11,7 @@ import { getDictionary, mapToLocale } from "@/lib/dictionaries"
 import { TextureBackground } from "@/components/global/TextureBackground"
 import { DEFAULT_LOCALE } from "@/lib/language-config"
 import { DEFAULT_OG_IMAGE, SITE_NAME } from "@/lib/contants"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 
 // Fonts are provided via CSS variables in globals.css to avoid build-time network fetch.
 
@@ -158,6 +159,7 @@ export default async function RootLayout({
             <Footer footer={globalData.footer} dict={dict} />
           </div>
         </AppProviders>
+        <SpeedInsights />
       </body>
     </html>
   )
