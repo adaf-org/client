@@ -1,0 +1,72 @@
+name: E2E
+
+# Builds the site against the CMS and runs the Playwright tests
+# (pages, redirects, 404, accessibility) on GitHub's runners.
+#
+# Needs two repository secrets (Settings > Secrets and variables > Actions):
+#   STRAPI_API_URL    e.g. https://cms.adaf-cm.com
+#   STRAPI_API_TOKEN  a read-only Strapi API token
+# Without them the job is skipped.
+
+on:
+  pull_request:
+  push:
+    branches: [main, redesign/v2]
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    name: Playwright (build + start)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HAS_CMS_SECRETS: ${{ secrets.STRAPI_API_TOKEN != '' && secrets.STRAPI_API_URL != '' }}
+      STRAPI_API_URL: ${{ secrets.STRAPI_API_URL }}
+      STRAPI_API_TOKEN: ${{ secrets.STRAPI_API_TOKEN }}
+      NEXT_PUBLIC_STRAPI_API_URL: ${{ secrets.STRAPI_API_URL }}
+      NEXT_PUBLIC_CLIENT_URL: http://localhost:3000
+      WEBHOOK_SECRET: ci-only-not-used
+      E2E_START: "1"
+      E2E_BASE_URL: http://localhost:3000
+    steps:
+      - name: Skip without CMS secrets
+        if: env.HAS_CMS_SECRETS != 'true'
+        run: echo "::notice::STRAPI_API_URL / STRAPI_API_TOKEN secrets not set; skipping E2E."
+
+      - uses: actions/checkout@v4
+        if: env.HAS_CMS_SECRETS == 'true'
+
+      - uses: actions/setup-node@v4
+        if: env.HAS_CMS_SECRETS == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        if: env.HAS_CMS_SECRETS == 'true'
+        run: npm ci
+
+      - name: Install Chromium
+        if: env.HAS_CMS_SECRETS == 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: Build
+        if: env.HAS_CMS_SECRETS == 'true'
+        run: npm run build
+
+      - name: Run Playwright
+        if: env.HAS_CMS_SECRETS == 'true'
+        run: npx playwright test
+
+      - name: Upload report on failure
+        if: failure() && env.HAS_CMS_SECRETS == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
