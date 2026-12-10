@@ -59,5 +59,9 @@
     "other_language": "Lire cette page en français",
     "other_language_short": "Français",
     "footer_navigation": "Footer links"
+  },
+  "home": {
+    "focus_title": "What we do",
+    "motto": "A helping hand, given with all our heart"
   }
 }

@@ -59,5 +59,9 @@
     "other_language": "Read this page in English",
     "other_language_short": "English",
     "footer_navigation": "Liens du pied de page"
+  },
+  "home": {
+    "focus_title": "Nos domaines d'action",
+    "motto": "Un coup de main et de tout cœur"
   }
 }

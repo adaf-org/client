@@ -1,45 +1,37 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { TypographyH3, TypographyP } from "@/components/ui/typography"
-import { FocusArea } from "@/types"
+import { Section } from "@/components/ds/Section"
+import { LocalizedLink } from "@/components/global/LocalizedLink"
 import { HOME_PAGE_IDS } from "@/lib/contants"
-import { LocalizedLink } from "@/components/global"
 import { isPlaceholderHref } from "@/lib/utils"
+import type { FocusArea } from "@/types"
+import { typeset } from "@/lib/typography"
 
 interface FocusAreaSectionProps {
   data: FocusArea
+  title: string
 }
 
-export function FocusAreaSection({ data }: Readonly<FocusAreaSectionProps>) {
+/** ADAF's main areas of action: equal columns, each opened by a red rule. */
+export function FocusAreaSection({ data, title }: Readonly<FocusAreaSectionProps>) {
+  if (!data.home_areas?.length) return null
+
   return (
-    <section className="py-16 md:py-24 bg-muted/30" id={HOME_PAGE_IDS.FOCUS_AREA}>
-      <div className="px-2 sm:px-4">
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4 lg:gap-8 justify-center items-center">
-          {data.home_areas.map((area) => {
-            return (
-              <Card key={area.title} className="text-left flex-none border-0 shadow-none rounded-none bg-transparent p-0 w-full sm:w-auto">
-                <CardHeader className="space-y-6 p-0 md:pb-6">
-                  <CardTitle className="p-0">
-                    <TypographyH3 className="text-lg sm:text-xl font-bold text-primary/60 group-hover:text-primary/80 transition-colors leading-tight">
-                      {area.title}
-                    </TypographyH3>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="p-0 space-y-2 md:space-y-6">
-                  <TypographyP className="text-muted-foreground leading-relaxed">
-                    {area.description}
-                  </TypographyP>
-                  {area.cta && !isPlaceholderHref(area.cta.href) && (
-                    <LocalizedLink href={area.cta.href} className="inline-flex items-center h-auto text-primary font-semibold hover:text-primary/80">
-                      {area.cta.label}
-                      <span className="ml-1" aria-hidden="true">→</span>
-                    </LocalizedLink>
-                  )}
-                </CardContent>
-              </Card>
-            )
-          })}
-        </div>
-      </div>
-    </section>
+    <Section id={HOME_PAGE_IDS.FOCUS_AREA} title={title}>
+      <ul className="grid gap-10 md:grid-cols-3 md:gap-8">
+        {data.home_areas.map((area) => (
+          <li key={area.title} className="border-t-[3px] border-heart pt-6">
+            <h3 className="text-xl md:text-2xl">{typeset(area.title)}</h3>
+            <p className="mt-3 text-muted-ink">{typeset(area.description)}</p>
+            {area.cta && !isPlaceholderHref(area.cta.href) && (
+              <LocalizedLink
+                href={area.cta.href}
+                className="mt-5 inline-block font-semibold text-indigo-700 underline decoration-2 underline-offset-4 hover:text-heart-ink"
+              >
+                {area.cta.label}
+              </LocalizedLink>
+            )}
+          </li>
+        ))}
+      </ul>
+    </Section>
   )
 }

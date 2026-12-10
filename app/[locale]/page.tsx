@@ -5,6 +5,7 @@ import { DEFAULT_OG_IMAGE } from "@/lib/contants"
 import { buildLocaleAlternates } from "@/lib/utils"
 import { orNotFound } from "@/lib/api.client"
 import { isLocale, localeStaticParams } from "@/lib/i18n"
+import { getDictionary } from "@/lib/dictionaries"
 
 interface HomePageProps {
   params: Promise<{ locale: string }>
@@ -15,8 +16,8 @@ export default async function HomePage({ params }: Readonly<HomePageProps>) {
 
   if (!isLocale(locale)) notFound()
 
-  const homeData = await orNotFound(getHomePageData(locale))
-  return <Home homeData={homeData} />
+  const [homeData, dict] = await Promise.all([orNotFound(getHomePageData(locale)), getDictionary(locale)])
+  return <Home homeData={homeData} dict={dict} />
 }
 
 export function generateStaticParams() {

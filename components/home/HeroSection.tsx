@@ -1,74 +1,77 @@
-import NextImage from "next/image"
+import Image from "next/image"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { TypographyH1, TypographyLead } from "@/components/ui/typography"
+import { Container } from "@/components/ds/Container"
+import { NdopBand } from "@/components/ds/NdopBand"
+import { LocalizedLink } from "@/components/global/LocalizedLink"
 import type { Hero } from "@/types"
-import { HOME_PAGE_IDS, PLACEHOLDER_IMAGE, ROUTES_PAGES } from "@/lib/contants"
-import { LocalizedLink } from "@/components/global"
+import { HOME_PAGE_IDS, ROUTES_PAGES } from "@/lib/contants"
 import { resolveHref } from "@/lib/utils"
+import { typeset } from "@/lib/typography"
 
 interface HeroSectionProps {
   hero: Hero
+  motto: string
 }
 
-export function HeroSection({ hero }: Readonly<HeroSectionProps>) {
+/** The ADAF heart, after the logo. Decorative. */
+function Heart({ className }: Readonly<{ className?: string }>) {
   return (
-    <section
-      className="py-12 md:py-20"
-      id={HOME_PAGE_IDS.HERO}
-    >
-      <Card className="border-0 shadow-none bg-transparent px-0 py-12 container mx-auto">
-        <CardContent className="h-full px-6 md:px-8 grid place-content-center md:text-center space-y-8">
-          <TypographyH1 className="font-bold leading-tight tracking-tight max-w-5xl mx-auto">
-            {hero.title.split("&").map((part, index) => (
-              <span key={index}>
-                {index > 0 && <span className="text-primary">&</span>}
-                {part}
-              </span>
-            ))}
-          </TypographyH1>
-          <TypographyLead className="text-base md:text-lg leading-relaxed max-w-[65ch] mx-auto text-muted-foreground">
-            {hero.description}
-          </TypographyLead>
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
+    <svg viewBox="0 0 24 22" aria-hidden="true" focusable="false" className={className}>
+      <path
+        d="M12 21.5 10.3 20C4.2 14.5.5 11.1.5 6.9.5 3.5 3.1 1 6.5 1c1.9 0 3.7.9 4.9 2.3h1.2C13.8 1.9 15.6 1 17.5 1c3.4 0 6 2.5 6 5.9 0 4.2-3.7 7.6-9.8 13.1Z"
+        fill="currentColor"
+      />
+    </svg>
+  )
+}
+
+export function HeroSection({ hero, motto }: Readonly<HeroSectionProps>) {
+  return (
+    <section id={HOME_PAGE_IDS.HERO} aria-labelledby="hero-title" className="bg-white">
+      <Container className="grid items-center gap-10 py-12 md:grid-cols-12 md:gap-12 md:py-20">
+        <div className="md:col-span-7">
+          <h1 id="hero-title" className="text-4xl leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:text-6xl">
+            {typeset(hero.title)}
+          </h1>
+          {hero.description && <p className="mt-6 max-w-[38rem] text-lg text-muted-ink md:text-xl">{typeset(hero.description)}</p>}
+
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             {hero.primary_button && (
-              <Button
-                asChild
-                size="lg"
-                className="text-base md:text-lg px-6 md:px-8 py-5"
-                variant={"outline"}
-              >
-                <LocalizedLink
-                  href={resolveHref(hero.primary_button.href, `#${HOME_PAGE_IDS.FOCUS_AREA}`)}
-                >
+              <Button asChild size="lg">
+                <LocalizedLink href={resolveHref(hero.primary_button.href, `#${HOME_PAGE_IDS.FOCUS_AREA}`)}>
                   {hero.primary_button.label}
                 </LocalizedLink>
               </Button>
             )}
             {hero.secondary_button && (
-              <Button asChild size="lg" className="text-base md:text-lg px-6 md:px-8 py-5">
-                <LocalizedLink
-                  href={resolveHref(hero.secondary_button.href, ROUTES_PAGES.PARTNERS)}
-                >
+              <Button asChild size="lg" variant="outline">
+                <LocalizedLink href={resolveHref(hero.secondary_button.href, ROUTES_PAGES.PARTNERS)}>
                   {hero.secondary_button.label}
                 </LocalizedLink>
               </Button>
             )}
           </div>
-        </CardContent>
-      </Card>
-      <Card className="relative z-10 border-0 shadow-none bg-transparent p-0">
-        <CardContent className="p-0">
-          <NextImage
-            src={hero.image.url ?? PLACEHOLDER_IMAGE}
-            alt={hero.image.alt ?? ""}
-            width={800}
-            height={400}
-            className="object-cover w-full h-[25rem]"
-            priority
-          />
-        </CardContent>
-      </Card>
+
+          <p className="mt-10 flex items-center gap-3 text-lg text-heart-ink">
+            <Heart className="size-6 shrink-0 text-heart" />
+            <em>{motto}</em>
+          </p>
+        </div>
+
+        {hero.image?.url && (
+          <div className="relative aspect-[4/5] overflow-hidden rounded-lg md:col-span-5">
+            <Image
+              src={hero.image.url}
+              alt={hero.image.alt ?? ""}
+              fill
+              priority
+              sizes="(min-width: 1200px) 470px, (min-width: 768px) 40vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+        )}
+      </Container>
+      <NdopBand tone="heart" />
     </section>
-  );
+  )
 }

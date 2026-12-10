@@ -8,6 +8,7 @@ import { PRIMARY_NAV } from "@/lib/navigation"
 import { href } from "@/lib/routes"
 import { isPlaceholderHref, isUsableProfileUrl, splitContacts } from "@/lib/utils"
 import type { Footer as FooterType } from "@/types"
+import { typeset } from "@/lib/typography"
 import { CTASection } from "./CTASection"
 import { LocalizedLink } from "./LocalizedLink"
 
@@ -46,7 +47,7 @@ export function Footer({ footer, dict, locale }: Readonly<FooterProps>) {
           <div className="md:col-span-5">
             <p className="text-3xl font-bold text-white">{footer.title || "ADAF"}</p>
             <p className="mt-2 font-italic text-lg text-white">{dict.footer.motto}</p>
-            {footer.description && <p className="mt-5 max-w-md">{footer.description}</p>}
+            {footer.description && <p className="mt-5 max-w-md">{typeset(footer.description)}</p>}
           </div>
 
           <nav aria-label={dict.a11y.footer_navigation} className="md:col-span-2">
