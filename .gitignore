@@ -43,3 +43,7 @@ next-env.d.ts
 
 # mprocs
 mprocs.log
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
