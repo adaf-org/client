@@ -1,130 +1,128 @@
 import Link from "next/link"
-import { Phone, Mail, MapPin } from "lucide-react"
-import type { Footer as FooterType } from "@/types"
-import * as LucideIcons from "lucide-react"
-import { CTASection } from "./CTASection"
-import { type Dictionary } from "@/lib/dictionaries"
+import { Container } from "@/components/ds/Container"
+import { NdopBand } from "@/components/ds/NdopBand"
+import type { Dictionary } from "@/lib/dictionaries"
+import type { Locale } from "@/lib/i18n"
 import { GLOBAL_IDS } from "@/lib/contants"
-import { LocalizedLink } from "@/components/global"
+import { PRIMARY_NAV } from "@/lib/navigation"
+import { href } from "@/lib/routes"
 import { isPlaceholderHref, isUsableProfileUrl, splitContacts } from "@/lib/utils"
+import type { Footer as FooterType } from "@/types"
+import { CTASection } from "./CTASection"
+import { LocalizedLink } from "./LocalizedLink"
 
 interface FooterProps {
   footer: FooterType
   dict: Dictionary
+  locale: Locale
 }
 
-const getDynamicIcon = (iconName: string) => {
-  const normalizedName = iconName.charAt(0).toUpperCase() + iconName.slice(1).toLowerCase()
-  
-  if (normalizedName in LucideIcons) {
-    return (LucideIcons as unknown as Record<string, React.ComponentType>)[normalizedName]
-  }
-  
-  const lowerCaseName = iconName.toLowerCase()
-  const matchingIcon = Object.keys(LucideIcons).find(key => 
-    key.toLowerCase() === lowerCaseName && typeof (LucideIcons as Record<string, unknown>)[key] === 'function'
-  )
-  
-  if (matchingIcon) {
-    return (LucideIcons as unknown as Record<string, React.ComponentType>)[matchingIcon]
-  }
-  
-  return LucideIcons.X
+const linkClass =
+  "text-white no-underline decoration-white/50 underline-offset-4 hover:underline focus-visible:underline"
+
+function FooterHeading({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <h2 className="mb-4 text-base font-bold text-white">{children}</h2>
 }
 
-export function Footer({ footer, dict }: Readonly<FooterProps>) {
+export function Footer({ footer, dict, locale }: Readonly<FooterProps>) {
   const socialLinks = footer.social_links.filter((social) => isUsableProfileUrl(social.url))
-  const quickLinks = footer.quick_links.filter((link) => !isPlaceholderHref(link.href))
+  const legalLinks = footer.quick_links.filter((link) => !isPlaceholderHref(link.href))
   const phones = splitContacts(footer.contact_phone)
   const emails = splitContacts(footer.contact_email)
+  const siteLinks = (["home", ...PRIMARY_NAV] as const).map((key) => ({
+    key,
+    href: href(locale, key),
+    label: dict.navigation[key],
+  }))
 
   return (
-    <footer className="relative z-0 bg-muted border-t" id={GLOBAL_IDS.FOOTER}>
-      {footer.cta && (
-        <CTASection cta={footer.cta} />
-      )}
+    <>
+      {footer.cta && <CTASection cta={footer.cta} />}
 
-      <div className="mx-auto py-12 px-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div className="lg:col-span-2">
-            <h3 className="text-2xl font-bold text-primary mb-4">{footer.title}</h3>
-            <p className="text-muted-foreground mb-6 max-w-md">
-              {footer.description}
-            </p>
+      <footer id={GLOBAL_IDS.FOOTER} className="bg-indigo text-indigo-200">
+        <NdopBand tone="white" className="opacity-70" />
 
-            <div className="flex space-x-4">
-              {socialLinks.map((social) => {
-                const IconComponent = getDynamicIcon(social.icon ?? social.platform)
-                return (
-                  <Link
-                    key={social.platform}
-                    href={social.url}
-                    className="text-muted-foreground hover:text-primary transition-colors"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <IconComponent className="h-5 w-5" aria-hidden="true" />
-                    <span className="sr-only">{social.platform}</span>
-                  </Link>
-                )
-              })}
-            </div>
+        <Container className="grid gap-12 py-14 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <p className="text-3xl font-bold text-white">{footer.title || "ADAF"}</p>
+            <p className="mt-2 font-italic text-lg text-white">{dict.footer.motto}</p>
+            {footer.description && <p className="mt-5 max-w-md">{footer.description}</p>}
           </div>
 
-          {quickLinks.length > 0 && (
-            <div>
-              <h4 className="font-semibold mb-4">{dict.footer.quick_links}</h4>
+          <nav aria-label={dict.a11y.footer_navigation} className="md:col-span-2">
+            <FooterHeading>{dict.footer.navigate}</FooterHeading>
+            <ul className="space-y-2">
+              {siteLinks.map((link) => (
+                <li key={link.key}>
+                  <Link href={link.href} className={linkClass}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="md:col-span-3">
+            <FooterHeading>{dict.footer.contact}</FooterHeading>
+            <ul className="space-y-2">
+              {phones.map((phone) => (
+                <li key={phone}>
+                  <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className={linkClass}>
+                    {phone}
+                  </a>
+                </li>
+              ))}
+              {emails.map((email) => (
+                <li key={email}>
+                  <a href={`mailto:${email}`} className={`${linkClass} break-all`}>
+                    {email}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            {footer.contact_address && (
+              <address className="mt-4 not-italic">
+                <span className="sr-only">{dict.footer.address}: </span>
+                {footer.contact_address}
+              </address>
+            )}
+          </div>
+
+          {socialLinks.length > 0 && (
+            <div className="md:col-span-2">
+              <FooterHeading>{dict.footer.follow}</FooterHeading>
               <ul className="space-y-2">
-                {quickLinks.map((link) => (
-                  <li key={link.label}>
-                    <LocalizedLink href={link.href} className="text-muted-foreground hover:text-primary transition-colors">
-                      {link.label}
-                    </LocalizedLink>
+                {socialLinks.map((social) => (
+                  <li key={social.platform}>
+                    <a href={social.url} className={linkClass} target="_blank" rel="noopener noreferrer">
+                      {social.platform}
+                    </a>
                   </li>
                 ))}
               </ul>
             </div>
           )}
+        </Container>
 
-          <div>
-            <h4 className="font-semibold mb-4">{dict.footer.contact_us}</h4>
-            <div className="space-y-3">
-              {phones.length > 0 && (
-                <div className="flex items-start space-x-3 text-muted-foreground">
-                  <Phone className="h-4 w-4 flex-shrink-0 mt-0.5" aria-hidden="true" />
-                  <div className="flex flex-col text-sm">
-                    {phones.map((phone) => (
-                      <a key={phone} href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="hover:text-primary transition-colors">
-                        {phone}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
-              {emails.length > 0 && (
-                <div className="flex items-start space-x-3 text-muted-foreground">
-                  <Mail className="h-4 w-4 flex-shrink-0 mt-0.5" aria-hidden="true" />
-                  <div className="flex flex-col text-sm">
-                    {emails.map((email) => (
-                      <a key={email} href={`mailto:${email}`} className="hover:text-primary transition-colors break-all">
-                        {email}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
-              <div className="flex items-start space-x-3 text-muted-foreground">
-                <MapPin className="h-4 w-4 flex-shrink-0 mt-0.5" aria-hidden="true" />
-                <span className="text-sm">{footer.contact_address}</span>
-              </div>
-            </div>
-          </div>
+        <div className="border-t border-white/15">
+          <Container className="flex flex-col gap-3 py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              © {new Date().getFullYear()} {footer.copyright_text}
+            </p>
+            {legalLinks.length > 0 && (
+              <ul aria-label={dict.footer.legal} className="flex flex-wrap gap-x-5 gap-y-2">
+                {legalLinks.map((link) => (
+                  <li key={link.label}>
+                    <LocalizedLink href={link.href} className={linkClass}>
+                      {link.label}
+                    </LocalizedLink>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Container>
         </div>
-
-        <div className="border-t mt-8 pt-8 text-center">
-          <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} {footer.copyright_text}</p>
-        </div>
-      </div>
-    </footer>
+      </footer>
+    </>
   )
 }

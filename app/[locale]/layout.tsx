@@ -1,20 +1,19 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { getGlobalPageData, getAvailableLocales } from "@/actions"
-import { Footer, Navbar } from "@/components/global"
+import { getGlobalPageData } from "@/actions"
+import { Footer } from "@/components/global/Footer"
+import { SiteHeader } from "@/components/global/SiteHeader"
 import { AppProviders } from "@/providers"
 import { notFound } from "next/navigation"
 import "../globals.css"
 import { clientEnv } from "@/lib/env"
 import { getDictionary } from "@/lib/dictionaries"
-import { TextureBackground } from "@/components/global/TextureBackground"
 import { defaultLocale, isLocale, localeInfo, locales, localeStaticParams } from "@/lib/i18n"
 import { DEFAULT_OG_IMAGE, SITE_NAME } from "@/lib/contants"
 import { isUsableProfileUrl, splitContacts } from "@/lib/utils"
 import { orNotFound } from "@/lib/api.client"
 import { SpeedInsights } from "@vercel/speed-insights/next"
-
-// Fonts are provided via CSS variables in globals.css to avoid build-time network fetch.
+import { atkinson, atkinsonItalic } from "@/lib/fonts"
 
 const defaultUrl = clientEnv.CLIENT_URL
 
@@ -100,15 +99,10 @@ export default async function RootLayout({
 
   // Only a CMS 404 is a "not found"; an outage must throw so ISR keeps the
   // last good page (and a first render falls through to global-error.tsx).
-  const [globalData, languagesData, dict] = await Promise.all([
+  const [globalData, dict] = await Promise.all([
     orNotFound(getGlobalPageData(locale)),
-    getAvailableLocales(),
     getDictionary(locale),
   ])
-
-  const supportedLanguages = languagesData.filter((lang) =>
-    isLocale(lang.code),
-  )
 
   const phones = splitContacts(globalData.footer.contact_phone)
   const emails = splitContacts(globalData.footer.contact_email)
@@ -145,24 +139,27 @@ export default async function RootLayout({
   }
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} className={`${atkinson.variable} ${atkinsonItalic.variable}`} suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`antialiased scroll-smooth`}>
+      <body>
+        <a
+          href="#main"
+          className="sr-only z-[100] rounded-md bg-indigo px-4 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        >
+          {dict.a11y.skip_to_content}
+        </a>
         <AppProviders>
-          <div className="relative min-h-screen w-full bg-neutral-50 text-neutral-900 font-sans selection:bg-neutral-900 selection:text-white">
-            <TextureBackground />
-            <Navbar
-              header={globalData.header}
-              languages={supportedLanguages}
-              currentLocale={locale}
-            />
-            <main className="flex-1 relative z-0">{children}</main>
-            <Footer footer={globalData.footer} dict={dict} />
+          <div className="flex min-h-screen flex-col">
+            <SiteHeader header={globalData.header} locale={locale} dict={dict} />
+            <main id="main" tabIndex={-1} className="flex-1 outline-none">
+              {children}
+            </main>
+            <Footer footer={globalData.footer} dict={dict} locale={locale} />
           </div>
         </AppProviders>
         <SpeedInsights />

@@ -9,14 +9,21 @@
       "placeholder": "Enter your email",
       "button": "Subscribe"
     },
-    "copyright": "All rights reserved."
+    "copyright": "All rights reserved.",
+    "navigate": "This site",
+    "contact": "Get in touch",
+    "follow": "Follow us",
+    "address": "Address",
+    "legal": "Legal information",
+    "motto": "A helping hand, given with all our heart"
   },
   "navigation": {
     "home": "Home",
     "about": "About",
-    "services": "Services",
-    "blog": "Blog",
-    "contact": "Contact"
+    "partners": "Partners",
+    "news": "News",
+    "contact": "Contact",
+    "donate": "Donate"
   },
   "common": {
     "read_more": "Read More",
@@ -42,5 +49,15 @@
     "tags": "Tags",
     "share": "Share",
     "related_posts": "Related Posts"
+  },
+  "a11y": {
+    "skip_to_content": "Skip to content",
+    "main_navigation": "Main navigation",
+    "open_menu": "Open menu",
+    "close_menu": "Close menu",
+    "home_link": "ADAF, back to home page",
+    "other_language": "Lire cette page en français",
+    "other_language_short": "Français",
+    "footer_navigation": "Footer links"
   }
 }

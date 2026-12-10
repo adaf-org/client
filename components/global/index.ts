@@ -1,7 +1,4 @@
-export { Logo } from "./Logo"
-export { Navbar } from "./Navbar"
-export { ThemeToggle } from "./ThemeToggle"
-export { LanguageSwitcher } from "./LanguageSwitcher"
+export { SiteHeader } from "./SiteHeader"
 export { Footer } from "./Footer"
 export { CTASection } from "./CTASection"
 export { SharePost } from "./SharePost"
