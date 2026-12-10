@@ -1,11 +1,11 @@
 import { getPartnersPageData } from "@/actions"
 import { Partners } from "@/components/partners"
-import { SupportedLocales } from "@/types"
 import { notFound } from "next/navigation"
-import { getDictionary, mapToLocale } from "@/lib/dictionaries"
+import { getDictionary } from "@/lib/dictionaries"
 import { DEFAULT_OG_IMAGE } from "@/lib/contants"
 import { buildLocaleAlternates } from "@/lib/utils"
 import { orNotFound } from "@/lib/api.client"
+import { isLocale, localeStaticParams } from "@/lib/i18n"
 
 interface PartnersPageProps {
   params: Promise<{ locale: string }>
@@ -14,19 +14,17 @@ interface PartnersPageProps {
 export default async function PartnersPage({ params }: Readonly<PartnersPageProps>) {
   const { locale } = await params
 
-  if (!Object.values(SupportedLocales).includes(locale as SupportedLocales)) {
-    notFound()
-  }
+  if (!isLocale(locale)) notFound()
 
   const [partnersData, dict] = await Promise.all([
     orNotFound(getPartnersPageData(locale)),
-    getDictionary(mapToLocale(locale)),
+    getDictionary(locale),
   ])
   return <Partners partnersData={partnersData} dict={dict} />
 }
 
-export async function generateStaticParams() {
-  return [{ locale: "en" }, { locale: "fr" }]
+export function generateStaticParams() {
+  return localeStaticParams()
 }
 
 export async function generateMetadata({ params }: PartnersPageProps) {

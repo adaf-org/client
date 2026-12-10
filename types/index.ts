@@ -246,10 +246,6 @@ export interface ApiResponse<T> {
   meta?: unknown
 }
 
-export enum SupportedLocales {
-  EN = "en",
-  FR = "fr",
-}
 
 export enum ApiEndpoints {
   LOCALES = "/api/i18n/locales",

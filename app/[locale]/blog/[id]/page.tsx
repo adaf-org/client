@@ -2,10 +2,10 @@ import { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { BlogDetail } from "@/components/blog"
 import { getBlogPostBySlug, getAllBlogPostSlugs, getBlogData } from "@/actions"
-import { SupportedLocales } from "@/types"
-import { getDictionary, mapToLocale } from "@/lib/dictionaries"
+import { getDictionary } from "@/lib/dictionaries"
 import { clientEnv } from "@/lib/env"
 import { orNotFound } from "@/lib/api.client"
+import { isLocale, locales, toLocale } from "@/lib/i18n"
 
 interface BlogDetailPageProps {
   params: Promise<{
@@ -17,7 +17,7 @@ interface BlogDetailPageProps {
 export async function generateStaticParams() {
   const paths: { locale: string; id: string }[] = []
 
-  for (const locale of Object.values(SupportedLocales)) {
+  for (const locale of locales) {
     try {
       const postSlugs = await getAllBlogPostSlugs(locale)
       const localePaths = postSlugs.map((slug) => ({
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
   const slug = id
 
   try {
-    const post = await getBlogPostBySlug(slug, locale as SupportedLocales)
+    const post = await getBlogPostBySlug(slug, toLocale(locale))
 
     return {
       title: post.title,
@@ -80,14 +80,12 @@ export default async function BlogDetailPage({ params }: Readonly<BlogDetailPage
   const { locale, id } = await params
   const slug = id
 
-  if (!Object.values(SupportedLocales).includes(locale as SupportedLocales)) {
-    notFound()
-  }
+  if (!isLocale(locale)) notFound()
 
   const [post, blogData, dict] = await Promise.all([
-    orNotFound(getBlogPostBySlug(slug, locale as SupportedLocales)),
-    getBlogData(locale as SupportedLocales),
-    getDictionary(mapToLocale(locale)),
+    orNotFound(getBlogPostBySlug(slug, locale)),
+    getBlogData(locale),
+    getDictionary(locale),
   ])
 
     const allPosts = blogData?.posts ?? []

@@ -4,11 +4,10 @@ import { MetadataRoute } from 'next'
 import { getAllBlogPostSlugs } from '@/actions/blog'
 import { clientEnv } from '@/lib/env'
 import { ROUTES_PAGES } from '@/lib/contants'
-import { SupportedLocales } from '@/types'
+import { locales } from '@/lib/i18n'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = clientEnv.CLIENT_URL
-  const locales = Object.values(SupportedLocales)
 
   const staticPages = locales.flatMap((locale) =>
     Object.values(ROUTES_PAGES).map((route) => ({

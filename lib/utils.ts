@@ -1,6 +1,6 @@
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
-import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from "@/lib/language-config"
+import { defaultLocale, isLocale, localeInfo, locales, type Locale } from "@/lib/i18n"
 import { clientEnv } from "@/lib/env"
 
 export function cn(...inputs: ClassValue[]) {
@@ -234,11 +234,10 @@ export function splitContacts(value: string | null | undefined): string[] {
   return (value ?? "").split(/[\/,;]/).map((v) => v.trim()).filter(Boolean)
 }
 
-/** Extract the locale from a pathname like "/fr/partners". Falls back to DEFAULT_LOCALE. */
-export function getLocaleFromPathname(pathname: string): string {
-  const segments = pathname.split("/").filter(Boolean)
-  const maybeLocale = segments[0]
-  return SUPPORTED_LOCALES.includes(maybeLocale) ? maybeLocale : DEFAULT_LOCALE
+/** Extract the locale from a pathname like "/fr/partners". Falls back to the default locale. */
+export function getLocaleFromPathname(pathname: string): Locale {
+  const maybeLocale = pathname.split("/").filter(Boolean)[0]
+  return isLocale(maybeLocale) ? maybeLocale : defaultLocale
 }
 
 /**
@@ -259,7 +258,7 @@ export function localizeHref(href: string, locale: string): string {
   const pathname = url.pathname
   const segments = pathname.split("/").filter(Boolean)
 
-  if (segments.length > 0 && SUPPORTED_LOCALES.includes(segments[0])) {
+  if (segments.length > 0 && isLocale(segments[0])) {
     segments.shift()
   }
 
@@ -282,13 +281,15 @@ export function localizeHref(href: string, locale: string): string {
  * @param locale - the current page's locale
  * @param pathSuffix - the locale-independent part of the path, e.g. "/about" (default "" for the homepage)
  */
-export function buildLocaleAlternates(locale: string, pathSuffix: string = "") {
+export function buildLocaleAlternates(
+  locale: string,
+  pathSuffix: string = "",
+): { canonical: string; languages: Record<string, string> } {
   return {
     canonical: `/${locale}${pathSuffix}`,
     languages: {
-      "en-US": `/en${pathSuffix}`,
-      "fr-FR": `/fr${pathSuffix}`,
-      "x-default": `/${DEFAULT_LOCALE}${pathSuffix}`,
+      ...Object.fromEntries(locales.map((l) => [localeInfo[l].hreflang, `/${l}${pathSuffix}`])),
+      "x-default": `/${defaultLocale}${pathSuffix}`,
     },
   }
 }

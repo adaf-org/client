@@ -259,15 +259,11 @@ npm run build -- --debug
   - `client-global`, `client-home`, `client-about`, `client-partner`, `client-blog`
 
 2) **Client configuration**
-- Update `client/config/languages.json` → add to `supportedLocales` and adjust `defaultLocale` if needed.
-- Update `SupportedLocales` in `client/types/index.ts` to include the new code (e.g., `ES = "es"`).
+- Add the code to `locales` and to `localeInfo` in `lib/i18n.ts` (the single source for languages: routing, static params, hreflang and the sitemap all read it). Change `defaultLocale` there if needed.
+- Add `dictionaries/<code>.json` with the same keys as `fr.json` (`npm test` checks this).
 
-3) **Static params for SSG routes**
-- Update `generateStaticParams()` locale arrays in:
-  - `client/app/[locale]/page.tsx` (Home)
-  - `client/app/[locale]/about/page.tsx` (About)
-  - `client/app/[locale]/partners/page.tsx` (Partners)
-- Blog detail pages already derive locales from `SupportedLocales` (`client/app/[locale]/blog/[id]/page.tsx`).
+3) **Static params**
+- Nothing to do: pages use `localeStaticParams()` from `lib/i18n.ts`.
 
 4) **Verify**
 - Start the app and visit `/<new-locale>/...` pages.

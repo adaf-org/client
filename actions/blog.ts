@@ -1,8 +1,9 @@
-import { ApiEndpoints, BlogData, BlogPageData, BlogPost, SupportedLocales } from "@/types"
+import { ApiEndpoints, BlogData, BlogPageData, BlogPost } from "@/types"
+import { defaultLocale, type Locale } from "@/lib/i18n"
 import { api } from "@/lib/api.client"
 import { getCacheTags } from "@/lib/contants"
 
-export async function getBlogData(locale: SupportedLocales): Promise<BlogData> {
+export async function getBlogData(locale: Locale): Promise<BlogData> {
   const [pageData, posts] = await Promise.all([
     api.get<BlogPageData>(`${ApiEndpoints.CLIENT_BLOG}?locale=${locale}`, {
       tags: getCacheTags.blogPage(locale),
@@ -19,7 +20,7 @@ export async function getBlogData(locale: SupportedLocales): Promise<BlogData> {
 
 export async function getBlogPostBySlug(
   slug: string,
-  locale: SupportedLocales = SupportedLocales.EN
+  locale: Locale = defaultLocale
 ): Promise<BlogPost> {
   return await api.get<BlogPost>(
     `${ApiEndpoints.CLIENT_POST}/${slug}?locale=${locale}`,
@@ -31,7 +32,7 @@ export async function getBlogPostBySlug(
 }
 
 export async function getAllBlogPostSlugs(
-  locale: SupportedLocales = SupportedLocales.EN
+  locale: Locale = defaultLocale
 ): Promise<string[]> {
   try {
     const posts = await api.get<BlogPost[]>(

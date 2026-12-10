@@ -4,12 +4,11 @@ import { getGlobalPageData, getAvailableLocales } from "@/actions"
 import { Footer, Navbar } from "@/components/global"
 import { AppProviders } from "@/providers"
 import { notFound } from "next/navigation"
-import { SupportedLocales } from "@/types"
 import "../globals.css"
 import { clientEnv } from "@/lib/env"
-import { getDictionary, mapToLocale } from "@/lib/dictionaries"
+import { getDictionary } from "@/lib/dictionaries"
 import { TextureBackground } from "@/components/global/TextureBackground"
-import { DEFAULT_LOCALE } from "@/lib/language-config"
+import { defaultLocale, isLocale, localeInfo, locales, localeStaticParams } from "@/lib/i18n"
 import { DEFAULT_OG_IMAGE, SITE_NAME } from "@/lib/contants"
 import { isUsableProfileUrl, splitContacts } from "@/lib/utils"
 import { orNotFound } from "@/lib/api.client"
@@ -22,9 +21,8 @@ const defaultUrl = clientEnv.CLIENT_URL
 export const metadata: Metadata = {
   alternates: {
     languages: {
-      "en-US": "/en",
-      "fr-FR": "/fr",
-      "x-default": `/${DEFAULT_LOCALE}`,
+      ...Object.fromEntries(locales.map((l) => [localeInfo[l].hreflang, `/${l}`])),
+      "x-default": `/${defaultLocale}`,
     },
   },
   metadataBase: new URL(defaultUrl),
@@ -88,8 +86,8 @@ interface RootLayoutProps {
   params: Promise<{ locale: string }>
 }
 
-export async function generateStaticParams() {
-  return [{ locale: "en" }, { locale: "fr" }]
+export function generateStaticParams() {
+  return localeStaticParams()
 }
 
 export default async function RootLayout({
@@ -98,20 +96,18 @@ export default async function RootLayout({
 }: Readonly<RootLayoutProps>) {
   const { locale } = await params
 
-  if (!Object.values(SupportedLocales).includes(locale as SupportedLocales)) {
-    notFound()
-  }
+  if (!isLocale(locale)) notFound()
 
   // Only a CMS 404 is a "not found"; an outage must throw so ISR keeps the
   // last good page (and a first render falls through to global-error.tsx).
   const [globalData, languagesData, dict] = await Promise.all([
     orNotFound(getGlobalPageData(locale)),
     getAvailableLocales(),
-    getDictionary(mapToLocale(locale)),
+    getDictionary(locale),
   ])
 
   const supportedLanguages = languagesData.filter((lang) =>
-    Object.values(SupportedLocales).includes(lang.code as SupportedLocales),
+    isLocale(lang.code),
   )
 
   const phones = splitContacts(globalData.footer.contact_phone)

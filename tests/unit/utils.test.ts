@@ -59,7 +59,8 @@ describe("locale helpers", () => {
   it("builds canonical and hreflang alternates for a page", () => {
     const alternates = buildLocaleAlternates("fr", "/about")
     expect(alternates.canonical).toBe("/fr/about")
-    expect(alternates.languages["fr-FR"]).toBe("/fr/about")
-    expect(alternates.languages["en-US"]).toBe("/en/about")
+    expect(alternates.languages.fr).toBe("/fr/about")
+    expect(alternates.languages.en).toBe("/en/about")
+    expect(alternates.languages["x-default"]).toMatch(/^\/(fr|en)\/about$/)
   })
 })

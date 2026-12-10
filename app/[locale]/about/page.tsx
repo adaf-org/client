@@ -1,11 +1,11 @@
 import { getAboutPageData } from "@/actions"
 import { About } from "@/components/about"
-import { SupportedLocales } from "@/types"
 import { notFound } from "next/navigation"
-import { getDictionary, mapToLocale } from "@/lib/dictionaries"
+import { getDictionary } from "@/lib/dictionaries"
 import { DEFAULT_OG_IMAGE } from "@/lib/contants"
 import { buildLocaleAlternates } from "@/lib/utils"
 import { orNotFound } from "@/lib/api.client"
+import { isLocale, localeStaticParams } from "@/lib/i18n"
 
 interface AboutPageProps {
   params: Promise<{ locale: string }>
@@ -14,19 +14,17 @@ interface AboutPageProps {
 export default async function AboutPage({ params }: Readonly<AboutPageProps>) {
   const { locale } = await params
 
-  if (!Object.values(SupportedLocales).includes(locale as SupportedLocales)) {
-    notFound()
-  }
+  if (!isLocale(locale)) notFound()
 
   const [aboutData, dict] = await Promise.all([
     orNotFound(getAboutPageData(locale)),
-    getDictionary(mapToLocale(locale)),
+    getDictionary(locale),
   ])
   return <About aboutData={aboutData} dict={dict} />
 }
 
-export async function generateStaticParams() {
-  return [{ locale: "en" }, { locale: "fr" }]
+export function generateStaticParams() {
+  return localeStaticParams()
 }
 
 export async function generateMetadata({ params }: AboutPageProps) {

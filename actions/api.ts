@@ -1,4 +1,5 @@
 import { api } from "@/lib/api.client"
+import { defaultLocale, type Locale } from "@/lib/i18n"
 import { CACHE_TAGS, getCacheTags } from "@/lib/contants"
 import {
   type Language,
@@ -7,7 +8,6 @@ import {
   type AboutData,
   type PartnersData,
   ApiEndpoints,
-  SupportedLocales,
 } from "@/types"
 
 /**
@@ -23,7 +23,7 @@ export async function getAvailableLocales(): Promise<Language[]> {
 /**
  * Get global data (header, footer, etc.) with ISR
  */
-export async function getGlobalPageData(locale: string = SupportedLocales.EN): Promise<GlobalData> {
+export async function getGlobalPageData(locale: Locale = defaultLocale): Promise<GlobalData> {
   const url = `${ApiEndpoints.CLIENT_GLOBAL}?locale=${locale}`
   return await api.get<GlobalData>(url, {
     tags: getCacheTags.globalData(locale),
@@ -34,7 +34,7 @@ export async function getGlobalPageData(locale: string = SupportedLocales.EN): P
 /**
  * Get home page data with ISR and cache tags
  */
-export async function getHomePageData(locale: string = SupportedLocales.EN): Promise<HomeData> {
+export async function getHomePageData(locale: Locale = defaultLocale): Promise<HomeData> {
   const url = `${ApiEndpoints.CLIENT_HOME}?locale=${locale}`
   return await api.get<HomeData>(url, {
     tags: getCacheTags.homePage(locale),
@@ -45,7 +45,7 @@ export async function getHomePageData(locale: string = SupportedLocales.EN): Pro
 /**
  * Get about page data with ISR and cache tags
  */
-export async function getAboutPageData(locale: string = SupportedLocales.EN): Promise<AboutData> {
+export async function getAboutPageData(locale: Locale = defaultLocale): Promise<AboutData> {
   const url = `${ApiEndpoints.CLIENT_ABOUT}?locale=${locale}`
   return await api.get<AboutData>(url, {
     tags: getCacheTags.aboutPage(locale),
@@ -56,7 +56,7 @@ export async function getAboutPageData(locale: string = SupportedLocales.EN): Pr
 /**
  * Get partners page data with ISR and cache tags
  */
-export async function getPartnersPageData(locale: string = SupportedLocales.EN): Promise<PartnersData> {
+export async function getPartnersPageData(locale: Locale = defaultLocale): Promise<PartnersData> {
   const url = `${ApiEndpoints.CLIENT_PARTNER}?locale=${locale}`
   return await api.get<PartnersData>(url, {
     tags: getCacheTags.partnersPage(locale),

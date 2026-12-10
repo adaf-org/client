@@ -1,10 +1,10 @@
 import { getHomePageData } from "@/actions"
 import { Home } from "@/components/home"
-import { SupportedLocales } from "@/types"
 import { notFound } from "next/navigation"
 import { DEFAULT_OG_IMAGE } from "@/lib/contants"
 import { buildLocaleAlternates } from "@/lib/utils"
 import { orNotFound } from "@/lib/api.client"
+import { isLocale, localeStaticParams } from "@/lib/i18n"
 
 interface HomePageProps {
   params: Promise<{ locale: string }>
@@ -13,16 +13,14 @@ interface HomePageProps {
 export default async function HomePage({ params }: Readonly<HomePageProps>) {
   const { locale } = await params
 
-  if (!Object.values(SupportedLocales).includes(locale as SupportedLocales)) {
-    notFound()
-  }
+  if (!isLocale(locale)) notFound()
 
   const homeData = await orNotFound(getHomePageData(locale))
   return <Home homeData={homeData} />
 }
 
-export async function generateStaticParams() {
-  return [{ locale: "en" }, { locale: "fr" }]
+export function generateStaticParams() {
+  return localeStaticParams()
 }
 
 export async function generateMetadata({ params }: HomePageProps) {

@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
-import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from "@/lib/language-config"
+import { defaultLocale, isLocale, locales, type Locale } from "@/lib/i18n"
 
-function getLocale(request: NextRequest): string {
+function getLocale(request: NextRequest): Locale {
   const pathname = request.nextUrl.pathname
-  const pathnameLocale = SUPPORTED_LOCALES.find(
-    (locale: string) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
+  const pathnameLocale = locales.find(
+    (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
   )
 
   if (pathnameLocale) return pathnameLocale
@@ -14,15 +14,13 @@ function getLocale(request: NextRequest): string {
   if (acceptLanguage) {
     const preferredLocale = acceptLanguage
       .split(",")
-      .map((lang) => lang.split(";")[0].trim())
-      .find((lang) => SUPPORTED_LOCALES.includes(lang.split("-")[0]))
+      .map((lang) => lang.split(";")[0].trim().split("-")[0].toLowerCase())
+      .find(isLocale)
 
-    if (preferredLocale) {
-      return preferredLocale.split("-")[0]
-    }
+    if (preferredLocale) return preferredLocale
   }
 
-  return DEFAULT_LOCALE
+  return defaultLocale
 }
 
 export function proxy(request: NextRequest) {
@@ -36,8 +34,8 @@ export function proxy(request: NextRequest) {
     return
   }
 
-  const pathnameHasLocale = SUPPORTED_LOCALES.some(
-    (locale: string) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
+  const pathnameHasLocale = locales.some(
+    (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
   )
 
   if (pathnameHasLocale) return

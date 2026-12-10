@@ -2,10 +2,10 @@ import { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { Blog } from "@/components/blog"
 import { getBlogData } from "@/actions"
-import { SupportedLocales } from "@/types"
 import { DEFAULT_OG_IMAGE } from "@/lib/contants"
 import { buildLocaleAlternates } from "@/lib/utils"
 import { orNotFound } from "@/lib/api.client"
+import { isLocale, toLocale } from "@/lib/i18n"
 
 interface BlogPageProps {
   params: Promise<{ locale: string }>
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
   let description: string = FALLBACK_DESCRIPTION
 
   try {
-    const blogData = await getBlogData(locale as SupportedLocales)
+    const blogData = await getBlogData(toLocale(locale))
     if (blogData?.pageData?.title) title = blogData.pageData.title
     if (blogData?.pageData?.description) description = blogData.pageData.description
   } catch (error) {
@@ -51,11 +51,9 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
 export default async function BlogPage({ params }: Readonly<BlogPageProps>) {
   const { locale } = await params
 
-  if (!Object.values(SupportedLocales).includes(locale as SupportedLocales)) {
-    notFound()
-  }
+  if (!isLocale(locale)) notFound()
 
-  const blogData = await orNotFound(getBlogData(locale as SupportedLocales))
+  const blogData = await orNotFound(getBlogData(locale))
 
   if (!blogData?.pageData) {
     console.error("Blog data structure is invalid:", blogData)
