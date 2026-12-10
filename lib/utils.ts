@@ -201,6 +201,39 @@ export function isExternalUrl(href: string): boolean {
   )
 }
 
+/**
+ * True when a CMS link points nowhere: null, empty or "#".
+ * The CMS stores "#" for links that have not been set yet.
+ */
+export function isPlaceholderHref(href: string | null | undefined): boolean {
+  const value = href?.trim()
+  return !value || value === "#"
+}
+
+/** Returns the CMS href, or `fallback` when the CMS link is a placeholder. */
+export function resolveHref(href: string | null | undefined, fallback: string): string {
+  return isPlaceholderHref(href) ? fallback : href!.trim()
+}
+
+/**
+ * True for an external profile URL that points at an actual page,
+ * e.g. "https://linkedin.com/in/someone" but not "https://linkedin.com".
+ */
+export function isUsableProfileUrl(url: string | null | undefined): boolean {
+  if (isPlaceholderHref(url)) return false
+  try {
+    const parsed = new URL(url!.trim())
+    return parsed.pathname.replace(/\/+$/, "") !== "" || parsed.search !== ""
+  } catch {
+    return false
+  }
+}
+
+/** Splits a CMS contact field holding several phones or emails separated by "/", "," or ";". */
+export function splitContacts(value: string | null | undefined): string[] {
+  return (value ?? "").split(/[\/,;]/).map((v) => v.trim()).filter(Boolean)
+}
+
 /** Extract the locale from a pathname like "/fr/partners". Falls back to DEFAULT_LOCALE. */
 export function getLocaleFromPathname(pathname: string): string {
   const segments = pathname.split("/").filter(Boolean)

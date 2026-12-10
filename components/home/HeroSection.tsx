@@ -5,6 +5,7 @@ import { TypographyH1, TypographyLead } from "@/components/ui/typography"
 import type { Hero } from "@/types"
 import { HOME_PAGE_IDS, PLACEHOLDER_IMAGE, ROUTES_PAGES } from "@/lib/contants"
 import { LocalizedLink } from "@/components/global"
+import { resolveHref } from "@/lib/utils"
 
 interface HeroSectionProps {
   hero: Hero
@@ -38,9 +39,7 @@ export function HeroSection({ hero }: Readonly<HeroSectionProps>) {
                 variant={"outline"}
               >
                 <LocalizedLink
-                  href={
-                    hero.primary_button.href || `#${HOME_PAGE_IDS.FOCUS_AREA}`
-                  }
+                  href={resolveHref(hero.primary_button.href, `#${HOME_PAGE_IDS.FOCUS_AREA}`)}
                 >
                   {hero.primary_button.label}
                 </LocalizedLink>
@@ -49,7 +48,7 @@ export function HeroSection({ hero }: Readonly<HeroSectionProps>) {
             {hero.secondary_button && (
               <Button asChild size="lg" className="text-base md:text-lg px-6 md:px-8 py-5">
                 <LocalizedLink
-                  href={hero.secondary_button.href || ROUTES_PAGES.PARTNERS}
+                  href={resolveHref(hero.secondary_button.href, ROUTES_PAGES.PARTNERS)}
                 >
                   {hero.secondary_button.label}
                 </LocalizedLink>
@@ -62,7 +61,7 @@ export function HeroSection({ hero }: Readonly<HeroSectionProps>) {
         <CardContent className="p-0">
           <NextImage
             src={hero.image.url ?? PLACEHOLDER_IMAGE}
-            alt={hero.image.alt ?? "Hero image"}
+            alt={hero.image.alt ?? ""}
             width={800}
             height={400}
             className="object-cover w-full h-[25rem]"

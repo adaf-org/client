@@ -63,7 +63,7 @@ export function WhyChooseUsSection({
             <div className="aspect-[4/3] rounded-2xl overflow-hidden">
               <Image
                 src={whyChooseUs.image.url ?? PLACEHOLDER_IMAGE}
-                alt={whyChooseUs.image.alt ?? "Why choose us"}
+                alt={whyChooseUs.image.alt ?? ""}
                 fill
                 className="object-cover"
               />

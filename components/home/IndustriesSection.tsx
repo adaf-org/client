@@ -4,20 +4,28 @@ import { IndustrySectionData } from "@/types"
 import { Badge } from "../ui/badge"
 import { GlowingEffect } from "../ui/glowing-effect"
 import { TypographyH2, TypographyP, TypographyLarge, TypographyMuted } from "@/components/ui/typography"
-import { HOME_PAGE_IDS, ROUTES_PAGES } from "@/lib/contants"
-import { getHighlightedTitleParts } from "@/lib/utils"
+import { HOME_PAGE_IDS } from "@/lib/contants"
+import { getHighlightedTitleParts, isPlaceholderHref } from "@/lib/utils"
 import { LocalizedLink } from "@/components/global"
 
 interface IndustriesSectionProps {
   data: IndustrySectionData
 }
 
+// Keys are normalised (lowercase, no accents): the CMS stores the icon name
+// translated per locale, e.g. "Plant" in English and "Plantes" in French.
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
-  Plant: Wheat,
-  Health: Heart,
-  Education: GraduationCap,
-  Women: Users,
+  plant: Wheat,
+  plantes: Wheat,
+  health: Heart,
+  sante: Heart,
+  education: GraduationCap,
+  women: Users,
+  femmes: Users,
 }
+
+const normaliseIconName = (name: string) =>
+  name.normalize("NFD").replace(/[̀-ͯ]/g, "").trim().toLowerCase()
 
 export function IndustriesSection({ data }: Readonly<IndustriesSectionProps>) {
   return (
@@ -38,7 +46,7 @@ export function IndustriesSection({ data }: Readonly<IndustriesSectionProps>) {
         <div className="w-full max-w-screen-xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-1">
             {data.industries.map((industry, index) => {
-              const IconComponent = iconMap[industry.icon] ?? Wheat
+              const IconComponent = iconMap[normaliseIconName(industry.icon ?? "")] ?? Wheat
               return (
                 <div
                   key={`industry-${industry.title.replace(/\s+/g, '-').toLowerCase()}-${index}`}
@@ -60,13 +68,15 @@ export function IndustriesSection({ data }: Readonly<IndustriesSectionProps>) {
                   <TypographyMuted className="mt-auto text-center max-w-md mx-auto [&:not(:first-child)]:mt-0">
                     {industry.description}
                   </TypographyMuted>
-                  <Button 
-                      asChild 
-                      variant="link" 
+                  {industry.cta && !isPlaceholderHref(industry.cta.href) && (
+                    <Button
+                      asChild
+                      variant="link"
                       className="text-sm text-primary hover:text-primary/80 p-0 font-normal w-auto"
-                      >
-                        <LocalizedLink href={industry.cta.href || ROUTES_PAGES.BLOG}>{industry.cta.label}</LocalizedLink>
-                  </Button>
+                    >
+                      <LocalizedLink href={industry.cta.href}>{industry.cta.label}</LocalizedLink>
+                    </Button>
+                  )}
                 </div>
               )
             })}

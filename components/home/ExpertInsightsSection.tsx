@@ -3,7 +3,7 @@ import { ExpertInsightSectionData } from "@/types"
 import { TypographyH2, TypographyP } from "@/components/ui/typography"
 import { EvervaultCard, Icon } from "@/components/ui/evervault-card"
 import { HOME_PAGE_IDS, ROUTES_PAGES } from "@/lib/contants"
-import { getHighlightedTitleParts } from "@/lib/utils"
+import { getHighlightedTitleParts, resolveHref } from "@/lib/utils"
 import { LocalizedLink } from "@/components/global"
 
 interface ExpertInsightsSectionProps {
@@ -26,7 +26,7 @@ export function ExpertInsightsSection({ data }: Readonly<ExpertInsightsSectionPr
             </TypographyP>
           </div>
           <Button asChild variant="outline" className="rounded-none">
-            <LocalizedLink href={data.cta_button.href || ROUTES_PAGES.BLOG}>{data.cta_button.label}</LocalizedLink>
+            <LocalizedLink href={resolveHref(data.cta_button.href, ROUTES_PAGES.BLOG)}>{data.cta_button.label}</LocalizedLink>
           </Button>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 auto-rows-fr">

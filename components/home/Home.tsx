@@ -1,4 +1,4 @@
-import { FocusAreaSection, TestimonialsSection, IndustriesSection, HeroSection, ExpertInsightsSection } from "@/components/home"
+import { FocusAreaSection, IndustriesSection, HeroSection, ExpertInsightsSection } from "@/components/home"
 import type { HomeData } from "@/types"
 
 interface HomeProps {
@@ -11,7 +11,8 @@ export function Home({ homeData }: Readonly<HomeProps>) {
     <>
       {homeData.hero && <HeroSection hero={homeData.hero} />}
       {homeData.focus_area && <FocusAreaSection data={homeData.focus_area} />}
-      {homeData.testimonial && <TestimonialsSection data={homeData.testimonial} />}
+      {/* Testimonials hidden until ADAF provides real, consented ones:
+          {homeData.testimonial && <TestimonialsSection data={homeData.testimonial} />} */}
       {homeData.industrie && <IndustriesSection data={homeData.industrie} />}
       {homeData.expert_insight && <ExpertInsightsSection data={homeData.expert_insight} />}
     </>

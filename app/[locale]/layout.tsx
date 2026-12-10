@@ -11,6 +11,7 @@ import { getDictionary, mapToLocale } from "@/lib/dictionaries"
 import { TextureBackground } from "@/components/global/TextureBackground"
 import { DEFAULT_LOCALE } from "@/lib/language-config"
 import { DEFAULT_OG_IMAGE, SITE_NAME } from "@/lib/contants"
+import { isUsableProfileUrl, splitContacts } from "@/lib/utils"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 
 // Fonts are provided via CSS variables in globals.css to avoid build-time network fetch.
@@ -112,30 +113,38 @@ export default async function RootLayout({
     Object.values(SupportedLocales).includes(lang.code as SupportedLocales),
   )
 
+  const phones = splitContacts(globalData.footer.contact_phone)
+  const emails = splitContacts(globalData.footer.contact_email)
+  const sameAs = globalData.footer.social_links
+    .map((social) => social.url)
+    .filter((url) => isUsableProfileUrl(url))
+
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "NGO",
     name: "ADAF - Appropriate Development for Africa Foundation",
+    legalName: "Appropriate Development for Africa Foundation",
+    alternateName: "ADAF",
     url: defaultUrl,
     logo: DEFAULT_OG_IMAGE.url,
     foundingDate: "1992",
-    founders: [
-      {
-        "@type": "Person",
-        name: "Afriland First Bank",
-      },
-    ],
+    founder: {
+      "@type": "Person",
+      name: "Paul Kammogne Fokam",
+      honorificPrefix: "Dr",
+    },
     address: {
       "@type": "PostalAddress",
+      streetAddress: "Nouvelle route Bastos, en face de la Banque Mondiale",
+      postOfficeBoxNumber: "11646",
+      addressLocality: "Yaoundé",
       addressCountry: "CM",
     },
     description:
       "ADAF is a non-profit organization dedicated to microfinance and sustainable development, empowering African communities through training, financial access, and support for local entrepreneurship.",
-    contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "customer support",
-      email: globalData.footer.contact_email,
-    },
+    ...(phones.length > 0 && { telephone: phones }),
+    ...(emails.length > 0 && { email: emails }),
+    ...(sameAs.length > 0 && { sameAs }),
   }
 
   return (

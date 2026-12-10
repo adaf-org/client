@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button"
 import type { CTA } from "@/types"
 import { GLOBAL_IDS, PLACEHOLDER_IMAGE, ROUTES_PAGES } from "@/lib/contants"
 import { LocalizedLink } from "@/components/global"
+import { resolveHref } from "@/lib/utils"
 
 interface CTASectionProps {
   cta: CTA
@@ -16,7 +17,7 @@ export function CTASection({ cta, className = "" }: Readonly<CTASectionProps>) {
         <div className="absolute inset-0 z-0">
           <Image
             src={cta.background_image.url ?? PLACEHOLDER_IMAGE}
-            alt={cta.background_image.alt ?? "placeholder image"}
+            alt=""
             fill
             className="object-cover opacity-20 dark:hidden"
           />
@@ -27,7 +28,7 @@ export function CTASection({ cta, className = "" }: Readonly<CTASectionProps>) {
         <p className="text-lg md:text-xl mb-8 max-w-3xl mx-auto opacity-90">{cta.description}</p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button asChild variant="secondary" size="lg" className="bg-card text-primary">
-            <LocalizedLink href={cta.primary_button.href || `#${GLOBAL_IDS.FOOTER}`}>{cta.primary_button.label}</LocalizedLink>
+            <LocalizedLink href={resolveHref(cta.primary_button.href, `#${GLOBAL_IDS.FOOTER}`)}>{cta.primary_button.label}</LocalizedLink>
           </Button>
           <Button
             asChild
@@ -35,7 +36,7 @@ export function CTASection({ cta, className = "" }: Readonly<CTASectionProps>) {
             size="lg"
             className="border-white text-white hover:bg-white hover:text-primary bg-transparent"
           >
-            <LocalizedLink href={cta.secondary_button.href || ROUTES_PAGES.PARTNERS}>{cta.secondary_button.label}</LocalizedLink>
+            <LocalizedLink href={resolveHref(cta.secondary_button.href, ROUTES_PAGES.PARTNERS)}>{cta.secondary_button.label}</LocalizedLink>
           </Button>
         </div>
       </div>

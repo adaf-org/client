@@ -4,7 +4,7 @@ import type { LeadershipTeam } from "@/types"
 import { TypographyH2, TypographyLead } from "@/components/ui/typography"
 import { PLACEHOLDER_IMAGE } from "@/lib/contants"
 import { LinkIcon } from "lucide-react"
-import { getHighlightedTitleParts } from "@/lib/utils"
+import { getHighlightedTitleParts, isUsableProfileUrl } from "@/lib/utils"
 import type { Dictionary } from "@/lib/dictionaries"
 
 interface LeadershipTeamSectionProps {
@@ -61,13 +61,17 @@ export function LeadershipTeamSection({ team, dict }: Readonly<LeadershipTeamSec
                     <span className="text-muted-foreground inline-block translate-y-6 text-sm opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                       {member.position}
                     </span>
-                    <Link
-                      href={member.social_network || "#"}
-                      target="_blank"
-                      className="group-hover:text-primary inline-block translate-y-8 text-sm tracking-wide opacity-0 transition-all duration-500 hover:underline group-hover:translate-y-0 group-hover:opacity-100"
-                    >
-                      <LinkIcon className="h-4 w-4" />
-                    </Link>
+                    {isUsableProfileUrl(member.social_network) && (
+                      <Link
+                        href={member.social_network}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${member.name} (LinkedIn)`}
+                        className="group-hover:text-primary inline-block translate-y-8 text-sm tracking-wide opacity-0 transition-all duration-500 hover:underline group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100"
+                      >
+                        <LinkIcon className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    )}
                   </div>
                 </div>
               </div>

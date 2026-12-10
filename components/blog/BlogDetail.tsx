@@ -147,7 +147,7 @@ const markdownComponents: Components = {
       <span className="block my-6 rounded-lg overflow-hidden">
         <Image
           src={typeof src === 'string' ? src : ''}
-          alt={alt ?? "alternative text"}
+          alt={alt ?? ""}
           width={800}
           height={400}
           className="w-full h-auto object-cover"

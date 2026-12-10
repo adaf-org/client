@@ -30,7 +30,7 @@ export function HeroSection({ hero }: Readonly<HeroSectionProps>) {
           <CardContent className="p-0">
             <Image
               src={hero.image.url ?? PLACEHOLDER_IMAGE}
-              alt={hero.image.alt ?? "Hero image"}
+              alt={hero.image.alt ?? ""}
               width={800}
               height={400}
               className="object-cover w-full h-[25rem]"
