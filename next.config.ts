@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
     return { beforeFiles: [], afterFiles: routeRewrites(), fallback: [] };
   },
   images: {
+    // Cloudinary resizes and converts images on its CDN; see lib/cloudinary-loader.ts.
+    loader: "custom",
+    loaderFile: "./lib/cloudinary-loader.ts",
     remotePatterns: [
       {
         protocol: "https",
