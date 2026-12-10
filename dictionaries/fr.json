@@ -71,5 +71,26 @@
   },
   "partners": {
     "networks_title": "Les réseaux que nous accompagnons"
+  },
+  "news": {
+    "empty_title": "Aucune actualité pour le moment",
+    "empty_body": "Les prochaines nouvelles de l'ADAF seront publiées ici.",
+    "filter_label": "Filtrer les actualités",
+    "search_label": "Rechercher",
+    "search_placeholder": "Titre, sujet, auteur…",
+    "topic_label": "Thème",
+    "all_topics": "Tous",
+    "clear": "Effacer les filtres",
+    "showing": "{count} actualité(s) sur {total}",
+    "no_results_title": "Aucune actualité ne correspond",
+    "no_results_body": "Essayez d'autres mots ou un autre thème.",
+    "pagination": "Pages des actualités",
+    "previous": "Page précédente",
+    "next": "Page suivante",
+    "page": "Page {n}",
+    "back_to_news": "Toutes les actualités",
+    "reading_time": "{n} min de lecture",
+    "related": "À lire aussi",
+    "by": "Par {name}"
   }
 }

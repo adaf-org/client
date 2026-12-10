@@ -1,28 +1,30 @@
-import { BlogHero } from "./BlogHero"
+import { Container } from "@/components/ds/Container"
+import { PageHeader } from "@/components/ds/PageHeader"
+import type { Dictionary } from "@/lib/dictionaries"
+import type { Locale } from "@/lib/i18n"
+import { href } from "@/lib/routes"
+import { typeset } from "@/lib/typography"
+import type { BlogData } from "@/types"
 import { BlogGrid } from "./BlogGrid"
-import { BlogData } from "@/types"
 
 interface BlogProps {
   blogData: BlogData
-  locale?: string
+  locale: Locale
+  dict: Dictionary
 }
 
-export function Blog({ blogData, locale = "en" }: Readonly<BlogProps>) {
-  if (!blogData?.pageData) {
-    return (
-      <div className="py-16">
-        <div className="container px-4 mx-auto text-center">
-          <h1 className="text-4xl font-bold mb-4">Blog Unavailable</h1>
-          <p className="text-muted-foreground">Unable to load blog content at this time.</p>
-        </div>
-      </div>
-    )
-  }
-
+export function Blog({ blogData, locale, dict }: Readonly<BlogProps>) {
   return (
     <>
-      <BlogHero data={blogData.pageData} />
-      <BlogGrid posts={blogData.posts ?? []} locale={locale} />
+      <PageHeader
+        title={typeset(blogData.pageData?.title) || dict.navigation.news}
+        intro={typeset(blogData.pageData?.description)}
+        breadcrumbsLabel={dict.a11y.breadcrumb}
+        breadcrumbs={[{ label: dict.navigation.home, href: href(locale, "home") }, { label: dict.navigation.news }]}
+      />
+      <Container className="py-14 md:py-20">
+        <BlogGrid posts={blogData.posts ?? []} locale={locale} labels={dict.news} />
+      </Container>
     </>
   )
 }

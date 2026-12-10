@@ -121,13 +121,7 @@ export default async function BlogDetailPage({ params }: Readonly<BlogDetailPage
           post={post}
           allPosts={allPosts}
           locale={locale}
-          labels={{
-            back: dict.common.back,
-            author: dict.common.author,
-            share_post: dict.common.share_post,
-            share_post_link: dict.common.share_post_link,
-            share_post_copied: dict.common.share_post_copied,
-          }}
+          dict={dict}
         />
       </>
     )

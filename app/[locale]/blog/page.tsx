@@ -6,6 +6,7 @@ import { DEFAULT_OG_IMAGE } from "@/lib/contants"
 import { buildLocaleAlternates } from "@/lib/utils"
 import { orNotFound } from "@/lib/api.client"
 import { isLocale, toLocale } from "@/lib/i18n"
+import { getDictionary } from "@/lib/dictionaries"
 import { localizePath } from "@/lib/routes"
 
 interface BlogPageProps {
@@ -54,14 +55,14 @@ export default async function BlogPage({ params }: Readonly<BlogPageProps>) {
 
   if (!isLocale(locale)) notFound()
 
-  const blogData = await orNotFound(getBlogData(locale))
+  const [blogData, dict] = await Promise.all([orNotFound(getBlogData(locale)), getDictionary(locale)])
 
   if (!blogData?.pageData) {
     console.error("Blog data structure is invalid:", blogData)
     notFound()
   }
 
-  return <Blog blogData={blogData} locale={locale} />
+  return <Blog blogData={blogData} locale={locale} dict={dict} />
 }
 
 export const revalidate = 600

@@ -71,5 +71,26 @@
   },
   "partners": {
     "networks_title": "The networks we support"
+  },
+  "news": {
+    "empty_title": "No news yet",
+    "empty_body": "ADAF's next updates will be published here.",
+    "filter_label": "Filter the news",
+    "search_label": "Search",
+    "search_placeholder": "Title, topic, author…",
+    "topic_label": "Topic",
+    "all_topics": "All",
+    "clear": "Clear filters",
+    "showing": "{count} of {total} news items",
+    "no_results_title": "No news matches",
+    "no_results_body": "Try other words or another topic.",
+    "pagination": "News pages",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {n}",
+    "back_to_news": "All news",
+    "reading_time": "{n} min read",
+    "related": "Read next",
+    "by": "By {name}"
   }
 }
