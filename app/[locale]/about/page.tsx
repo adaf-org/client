@@ -5,7 +5,8 @@ import { getDictionary } from "@/lib/dictionaries"
 import { DEFAULT_OG_IMAGE } from "@/lib/contants"
 import { buildLocaleAlternates } from "@/lib/utils"
 import { orNotFound } from "@/lib/api.client"
-import { isLocale, localeStaticParams } from "@/lib/i18n"
+import { isLocale, localeStaticParams, toLocale } from "@/lib/i18n"
+import { localizePath } from "@/lib/routes"
 
 interface AboutPageProps {
   params: Promise<{ locale: string }>
@@ -51,7 +52,7 @@ export async function generateMetadata({ params }: AboutPageProps) {
       title,
       description,
       type: "website",
-      url: `/${locale}/about`,
+      url: localizePath("/about", toLocale(locale)),
       images: [DEFAULT_OG_IMAGE],
     },
     twitter: {

@@ -6,6 +6,7 @@ import { DEFAULT_OG_IMAGE } from "@/lib/contants"
 import { buildLocaleAlternates } from "@/lib/utils"
 import { orNotFound } from "@/lib/api.client"
 import { isLocale, toLocale } from "@/lib/i18n"
+import { localizePath } from "@/lib/routes"
 
 interface BlogPageProps {
   params: Promise<{ locale: string }>
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
       title,
       description,
       type: "website",
-      url: `/${locale}/blog`,
+      url: localizePath("/blog", toLocale(locale)),
       images: [DEFAULT_OG_IMAGE],
     },
     twitter: {

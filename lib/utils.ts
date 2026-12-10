@@ -1,6 +1,7 @@
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
-import { defaultLocale, isLocale, localeInfo, locales, type Locale } from "@/lib/i18n"
+import { defaultLocale, isLocale, localeInfo, locales, toLocale, type Locale } from "@/lib/i18n"
+import { localizePath } from "@/lib/routes"
 import { clientEnv } from "@/lib/env"
 
 export function cn(...inputs: ClassValue[]) {
@@ -253,18 +254,8 @@ export function localizeHref(href: string, locale: string): string {
   if (raw.startsWith("#")) return raw
   if (isExternalUrl(raw)) return raw
 
-  const base = clientEnv.CLIENT_URL
-  const url = new URL(raw, base)
-  const pathname = url.pathname
-  const segments = pathname.split("/").filter(Boolean)
-
-  if (segments.length > 0 && isLocale(segments[0])) {
-    segments.shift()
-  }
-
-  const normalizedPath = segments.length ? `/${segments.join('/')}` : ""
-  const localized = `/${locale}${normalizedPath || ""}`
-  return `${localized}${url.search}${url.hash}`
+  const url = new URL(raw, clientEnv.CLIENT_URL)
+  return `${localizePath(url.pathname, toLocale(locale))}${url.search}${url.hash}`
 }
 
 /**
@@ -286,10 +277,10 @@ export function buildLocaleAlternates(
   pathSuffix: string = "",
 ): { canonical: string; languages: Record<string, string> } {
   return {
-    canonical: `/${locale}${pathSuffix}`,
+    canonical: localizePath(pathSuffix, toLocale(locale)),
     languages: {
-      ...Object.fromEntries(locales.map((l) => [localeInfo[l].hreflang, `/${l}${pathSuffix}`])),
-      "x-default": `/${defaultLocale}${pathSuffix}`,
+      ...Object.fromEntries(locales.map((l) => [localeInfo[l].hreflang, localizePath(pathSuffix, l)])),
+      "x-default": localizePath(pathSuffix, defaultLocale),
     },
   }
 }

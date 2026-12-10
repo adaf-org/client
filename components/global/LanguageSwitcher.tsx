@@ -5,6 +5,8 @@ import { useRouter, usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import type { Language } from "@/types"
+import { toLocale } from "@/lib/i18n"
+import { localizePath } from "@/lib/routes"
 
 interface LanguageSwitcherProps {
   languages: Language[]
@@ -16,13 +18,8 @@ export function LanguageSwitcher({ languages, currentLocale }: Readonly<Language
   const pathname = usePathname()
 
   const handleLanguageChange = (locale: string) => {
-    const segments = pathname.split("/").filter(Boolean)
-
-    if (segments[0] === currentLocale) {
-      segments.shift()
-    }
-    const newPath = `/${locale}${segments.length > 0 ? "/" + segments.join("/") : ""}`
-    router.push(newPath)
+    // Same page in the other language: /fr/a-propos ↔ /en/about
+    router.push(localizePath(pathname, toLocale(locale)))
   }
 
   return (

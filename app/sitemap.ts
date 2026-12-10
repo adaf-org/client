@@ -5,13 +5,14 @@ import { getAllBlogPostSlugs } from '@/actions/blog'
 import { clientEnv } from '@/lib/env'
 import { ROUTES_PAGES } from '@/lib/contants'
 import { locales } from '@/lib/i18n'
+import { href, localizePath } from '@/lib/routes'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = clientEnv.CLIENT_URL
 
   const staticPages = locales.flatMap((locale) =>
     Object.values(ROUTES_PAGES).map((route) => ({
-      url: `${base}/${locale}${route === '/' ? '' : route}`,
+      url: `${base}${localizePath(route, locale)}`,
       lastModified: new Date(),
       changeFrequency: 'monthly' as const,
       priority: route === '/' ? 1 : 0.8,
@@ -23,7 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       locales.map(async (locale) => {
         const slugs = await getAllBlogPostSlugs(locale)
         return slugs.map((slug) => ({
-          url: `${base}/${locale}${ROUTES_PAGES.BLOG}/${slug}`,
+          url: `${base}${href(locale, 'news', slug)}`,
           lastModified: new Date(),
           changeFrequency: 'weekly' as const,
           priority: 0.6,

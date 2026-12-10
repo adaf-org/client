@@ -1,5 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
+import { toLocale } from "@/lib/i18n"
+import { href } from "@/lib/routes"
 import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { BlogPost } from "@/types"
@@ -14,7 +16,7 @@ export function BlogCard({ post, locale = "en" }: Readonly<BlogCardProps>) {
   const displayDate = formatDate(post.published_at ?? post.created_at, locale)
   return (
     <Card className="overflow-hidden hover:shadow-lg transition-shadow duration-300 group p-0">
-      <Link href={`/${locale}/blog/${post.slug}`}>
+      <Link href={href(toLocale(locale), "news", post.slug)}>
         <div className="relative h-56 overflow-hidden">
           {post.post_image && (
             <Image

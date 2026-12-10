@@ -1,7 +1,14 @@
 import type { NextConfig } from "next";
+import { routeRedirects, routeRewrites } from "./lib/routes";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Localized URLs (/fr/a-propos → app/[locale]/about); see lib/routes.ts.
+  async redirects() {
+    return routeRedirects();
+  },
+  async rewrites() {
+    return { beforeFiles: [], afterFiles: routeRewrites(), fallback: [] };
+  },
   images: {
     remotePatterns: [
       {

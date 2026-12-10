@@ -6,6 +6,8 @@ import { getDictionary } from "@/lib/dictionaries"
 import { clientEnv } from "@/lib/env"
 import { orNotFound } from "@/lib/api.client"
 import { isLocale, locales, toLocale } from "@/lib/i18n"
+import { href } from "@/lib/routes"
+import { buildLocaleAlternates } from "@/lib/utils"
 
 interface BlogDetailPageProps {
   params: Promise<{
@@ -43,9 +45,8 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
     return {
       title: post.title,
       description: post.description,
-      alternates: {
-        canonical: `/${locale}/blog/${slug}`,
-      },
+      // Same slug in every language; hreflang was missing on articles before.
+      alternates: buildLocaleAlternates(locale, `/blog/${slug}`),
       openGraph: {
         title: post.title,
         description: post.description,
@@ -101,7 +102,7 @@ export default async function BlogDetailPage({ params }: Readonly<BlogDetailPage
       },
       datePublished: post.published_at ?? post.created_at ?? undefined,
       image: post.post_image?.url ?? undefined,
-      url: `${clientEnv.CLIENT_URL}/${locale}/blog/${slug}`,
+      url: `${clientEnv.CLIENT_URL}${href(locale, "news", slug)}`,
       inLanguage: locale,
       publisher: {
         "@type": "Organization",

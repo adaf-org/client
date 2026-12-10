@@ -42,8 +42,9 @@ describe("CMS link helpers", () => {
 
 describe("locale helpers", () => {
   it("prefixes internal links with the locale and leaves others alone", () => {
-    expect(localizeHref("/partners", "fr")).toBe("/fr/partners")
-    expect(localizeHref("/en/partners", "fr")).toBe("/fr/partners")
+    expect(localizeHref("/partners", "fr")).toBe("/fr/partenaires")
+    expect(localizeHref("/en/partners", "fr")).toBe("/fr/partenaires")
+    expect(localizeHref("/blog/my-post?x=1", "fr")).toBe("/fr/actualites/my-post?x=1")
     expect(localizeHref("/partners#product", "en")).toBe("/en/partners#product")
     expect(localizeHref("#footer", "fr")).toBe("#footer")
     expect(localizeHref("https://example.org/x", "fr")).toBe("https://example.org/x")
@@ -58,9 +59,9 @@ describe("locale helpers", () => {
 
   it("builds canonical and hreflang alternates for a page", () => {
     const alternates = buildLocaleAlternates("fr", "/about")
-    expect(alternates.canonical).toBe("/fr/about")
-    expect(alternates.languages.fr).toBe("/fr/about")
+    expect(alternates.canonical).toBe("/fr/a-propos")
+    expect(alternates.languages.fr).toBe("/fr/a-propos")
     expect(alternates.languages.en).toBe("/en/about")
-    expect(alternates.languages["x-default"]).toMatch(/^\/(fr|en)\/about$/)
+    expect(["/fr/a-propos", "/en/about"]).toContain(alternates.languages["x-default"])
   })
 })
