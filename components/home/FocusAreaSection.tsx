@@ -1,8 +1,9 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { TypographyH3, TypographyP } from "@/components/ui/typography"
 import { FocusArea } from "@/types"
-import { HOME_PAGE_IDS, ROUTES_PAGES } from "@/lib/contants"
+import { HOME_PAGE_IDS } from "@/lib/contants"
 import { LocalizedLink } from "@/components/global"
+import { isPlaceholderHref } from "@/lib/utils"
 
 interface FocusAreaSectionProps {
   data: FocusArea
@@ -27,10 +28,12 @@ export function FocusAreaSection({ data }: Readonly<FocusAreaSectionProps>) {
                   <TypographyP className="text-muted-foreground leading-relaxed">
                     {area.description}
                   </TypographyP>
-                    <LocalizedLink href={area.cta.href || ROUTES_PAGES.BLOG} className="inline-flex items-center h-auto text-primary font-semibold hover:text-primary/80">
+                  {area.cta && !isPlaceholderHref(area.cta.href) && (
+                    <LocalizedLink href={area.cta.href} className="inline-flex items-center h-auto text-primary font-semibold hover:text-primary/80">
                       {area.cta.label}
-                      <span className="ml-1">→</span>
+                      <span className="ml-1" aria-hidden="true">→</span>
                     </LocalizedLink>
+                  )}
                 </CardContent>
               </Card>
             )

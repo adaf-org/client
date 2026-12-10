@@ -6,12 +6,13 @@ import { Tabs } from "@/components/ui/animated-tabs"
 import type { Product, ProductSection as ProductSectionType } from "@/types"
 import { PARTNERS_PAGE_IDS, PLACEHOLDER_IMAGE } from "@/lib/contants"
 import { LocalizedLink } from "@/components/global"
+import { isPlaceholderHref } from "@/lib/utils"
 
 interface ProductSectionProps {
   product: ProductSectionType
 }
 
-const ProductContent = ({ productItem }: { productItem: Product }) => {
+const ProductContent = ({ productItem, name }: { productItem: Product; name: string }) => {
   return (
     <div className="w-full overflow-hidden relative h-full rounded-2xl py-10 sm:px-4 text-xl md:text-4xl font-bold text-muted-foreground">
       <Card className="bg-transparent border-0 shadow-none">
@@ -20,7 +21,7 @@ const ProductContent = ({ productItem }: { productItem: Product }) => {
             <div className="relative left-[calc(50%-2rem)] -top-8 w-16 h-16 flex-shrink-0">
               <Image
                 src={productItem.logo.url ?? PLACEHOLDER_IMAGE}
-                alt={productItem.logo.alt ?? "Product logo"}
+                alt={productItem.logo.alt ?? name}
                 fill
                 className="object-contain rounded-full"
               />
@@ -29,9 +30,9 @@ const ProductContent = ({ productItem }: { productItem: Product }) => {
           <p className="text-sm font-normal sm:mb-6">
             {productItem.description}
           </p>
-          {productItem.cta_button && (
+          {productItem.cta_button && !isPlaceholderHref(productItem.cta_button.href) && (
             <Button asChild variant="outline">
-              <LocalizedLink href={productItem.cta_button.href || "#"}>
+              <LocalizedLink href={productItem.cta_button.href}>
                 {productItem.cta_button.label}
               </LocalizedLink>
             </Button>
@@ -46,7 +47,7 @@ export function ProductSection({ product }: Readonly<ProductSectionProps>) {
   const tabs = product.tabs.map((tab, index) => ({
     title: tab.label,
     value: tab.label.toLowerCase(),
-    content: <ProductContent productItem={product.products[index]} />,
+    content: <ProductContent productItem={product.products[index]} name={tab.label} />,
   }))
 
   return (

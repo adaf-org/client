@@ -28,7 +28,7 @@ export function VisionSection({ vision }: Readonly<VisionSectionProps>) {
               <div className="aspect-[4/3] rounded-2xl overflow-hidden">
                 <Image
                   src={vision.image.url}
-                  alt={vision.image.alt || "Vision image"}
+                  alt={vision.image.alt ?? ""}
                   fill
                   className="object-cover"
                 />

@@ -6,6 +6,7 @@ import { CTASection } from "./CTASection"
 import { type Dictionary } from "@/lib/dictionaries"
 import { GLOBAL_IDS } from "@/lib/contants"
 import { LocalizedLink } from "@/components/global"
+import { isPlaceholderHref, isUsableProfileUrl, splitContacts } from "@/lib/utils"
 
 interface FooterProps {
   footer: FooterType
@@ -32,6 +33,11 @@ const getDynamicIcon = (iconName: string) => {
 }
 
 export function Footer({ footer, dict }: Readonly<FooterProps>) {
+  const socialLinks = footer.social_links.filter((social) => isUsableProfileUrl(social.url))
+  const quickLinks = footer.quick_links.filter((link) => !isPlaceholderHref(link.href))
+  const phones = splitContacts(footer.contact_phone)
+  const emails = splitContacts(footer.contact_email)
+
   return (
     <footer className="relative z-0 bg-muted border-t" id={GLOBAL_IDS.FOOTER}>
       {footer.cta && (
@@ -47,7 +53,7 @@ export function Footer({ footer, dict }: Readonly<FooterProps>) {
             </p>
 
             <div className="flex space-x-4">
-              {footer.social_links.map((social) => {
+              {socialLinks.map((social) => {
                 const IconComponent = getDynamicIcon(social.icon ?? social.platform)
                 return (
                   <Link
@@ -57,7 +63,7 @@ export function Footer({ footer, dict }: Readonly<FooterProps>) {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <IconComponent className="h-5 w-5" />
+                    <IconComponent className="h-5 w-5" aria-hidden="true" />
                     <span className="sr-only">{social.platform}</span>
                   </Link>
                 )
@@ -65,32 +71,50 @@ export function Footer({ footer, dict }: Readonly<FooterProps>) {
             </div>
           </div>
 
-          <div>
-            <h4 className="font-semibold mb-4">{dict.footer.quick_links}</h4>
-            <ul className="space-y-2">
-              {footer.quick_links.map((link) => (
-                <li key={link.label}>
-                  <LocalizedLink href={link.href} className="text-muted-foreground hover:text-primary transition-colors">
-                    {link.label}
-                  </LocalizedLink>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {quickLinks.length > 0 && (
+            <div>
+              <h4 className="font-semibold mb-4">{dict.footer.quick_links}</h4>
+              <ul className="space-y-2">
+                {quickLinks.map((link) => (
+                  <li key={link.label}>
+                    <LocalizedLink href={link.href} className="text-muted-foreground hover:text-primary transition-colors">
+                      {link.label}
+                    </LocalizedLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <div>
             <h4 className="font-semibold mb-4">{dict.footer.contact_us}</h4>
             <div className="space-y-3">
-              <div className="flex items-center space-x-3 text-muted-foreground">
-                <Phone className="h-4 w-4 flex-shrink-0" />
-                <span className="text-sm">{footer.contact_phone}</span>
-              </div>
-              <div className="flex items-center space-x-3 text-muted-foreground">
-                <Mail className="h-4 w-4 flex-shrink-0" />
-                <span className="text-sm">{footer.contact_email}</span>
-              </div>
+              {phones.length > 0 && (
+                <div className="flex items-start space-x-3 text-muted-foreground">
+                  <Phone className="h-4 w-4 flex-shrink-0 mt-0.5" aria-hidden="true" />
+                  <div className="flex flex-col text-sm">
+                    {phones.map((phone) => (
+                      <a key={phone} href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="hover:text-primary transition-colors">
+                        {phone}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {emails.length > 0 && (
+                <div className="flex items-start space-x-3 text-muted-foreground">
+                  <Mail className="h-4 w-4 flex-shrink-0 mt-0.5" aria-hidden="true" />
+                  <div className="flex flex-col text-sm">
+                    {emails.map((email) => (
+                      <a key={email} href={`mailto:${email}`} className="hover:text-primary transition-colors break-all">
+                        {email}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
               <div className="flex items-start space-x-3 text-muted-foreground">
-                <MapPin className="h-4 w-4 flex-shrink-0 mt-0.5" />
+                <MapPin className="h-4 w-4 flex-shrink-0 mt-0.5" aria-hidden="true" />
                 <span className="text-sm">{footer.contact_address}</span>
               </div>
             </div>

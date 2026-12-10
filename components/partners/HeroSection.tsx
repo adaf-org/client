@@ -2,7 +2,7 @@ import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import type { Hero } from "@/types"
 import { PARTNERS_PAGE_IDS, PLACEHOLDER_IMAGE } from "@/lib/contants"
-import { getHighlightedTitleParts } from "@/lib/utils"
+import { getHighlightedTitleParts, resolveHref } from "@/lib/utils"
 import { LocalizedLink } from "@/components/global"
 import { TypographyH1 } from "../ui/typography"
 
@@ -30,7 +30,7 @@ export function HeroSection({ hero }: Readonly<HeroSectionProps>) {
             
             {hero.cta_button && (
               <Button asChild size="lg" className="text-lg px-8 py-6">
-                <LocalizedLink href={hero.cta_button.href ?? `#${PARTNERS_PAGE_IDS.PRODUCT}`}>
+                <LocalizedLink href={resolveHref(hero.cta_button.href, `#${PARTNERS_PAGE_IDS.PRODUCT}`)}>
                   {hero.cta_button.label}
                 </LocalizedLink>
               </Button>
@@ -41,7 +41,7 @@ export function HeroSection({ hero }: Readonly<HeroSectionProps>) {
             <div className="aspect-square rounded-2xl overflow-hidden">
               <Image
                 src={hero.image.url ?? PLACEHOLDER_IMAGE}
-                alt={hero.image.alt ?? "Partners hero image"}
+                alt={hero.image.alt ?? ""}
                 fill
                 className="object-cover"
                 priority

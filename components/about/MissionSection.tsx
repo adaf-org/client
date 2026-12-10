@@ -17,7 +17,7 @@ export function MissionSection({ mission }: Readonly<MissionSectionProps>) {
               <div className="aspect-[4/3] rounded-2xl overflow-hidden">
                 <Image
                   src={mission.image.url}
-                  alt={mission.image.alt || "Mission image"}
+                  alt={mission.image.alt ?? ""}
                   fill
                   className="object-cover"
                 />
