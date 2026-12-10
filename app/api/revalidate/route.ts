@@ -2,6 +2,10 @@ import { revalidateTag } from 'next/cache'
 import { NextRequest, NextResponse } from 'next/server'
 import { CACHE_TAGS } from '@/lib/contants'
 
+// Webhook from the CMS: expire tagged data immediately so the next visit
+// fetches fresh content (same behaviour as the Next 15 one-argument call).
+const EXPIRE_NOW = { expire: 0 }
+
 export async function POST(request: NextRequest) {
   try {
     const authHeader = request.headers.get('authorization')
@@ -19,55 +23,55 @@ export async function POST(request: NextRequest) {
 
     switch (model) {
       case 'client-blog':
-        revalidateTag(CACHE_TAGS.BLOG_PAGE)
-        revalidateTag(CACHE_TAGS.BLOG_PAGE_EN)
-        revalidateTag(CACHE_TAGS.BLOG_PAGE_FR)
+        revalidateTag(CACHE_TAGS.BLOG_PAGE, EXPIRE_NOW)
+        revalidateTag(CACHE_TAGS.BLOG_PAGE_EN, EXPIRE_NOW)
+        revalidateTag(CACHE_TAGS.BLOG_PAGE_FR, EXPIRE_NOW)
         console.log(`✅ Revalidated blog page meta cache due to ${event} event`)
         break
 
       case 'client-post':
-        revalidateTag(CACHE_TAGS.BLOG_POSTS)
-        revalidateTag(CACHE_TAGS.BLOG_POSTS_EN)
-        revalidateTag(CACHE_TAGS.BLOG_POSTS_FR)
+        revalidateTag(CACHE_TAGS.BLOG_POSTS, EXPIRE_NOW)
+        revalidateTag(CACHE_TAGS.BLOG_POSTS_EN, EXPIRE_NOW)
+        revalidateTag(CACHE_TAGS.BLOG_POSTS_FR, EXPIRE_NOW)
         console.log(`✅ Revalidated blog posts cache due to ${event} event`)
         break
       
       case 'client-home':
-        revalidateTag(CACHE_TAGS.HOME_PAGE)
-        revalidateTag(CACHE_TAGS.HOME_PAGE_EN)
-        revalidateTag(CACHE_TAGS.HOME_PAGE_FR)
+        revalidateTag(CACHE_TAGS.HOME_PAGE, EXPIRE_NOW)
+        revalidateTag(CACHE_TAGS.HOME_PAGE_EN, EXPIRE_NOW)
+        revalidateTag(CACHE_TAGS.HOME_PAGE_FR, EXPIRE_NOW)
         console.log(`✅ Revalidated home page cache due to ${event} event`)
         break
         
       case 'client-about':
-        revalidateTag(CACHE_TAGS.ABOUT_PAGE)
-        revalidateTag(CACHE_TAGS.ABOUT_PAGE_EN)
-        revalidateTag(CACHE_TAGS.ABOUT_PAGE_FR)
+        revalidateTag(CACHE_TAGS.ABOUT_PAGE, EXPIRE_NOW)
+        revalidateTag(CACHE_TAGS.ABOUT_PAGE_EN, EXPIRE_NOW)
+        revalidateTag(CACHE_TAGS.ABOUT_PAGE_FR, EXPIRE_NOW)
         console.log(`✅ Revalidated about page cache due to ${event} event`)
         break
         
       case 'client-partner':
-        revalidateTag(CACHE_TAGS.PARTNERS_PAGE)
-        revalidateTag(CACHE_TAGS.PARTNERS_PAGE_EN)
-        revalidateTag(CACHE_TAGS.PARTNERS_PAGE_FR)
+        revalidateTag(CACHE_TAGS.PARTNERS_PAGE, EXPIRE_NOW)
+        revalidateTag(CACHE_TAGS.PARTNERS_PAGE_EN, EXPIRE_NOW)
+        revalidateTag(CACHE_TAGS.PARTNERS_PAGE_FR, EXPIRE_NOW)
         console.log(`✅ Revalidated partners page cache due to ${event} event`)
         break
 
       case 'client-global':
-        revalidateTag(CACHE_TAGS.GLOBAL_DATA)
-        revalidateTag(CACHE_TAGS.GLOBAL_DATA_EN)
-        revalidateTag(CACHE_TAGS.GLOBAL_DATA_FR)
+        revalidateTag(CACHE_TAGS.GLOBAL_DATA, EXPIRE_NOW)
+        revalidateTag(CACHE_TAGS.GLOBAL_DATA_EN, EXPIRE_NOW)
+        revalidateTag(CACHE_TAGS.GLOBAL_DATA_FR, EXPIRE_NOW)
         console.log(`✅ Revalidated global data cache due to ${event} event`)
         break
 
       case 'locale':
       case 'language':
-        revalidateTag(CACHE_TAGS.LOCALES)
+        revalidateTag(CACHE_TAGS.LOCALES, EXPIRE_NOW)
         console.log(`✅ Revalidated locales cache due to ${event} event`)
         break
       
       case 'page':
-        revalidateTag(CACHE_TAGS.PAGES)
+        revalidateTag(CACHE_TAGS.PAGES, EXPIRE_NOW)
         console.log(`✅ Revalidated general pages cache due to ${event} event`)
         break
         
