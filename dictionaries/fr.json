@@ -68,5 +68,8 @@
   "about": {
     "profile_of": "Profil LinkedIn de {name}",
     "missions_title": "Nos missions"
+  },
+  "partners": {
+    "networks_title": "Les réseaux que nous accompagnons"
   }
 }

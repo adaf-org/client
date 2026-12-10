@@ -21,7 +21,7 @@ export default async function PartnersPage({ params }: Readonly<PartnersPageProp
     orNotFound(getPartnersPageData(locale)),
     getDictionary(locale),
   ])
-  return <Partners partnersData={partnersData} dict={dict} />
+  return <Partners partnersData={partnersData} dict={dict} locale={locale} />
 }
 
 export function generateStaticParams() {

@@ -68,5 +68,8 @@
   "about": {
     "profile_of": "LinkedIn profile of {name}",
     "missions_title": "Our missions"
+  },
+  "partners": {
+    "networks_title": "The networks we support"
   }
 }
