@@ -5,6 +5,7 @@ import { getBlogPostBySlug, getAllBlogPostSlugs, getBlogData } from "@/actions"
 import { SupportedLocales } from "@/types"
 import { getDictionary, mapToLocale } from "@/lib/dictionaries"
 import { clientEnv } from "@/lib/env"
+import { orNotFound } from "@/lib/api.client"
 
 interface BlogDetailPageProps {
   params: Promise<{
@@ -83,12 +84,11 @@ export default async function BlogDetailPage({ params }: Readonly<BlogDetailPage
     notFound()
   }
 
-  try {
-    const [post, blogData, dict] = await Promise.all([
-      getBlogPostBySlug(slug, locale as SupportedLocales),
-      getBlogData(locale as SupportedLocales),
-      getDictionary(mapToLocale(locale)),
-    ])
+  const [post, blogData, dict] = await Promise.all([
+    orNotFound(getBlogPostBySlug(slug, locale as SupportedLocales)),
+    getBlogData(locale as SupportedLocales),
+    getDictionary(mapToLocale(locale)),
+  ])
 
     const allPosts = blogData?.posts ?? []
 
@@ -132,9 +132,6 @@ export default async function BlogDetailPage({ params }: Readonly<BlogDetailPage
         />
       </>
     )
-  } catch {
-    notFound()
-  }
 }
 
 // Route-segment cache lifetime (Next.js ISR layer).

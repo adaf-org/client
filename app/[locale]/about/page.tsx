@@ -5,6 +5,7 @@ import { notFound } from "next/navigation"
 import { getDictionary, mapToLocale } from "@/lib/dictionaries"
 import { DEFAULT_OG_IMAGE } from "@/lib/contants"
 import { buildLocaleAlternates } from "@/lib/utils"
+import { orNotFound } from "@/lib/api.client"
 
 interface AboutPageProps {
   params: Promise<{ locale: string }>
@@ -17,15 +18,11 @@ export default async function AboutPage({ params }: Readonly<AboutPageProps>) {
     notFound()
   }
 
-  try {
-    const [aboutData, dict] = await Promise.all([
-      getAboutPageData(locale),
-      getDictionary(mapToLocale(locale)),
-    ])
-    return <About aboutData={aboutData} dict={dict} />
-  } catch {
-    notFound()
-  }
+  const [aboutData, dict] = await Promise.all([
+    orNotFound(getAboutPageData(locale)),
+    getDictionary(mapToLocale(locale)),
+  ])
+  return <About aboutData={aboutData} dict={dict} />
 }
 
 export async function generateStaticParams() {

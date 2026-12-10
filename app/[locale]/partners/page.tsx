@@ -5,6 +5,7 @@ import { notFound } from "next/navigation"
 import { getDictionary, mapToLocale } from "@/lib/dictionaries"
 import { DEFAULT_OG_IMAGE } from "@/lib/contants"
 import { buildLocaleAlternates } from "@/lib/utils"
+import { orNotFound } from "@/lib/api.client"
 
 interface PartnersPageProps {
   params: Promise<{ locale: string }>
@@ -17,15 +18,11 @@ export default async function PartnersPage({ params }: Readonly<PartnersPageProp
     notFound()
   }
 
-  try {
-    const [partnersData, dict] = await Promise.all([
-      getPartnersPageData(locale),
-      getDictionary(mapToLocale(locale)),
-    ])
-    return <Partners partnersData={partnersData} dict={dict} />
-  } catch {
-    notFound()
-  }
+  const [partnersData, dict] = await Promise.all([
+    orNotFound(getPartnersPageData(locale)),
+    getDictionary(mapToLocale(locale)),
+  ])
+  return <Partners partnersData={partnersData} dict={dict} />
 }
 
 export async function generateStaticParams() {

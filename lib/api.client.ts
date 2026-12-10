@@ -2,7 +2,43 @@
  * Centralized API client with ISR support
  */
 
+import { notFound } from "next/navigation"
 import { env } from "./env.server"
+
+/** The CMS answered with an error status (or could not be reached). */
+export class CmsError extends Error {
+  constructor(
+    message: string,
+    readonly status: number | null,
+    readonly endpoint: string,
+  ) {
+    super(message)
+    this.name = "CmsError"
+  }
+}
+
+/** The CMS answered 404: the requested content does not exist. */
+export class CmsNotFoundError extends CmsError {
+  constructor(endpoint: string) {
+    super(`CMS content not found: ${endpoint}`, 404, endpoint)
+    this.name = "CmsNotFoundError"
+  }
+}
+
+/**
+ * Await CMS data for a page: a CMS 404 becomes the page's 404, every other
+ * failure (CMS down, timeout, 5xx) is rethrown. Rethrowing matters: during
+ * ISR revalidation Next.js then keeps serving the last good page instead of
+ * caching a 404 over it, and a first render shows the error boundary.
+ */
+export async function orNotFound<T>(promise: Promise<T>): Promise<T> {
+  try {
+    return await promise
+  } catch (error) {
+    if (error instanceof CmsNotFoundError) notFound()
+    throw error
+  }
+}
 
 interface ApiOptions {
   /** Cache tags for on-demand revalidation */
@@ -76,23 +112,34 @@ class ApiClient {
       }
     }
 
+    let response: Response
     try {
-      const response = await fetch(url, fetchOptions)
-      
-      if (!response.ok) {
-        throw new Error(`API Error: ${response.status} - ${response.statusText}`)
-      }
-
-      const data = await response.json()
-      
-      return {
-        data,
-        status: response.status,
-        ok: response.ok,
-      }
+      response = await fetch(url, fetchOptions)
     } catch (error) {
-      console.error(`[API Client] ${method} ${endpoint}:`, error)
-      throw error
+      console.error(`[API Client] ${method} ${endpoint}: CMS unreachable`, error)
+      throw new CmsError(`CMS unreachable: ${method} ${endpoint}`, null, endpoint)
+    }
+
+    if (response.status === 404) {
+      console.warn(`[API Client] ${method} ${endpoint}: 404 not found`)
+      throw new CmsNotFoundError(endpoint)
+    }
+
+    if (!response.ok) {
+      console.error(`[API Client] ${method} ${endpoint}: ${response.status} ${response.statusText}`)
+      throw new CmsError(
+        `CMS error ${response.status} ${response.statusText}: ${method} ${endpoint}`,
+        response.status,
+        endpoint,
+      )
+    }
+
+    const data = await response.json()
+
+    return {
+      data,
+      status: response.status,
+      ok: response.ok,
     }
   }
 

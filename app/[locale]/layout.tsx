@@ -12,6 +12,7 @@ import { TextureBackground } from "@/components/global/TextureBackground"
 import { DEFAULT_LOCALE } from "@/lib/language-config"
 import { DEFAULT_OG_IMAGE, SITE_NAME } from "@/lib/contants"
 import { isUsableProfileUrl, splitContacts } from "@/lib/utils"
+import { orNotFound } from "@/lib/api.client"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 
 // Fonts are provided via CSS variables in globals.css to avoid build-time network fetch.
@@ -101,13 +102,13 @@ export default async function RootLayout({
     notFound()
   }
 
+  // Only a CMS 404 is a "not found"; an outage must throw so ISR keeps the
+  // last good page (and a first render falls through to global-error.tsx).
   const [globalData, languagesData, dict] = await Promise.all([
-    getGlobalPageData(locale),
+    orNotFound(getGlobalPageData(locale)),
     getAvailableLocales(),
     getDictionary(mapToLocale(locale)),
-  ]).catch(() => {
-    notFound()
-  })
+  ])
 
   const supportedLanguages = languagesData.filter((lang) =>
     Object.values(SupportedLocales).includes(lang.code as SupportedLocales),

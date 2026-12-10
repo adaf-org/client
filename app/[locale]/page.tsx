@@ -4,6 +4,7 @@ import { SupportedLocales } from "@/types"
 import { notFound } from "next/navigation"
 import { DEFAULT_OG_IMAGE } from "@/lib/contants"
 import { buildLocaleAlternates } from "@/lib/utils"
+import { orNotFound } from "@/lib/api.client"
 
 interface HomePageProps {
   params: Promise<{ locale: string }>
@@ -16,12 +17,8 @@ export default async function HomePage({ params }: Readonly<HomePageProps>) {
     notFound()
   }
 
-  try {
-    const homeData = await getHomePageData(locale)
-    return <Home homeData={homeData} />
-  } catch {
-    notFound()
-  }
+  const homeData = await orNotFound(getHomePageData(locale))
+  return <Home homeData={homeData} />
 }
 
 export async function generateStaticParams() {

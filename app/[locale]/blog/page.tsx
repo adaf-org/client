@@ -5,6 +5,7 @@ import { getBlogData } from "@/actions"
 import { SupportedLocales } from "@/types"
 import { DEFAULT_OG_IMAGE } from "@/lib/contants"
 import { buildLocaleAlternates } from "@/lib/utils"
+import { orNotFound } from "@/lib/api.client"
 
 interface BlogPageProps {
   params: Promise<{ locale: string }>
@@ -54,19 +55,14 @@ export default async function BlogPage({ params }: Readonly<BlogPageProps>) {
     notFound()
   }
 
-  try {
-    const blogData = await getBlogData(locale as SupportedLocales)
+  const blogData = await orNotFound(getBlogData(locale as SupportedLocales))
 
-    if (!blogData?.pageData) {
-      console.error("Blog data structure is invalid:", blogData)
-      notFound()
-    }
-
-    return <Blog blogData={blogData} locale={locale} />
-  } catch (error) {
-    console.error("Failed to fetch blog data:", error)
+  if (!blogData?.pageData) {
+    console.error("Blog data structure is invalid:", blogData)
     notFound()
   }
+
+  return <Blog blogData={blogData} locale={locale} />
 }
 
 export const revalidate = 600
