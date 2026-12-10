@@ -21,7 +21,7 @@ export default async function AboutPage({ params }: Readonly<AboutPageProps>) {
     orNotFound(getAboutPageData(locale)),
     getDictionary(locale),
   ])
-  return <About aboutData={aboutData} dict={dict} />
+  return <About aboutData={aboutData} dict={dict} locale={locale} />
 }
 
 export function generateStaticParams() {

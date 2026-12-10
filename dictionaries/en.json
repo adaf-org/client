@@ -58,10 +58,15 @@
     "home_link": "ADAF, back to home page",
     "other_language": "Lire cette page en français",
     "other_language_short": "Français",
-    "footer_navigation": "Footer links"
+    "footer_navigation": "Footer links",
+    "breadcrumb": "Breadcrumb"
   },
   "home": {
     "focus_title": "What we do",
     "motto": "A helping hand, given with all our heart"
+  },
+  "about": {
+    "profile_of": "LinkedIn profile of {name}",
+    "missions_title": "Our missions"
   }
 }

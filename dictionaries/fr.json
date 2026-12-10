@@ -58,10 +58,15 @@
     "home_link": "ADAF, retour à l'accueil",
     "other_language": "Read this page in English",
     "other_language_short": "English",
-    "footer_navigation": "Liens du pied de page"
+    "footer_navigation": "Liens du pied de page",
+    "breadcrumb": "Fil d'Ariane"
   },
   "home": {
     "focus_title": "Nos domaines d'action",
     "motto": "Un coup de main et de tout cœur"
+  },
+  "about": {
+    "profile_of": "Profil LinkedIn de {name}",
+    "missions_title": "Nos missions"
   }
 }

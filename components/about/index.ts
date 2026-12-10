@@ -1,7 +1,1 @@
-export { About } from "./About"
-export { HeroSection } from "./HeroSection"
-export { CommitmentStatisticsSection } from "./CommitmentStatisticsSection"
-export { MissionSection } from "./MissionSection"
-export { VisionSection } from "./VisionSection"
-export { LeadershipTeamSection } from "./LeadershipTeamSection"
-export { WhyChooseUsSection } from "./WhyChooseUsSection"
+export * from "./About"
