@@ -2,6 +2,7 @@ import type { CSSProperties } from "react"
 
 /**
  * The warm paper texture of the previous site, fixed behind every page.
+ * Texture SVGs are self-hosted in public/textures (first served from cdn.magicpatterns.com).
  * Sections with the "white" tone are transparent so it shows through;
  * coloured bands (brand, mist, ink) paint over it.
  */
@@ -14,7 +15,7 @@ const TEXTURE_LAYERS: {
   tint: string
 }[] = [
   {
-    src: "https://cdn.magicpatterns.com/uploads/3BDeFbnw7WVkUpLeboVJRL/Texture_1.svg",
+    src: "/textures/paper-1.svg",
     scale: 1.8,
     rotation: -8,
     opacity: 0.04,
@@ -22,7 +23,7 @@ const TEXTURE_LAYERS: {
     tint: "#D4C4A8",
   },
   {
-    src: "https://cdn.magicpatterns.com/uploads/haCeKSA6RR6ETvDEFH9gH2/Texture_2.svg",
+    src: "/textures/paper-2.svg",
     scale: 1.5,
     rotation: 12,
     opacity: 0.06,
@@ -30,7 +31,7 @@ const TEXTURE_LAYERS: {
     tint: "#C4B5A0",
   },
   {
-    src: "https://cdn.magicpatterns.com/uploads/rZNCt5MoE9YZNyx3ZmJsut/Texture_3.svg",
+    src: "/textures/paper-3.svg",
     scale: 1.2,
     rotation: -5,
     opacity: 0.08,
@@ -38,7 +39,7 @@ const TEXTURE_LAYERS: {
     tint: "#E8DCC8",
   },
   {
-    src: "https://cdn.magicpatterns.com/uploads/xAta1vPNy8aG9dLNATVxnH/Texture_4.svg",
+    src: "/textures/paper-4.svg",
     scale: 1,
     rotation: 3,
     opacity: 0.12,
