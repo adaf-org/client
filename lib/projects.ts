@@ -207,8 +207,11 @@ export const PROJECTS: Project[] = [
     photos: [
       {
         src: "/images/projects/mitfund-1.jpg",
-        alt: { fr: "Un tailleur à sa machine à coudre", en: "A tailor at his sewing machine" },
-        sourceUrl: `${UNSPLASH}NoGFhHwOj4c`,
+        alt: {
+          fr: "Un commerçant dans sa boutique de vêtements et d'artisanat",
+          en: "A shopkeeper in his clothing and crafts shop",
+        },
+        sourceUrl: `${UNSPLASH}P1I-0jnT3cE`,
       },
       {
         src: "/images/projects/mitfund-2.jpg",
