@@ -33,6 +33,8 @@ function Heart({ className }: Readonly<{ className?: string }>) {
  * a frosted red panel (80 % red + blur, the photo shows through) on wide
  * screens, and on solid red under the photos on phones.
  * The hero fills the screen below the sticky header, so nothing hides under it.
+ * The CMS description is not shown here (ADAF's choice): title, actions, motto.
+ * The card keeps the size it had with the description (min height, larger title).
  */
 export function HeroSection({ hero, motto, images, slideshowLabels }: Readonly<HeroSectionProps>) {
   return (
@@ -44,13 +46,12 @@ export function HeroSection({ hero, motto, images, slideshowLabels }: Readonly<H
       />
 
       <Container className="md:pointer-events-none md:flex md:min-h-[min(calc(100svh-var(--navbar-height)-1rem),48rem)] md:items-end md:py-10">
-        <div className="py-10 text-white md:pointer-events-auto md:max-w-[36rem] md:rounded-lg md:bg-brand/80 md:p-9 md:shadow-xl md:shadow-ink/20 md:backdrop-blur-xl md:backdrop-saturate-150 lg:max-w-[46rem] lg:p-11">
-          <h1 id="hero-title" className="text-4xl leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl md:text-[2.75rem] lg:text-5xl">
+        <div className="py-10 text-white md:pointer-events-auto md:flex md:min-h-[33rem] md:w-full md:max-w-[36rem] md:flex-col md:rounded-lg md:bg-brand/80 md:p-9 md:shadow-xl md:shadow-ink/20 md:backdrop-blur-xl md:backdrop-saturate-150 lg:min-h-[30.25rem] lg:max-w-[46rem] lg:p-11">
+          <h1 id="hero-title" className="text-4xl leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl md:text-[3.25rem] lg:text-[3.75rem]">
             {typeset(hero.title)}
           </h1>
-          {hero.description && <p className="mt-5 text-lg text-white">{typeset(hero.description)}</p>}
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row md:mt-auto md:pt-8">
             {hero.primary_button && (
               <Button asChild size="lg" className="bg-white text-heart-ink hover:bg-brand-200">
                 <LocalizedLink href={resolveHref(hero.primary_button.href, `#${HOME_PAGE_IDS.FOCUS_AREA}`)}>
