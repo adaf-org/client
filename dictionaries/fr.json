@@ -69,7 +69,11 @@
     "profile_of": "Profil LinkedIn de {name}",
     "missions_title": "Nos missions",
     "report_title": "Rapport d'activité",
-    "report_pending": "Le rapport d'activité de l'ADAF sera publié ici prochainement."
+    "report_pending": "Le rapport d'activité de l'ADAF sera publié ici prochainement.",
+    "founder_title": "Le Père fondateur",
+    "founder_name": "Dr K. Fokam",
+    "founder_role": "Père fondateur de l'ADAF",
+    "founder_quote": "S'il est vrai que le développement reste l'aspiration de tout un chacun, il n'en demeure pas moins vrai que celui-ci, pour mieux répondre à cette aspiration, doit avoir un visage humain. Ce développement-là, endogène, doit partir de la base vers le sommet, et ce faisant, aider l'homme à s'aider lui-même."
   },
   "partners": {
     "networks_title": "Les réseaux que nous accompagnons"

@@ -69,7 +69,11 @@
     "profile_of": "LinkedIn profile of {name}",
     "missions_title": "Our missions",
     "report_title": "Activity report",
-    "report_pending": "ADAF's activity report will be published here soon."
+    "report_pending": "ADAF's activity report will be published here soon.",
+    "founder_title": "Our founder",
+    "founder_name": "Dr K. Fokam",
+    "founder_role": "Founder of ADAF",
+    "founder_quote": "While it is true that development remains everyone's aspiration, it is no less true that, to better meet this aspiration, it must have a human face. Such development, endogenous, must rise from the grassroots to the top and, in doing so, help people to help themselves."
   },
   "partners": {
     "networks_title": "The networks we support"
