@@ -22,3 +22,9 @@ export const CONTACT_PHOTO: { src: string; alt: Record<Locale, string>; sourceUr
   },
   sourceUrl: "https://unsplash.com/photos/xppHOgQBNwU",
 }
+
+/** Beside the contact form (decorative): a young woman writing at her laptop. Unsplash. */
+export const FORM_PHOTO = {
+  src: "/images/contact/write.jpg",
+  sourceUrl: "https://unsplash.com/photos/RMK8Lt3Ac2s",
+}

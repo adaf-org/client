@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { clientEnv } from "@/lib/env"
+import { cn } from "@/lib/utils"
 
 export interface Crumb {
   label: string
@@ -10,10 +11,12 @@ export interface Crumb {
 interface BreadcrumbsProps {
   items: Crumb[]
   label: string
+  /** "inverse" for light text over a dark photo. */
+  tone?: "default" | "inverse"
 }
 
 /** Breadcrumb trail plus its BreadcrumbList structured data. */
-export function Breadcrumbs({ items, label }: Readonly<BreadcrumbsProps>) {
+export function Breadcrumbs({ items, label, tone = "default" }: Readonly<BreadcrumbsProps>) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -25,19 +28,35 @@ export function Breadcrumbs({ items, label }: Readonly<BreadcrumbsProps>) {
     })),
   }
 
+  const inverse = tone === "inverse"
+
   return (
     <nav aria-label={label}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-ink">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
+      <ol
+        className={cn(
+          "flex flex-wrap items-center gap-x-2 gap-y-1 text-sm",
+          inverse ? "text-white/90" : "text-muted-ink",
+        )}
+      >
         {items.map((item, index) => (
           <li key={`${item.label}-${index}`} className="flex items-center gap-2">
             {index > 0 && (
-              <span aria-hidden="true" className="text-line">
+              <span aria-hidden="true" className={inverse ? "text-white/60" : "text-line"}>
                 /
               </span>
             )}
             {item.href ? (
-              <Link href={item.href} className="text-heart-ink underline-offset-4 hover:underline">
+              <Link
+                href={item.href}
+                className={cn(
+                  "underline-offset-4 hover:underline",
+                  inverse ? "font-semibold text-white underline" : "text-heart-ink",
+                )}
+              >
                 {item.label}
               </Link>
             ) : (
