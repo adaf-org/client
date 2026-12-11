@@ -85,6 +85,7 @@ export const PARTNER_PROFILES: Record<string, PartnerProfile> = {
   "saar assurance": {
     group: "financial",
     kind: { fr: "Assurance", en: "Insurance" },
+    website: "https://saar-assurances.com",
   },
   "pkfokam institute of excellence": {
     group: "academic",
@@ -94,10 +95,13 @@ export const PARTNER_PROFILES: Record<string, PartnerProfile> = {
       fr: "Formation et recherche en ingénierie, en management et en développement.",
       en: "Training and research in engineering, management and development.",
     },
+    website: "https://pkfinstitute.com",
   },
   "université de yaoundé": {
     group: "academic",
     kind: { fr: "Université", en: "University" },
+    // The CMS logo is Université de Yaoundé II (Soa).
+    website: "https://site.univ-yaounde2.org",
   },
   "henan university of science & technology": {
     group: "academic",
