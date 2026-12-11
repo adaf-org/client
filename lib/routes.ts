@@ -24,6 +24,7 @@ export const ROUTES = {
   home: { folder: "", slugs: { en: "", fr: "" } },
   about: { folder: "about", slugs: { en: "about", fr: "a-propos" } },
   projects: { folder: "projects", slugs: { en: "projects", fr: "projets" } },
+  impact: { folder: "impact", slugs: { en: "impact", fr: "impact" } },
   partners: { folder: "partners", slugs: { en: "partners", fr: "partenaires" } },
   news: { folder: "blog", slugs: { en: "news", fr: "actualites" } },
   contact: { folder: "contact", slugs: { en: "contact", fr: "contact" } },

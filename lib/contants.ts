@@ -11,6 +11,7 @@ export const ROUTES_PAGES = {
   HOME: '/',
   ABOUT: '/about',
   PROJECTS: '/projects',
+  IMPACT: '/impact',
   PARTNERS: '/partners',
   BLOG: '/blog',
   CONTACT: '/contact',

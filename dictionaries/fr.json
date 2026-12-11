@@ -21,6 +21,7 @@
     "home": "Accueil",
     "about": "À propos",
     "projects": "Projets",
+    "impact": "Impact",
     "partners": "Partenaires",
     "news": "Actualités",
     "contact": "Contact",
@@ -29,6 +30,7 @@
   "menu": {
     "about": "À propos",
     "projects": "Nos Projets",
+    "impact": "Notre Impact",
     "partners": "Nos Partenaires",
     "news": "Actualités",
     "contact": "Nous Contacter"
@@ -114,6 +116,23 @@
     "academic_partners": "Enseignement et recherche",
     "other_partners": "Autres partenaires",
     "website": "Site web"
+  },
+  "impact": {
+    "title": "Notre impact",
+    "intro": "Ce que nos réseaux ont permis, en chiffres. Chaque chiffre est daté et sourcé.",
+    "map_title": "Où nous agissons",
+    "map_intro": "Les unités MUFFA en activité aujourd'hui, et la couverture du réseau MC² quand l'ADAF le suivait.",
+    "legend_muffa": "Régions avec des unités MUFFA (au 31 décembre 2025)",
+    "legend_mc2": "Réseau MC² : présent dans les 10 régions (fin 2019)",
+    "legend_city": "Ville avec des unités MUFFA, et leur nombre",
+    "table_caption": "Unités MUFFA par région, au 31 décembre 2025",
+    "col_region": "Région",
+    "col_units": "Unités MUFFA",
+    "col_cities": "Villes",
+    "units_none": "aucune unité MUFFA",
+    "units_one": "{count} unité MUFFA",
+    "units_other": "{count} unités MUFFA",
+    "see_project": "Voir le projet {name}"
   },
   "projects": {
     "title": "Nos projets",

@@ -5,6 +5,6 @@ import type { RouteKey } from "@/lib/routes"
  * (navigation.<key>). A page appears here once it exists; modules that are
  * still hidden (see the plan's feature flags) are simply not listed.
  */
-export const PRIMARY_NAV = ["about", "projects", "partners", "news", "contact"] as const satisfies readonly RouteKey[]
+export const PRIMARY_NAV = ["about", "projects", "impact", "partners", "news", "contact"] as const satisfies readonly RouteKey[]
 
 export type PrimaryNavKey = (typeof PRIMARY_NAV)[number]

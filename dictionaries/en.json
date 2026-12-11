@@ -21,6 +21,7 @@
     "home": "Home",
     "about": "About",
     "projects": "Projects",
+    "impact": "Impact",
     "partners": "Partners",
     "news": "News",
     "contact": "Contact",
@@ -29,6 +30,7 @@
   "menu": {
     "about": "About",
     "projects": "Our Projects",
+    "impact": "Our Impact",
     "partners": "Our Partners",
     "news": "News",
     "contact": "Contact Us"
@@ -114,6 +116,23 @@
     "academic_partners": "Education and research",
     "other_partners": "Other partners",
     "website": "Website"
+  },
+  "impact": {
+    "title": "Our impact",
+    "intro": "What our networks have achieved, in figures. Every figure has a date and a source.",
+    "map_title": "Where we work",
+    "map_intro": "The MUFFA units at work today, and the reach of the MC² network while ADAF followed it.",
+    "legend_muffa": "Regions with MUFFA units (at 31 December 2025)",
+    "legend_mc2": "MC² network: present in all 10 regions (end 2019)",
+    "legend_city": "City with MUFFA units, and how many",
+    "table_caption": "MUFFA units by region, at 31 December 2025",
+    "col_region": "Region",
+    "col_units": "MUFFA units",
+    "col_cities": "Cities",
+    "units_none": "no MUFFA units",
+    "units_one": "{count} MUFFA unit",
+    "units_other": "{count} MUFFA units",
+    "see_project": "See the {name} project"
   },
   "projects": {
     "title": "Our projects",

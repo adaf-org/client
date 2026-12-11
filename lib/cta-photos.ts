@@ -30,6 +30,11 @@ export const CTA_PHOTOS: Record<RouteKey, CtaPhoto> = {
     author: "Unsplash",
     sourceUrl: "https://unsplash.com/photos/DTUFoTIhzgU",
   },
+  impact: {
+    src: "/images/home/insight-3.jpg",
+    author: "wirestock",
+    sourceUrl: `${MAGNIFIC}african-farmer-taking-notes-farm_30222027.htm`,
+  },
   partners: {
     src: "/images/cta/partners.jpg",
     author: "Unsplash",
