@@ -20,7 +20,7 @@ export function MobileMenu({ items, labels, className }: Readonly<MobileMenuProp
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger
           aria-label={labels.open}
-          className="inline-flex size-11 items-center justify-center rounded-md border border-line text-ink transition-colors hover:border-indigo-700"
+          className="inline-flex size-11 items-center justify-center rounded-md border border-line text-ink transition-colors hover:border-heart-ink"
         >
           <Menu className="size-5" aria-hidden="true" />
         </SheetTrigger>

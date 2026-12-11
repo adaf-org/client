@@ -17,7 +17,7 @@ interface PageHeaderProps {
 /** Opening of every inner page: breadcrumbs, h1, introduction, optional full-width image. */
 export function PageHeader({ title, intro, breadcrumbs, breadcrumbsLabel, image }: Readonly<PageHeaderProps>) {
   return (
-    <header className="bg-white">
+    <header>
       <Container className="pt-8 pb-12 md:pt-10 md:pb-16">
         <Breadcrumbs items={breadcrumbs} label={breadcrumbsLabel} />
         <h1 className="mt-8 max-w-4xl text-4xl leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:text-6xl">{title}</h1>

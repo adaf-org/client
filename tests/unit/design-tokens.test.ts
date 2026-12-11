@@ -28,13 +28,14 @@ const PAIRS: [string, string, number][] = [
   ["ink", "mist", 4.5],
   ["muted-ink", "white", 4.5],
   ["muted-ink", "mist", 4.5],
-  ["indigo-700", "white", 4.5],
   ["heart-ink", "white", 4.5],
   ["heart-ink", "mist", 4.5],
   ["white", "heart-ink", 4.5],
-  ["white", "indigo", 4.5],
-  ["indigo-200", "indigo", 4.5],
-  ["indigo-700", "mist", 3],
+  ["white", "brand", 4.5],
+  ["brand-200", "brand", 4.5],
+  ["white", "brand-deep", 4.5],
+  ["brand-200", "brand-deep", 4.5],
+  ["white", "ink", 4.5],
   ["heart", "white", 3],
 ]
 

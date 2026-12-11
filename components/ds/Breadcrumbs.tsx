@@ -37,7 +37,7 @@ export function Breadcrumbs({ items, label }: Readonly<BreadcrumbsProps>) {
               </span>
             )}
             {item.href ? (
-              <Link href={item.href} className="text-indigo-700 underline-offset-4 hover:underline">
+              <Link href={item.href} className="text-heart-ink underline-offset-4 hover:underline">
                 {item.label}
               </Link>
             ) : (

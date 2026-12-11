@@ -34,7 +34,7 @@ export function FounderSection({ dict, locale }: Readonly<FounderSectionProps>) 
             ) : (
               // Placeholder until ADAF sends the portrait: decorative only.
               <div aria-hidden="true" className="flex size-full items-center justify-center border border-dashed border-muted-ink/40 rounded-lg">
-                <span className="text-6xl font-bold tracking-wide text-indigo/60">{FOUNDER.initials}</span>
+                <span className="text-6xl font-bold tracking-wide text-heart-ink">{FOUNDER.initials}</span>
               </div>
             )}
           </div>

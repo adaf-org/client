@@ -31,7 +31,7 @@ export function LanguageLinks({ locale, labels, className }: Readonly<LanguageLi
               hrefLang={localeInfo[other].hreflang}
               lang={other}
               aria-label={labels[other]?.full}
-              className="inline-flex min-h-11 items-center rounded-md border border-line px-3 text-sm font-semibold text-ink no-underline transition-colors hover:border-indigo-700 hover:text-indigo-700"
+              className="inline-flex min-h-11 items-center rounded-md border border-line px-3 text-sm font-semibold text-ink no-underline transition-colors hover:border-heart-ink hover:text-heart-ink"
             >
               {labels[other]?.short ?? localeInfo[other].nativeName}
             </Link>

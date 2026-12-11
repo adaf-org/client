@@ -18,7 +18,7 @@ interface ContactProps {
   formEnabled: boolean
 }
 
-const linkClass = "font-semibold text-indigo-700 underline decoration-indigo-700/40 underline-offset-4 hover:text-heart-ink hover:decoration-current"
+const linkClass = "font-semibold text-heart-ink underline decoration-heart-ink/40 underline-offset-4 hover:text-brand hover:decoration-current"
 
 function DetailBlock({ icon, title, children }: Readonly<{ icon: ReactNode; title: string; children: ReactNode }>) {
   return (

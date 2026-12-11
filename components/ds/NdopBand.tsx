@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils"
 
 const TONES = {
-  indigo: "var(--indigo)",
+  brand: "var(--brand)",
   white: "#ffffff",
   heart: "var(--heart)",
 } as const
@@ -18,7 +18,7 @@ interface NdopBandProps {
  * divider between major parts of a page. Decorative, hidden from assistive
  * technology, a few hundred bytes of inline SVG.
  */
-export function NdopBand({ tone = "indigo", className }: Readonly<NdopBandProps>) {
+export function NdopBand({ tone = "brand", className }: Readonly<NdopBandProps>) {
   const id = `ndop-${tone}`
   const color = TONES[tone]
 

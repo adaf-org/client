@@ -11,10 +11,10 @@ const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-[#9f0f19]",
         destructive: "bg-destructive text-white hover:bg-[#9f0f19]",
-        outline: "border-2 border-indigo bg-transparent text-indigo hover:bg-indigo hover:text-white",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-indigo-700",
+        outline: "border-2 border-heart-ink bg-transparent text-heart-ink hover:bg-heart-ink hover:text-white",
+        secondary: "bg-secondary text-secondary-foreground hover:bg-brand",
         ghost: "text-ink hover:bg-mist",
-        link: "text-indigo-700 underline underline-offset-4 hover:text-heart-ink",
+        link: "text-heart-ink underline underline-offset-4 hover:text-brand",
       },
       size: {
         default: "min-h-11 px-5 text-base has-[>svg]:px-4",

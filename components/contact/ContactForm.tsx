@@ -93,7 +93,7 @@ export function ContactForm({ locale, labels, fallbackEmail, pageHref }: Readonl
           {fallbackEmail && (
             <p className="mt-2">
               {labels.failed_body}{" "}
-              <a href={`mailto:${fallbackEmail}`} className="font-semibold text-indigo-700 underline">
+              <a href={`mailto:${fallbackEmail}`} className="font-semibold text-heart-ink underline">
                 {fallbackEmail}
               </a>
             </p>

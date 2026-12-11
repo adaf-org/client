@@ -5,28 +5,29 @@
 /*
  * ADAF design tokens.
  *
- * Palette: Ndop indigo (the indigo-and-white cloth of Cameroon's West
- * Region, where ADAF and the first MC² began) with the logo's heart red as
- * the single accent. Contrast is checked by tests/unit/design-tokens.test.ts.
- *   ink        #141A3A  body text            16.9:1 on white
- *   indigo     #1B2453  strong sections      14.8:1
- *   indigo-700 #2D3A7C  links, focus ring    10.5:1
- *   muted      #4B5272  secondary text        7.6:1
- *   heart      #E92228  logo red: graphics and large shapes only (4.45:1)
- *   heart-ink  #C1121F  red text and buttons  6.2:1
- *   mist       #EEF0F7  quiet surfaces
- *   line       #D3D8E8  borders and rules (decorative)
+ * Palette: the logo's heart red leads (strong sections, links, buttons,
+ * figures), on white and a pale blush, with a warm near-black for text.
+ * Contrast is checked by tests/unit/design-tokens.test.ts.
+ *   ink        #1F1A1C  body text and headings
+ *   brand      #A0141F  strong sections (white text on it)
+ *   brand-deep #6D0D14  footer
+ *   brand-200  #FCD9DC  secondary text on brand surfaces
+ *   muted      #5B5155  secondary text
+ *   heart      #E92228  logo red: graphics and large shapes only
+ *   heart-ink  #C1121F  red text, links and buttons
+ *   mist       #FBF2F2  quiet surfaces (blush)
+ *   line       #ECDADC  borders and rules (decorative)
  */
 :root {
-  --ink: #141a3a;
-  --indigo: #1b2453;
-  --indigo-700: #2d3a7c;
-  --indigo-200: #b9c1e3;
-  --muted-ink: #4b5272;
+  --ink: #1f1a1c;
+  --brand: #a0141f;
+  --brand-deep: #6d0d14;
+  --brand-200: #fcd9dc;
+  --muted-ink: #5b5155;
   --heart: #e92228;
   --heart-ink: #c1121f;
-  --mist: #eef0f7;
-  --line: #d3d8e8;
+  --mist: #fbf2f2;
+  --line: #ecdadc;
   --white: #ffffff;
 
   --radius: 0.375rem;
@@ -42,7 +43,7 @@
   --popover-foreground: var(--ink);
   --primary: var(--heart-ink);
   --primary-foreground: var(--white);
-  --secondary: var(--indigo);
+  --secondary: var(--ink);
   --secondary-foreground: var(--white);
   --muted: var(--mist);
   --muted-foreground: var(--muted-ink);
@@ -52,7 +53,7 @@
   --destructive-foreground: var(--white);
   --border: var(--line);
   --input: var(--line);
-  --ring: var(--indigo-700);
+  --ring: var(--ink);
 }
 
 @theme inline {
@@ -60,9 +61,9 @@
   --font-italic: var(--font-atkinson-italic), var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
 
   --color-ink: var(--ink);
-  --color-indigo: var(--indigo);
-  --color-indigo-700: var(--indigo-700);
-  --color-indigo-200: var(--indigo-200);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-200: var(--brand-200);
   --color-muted-ink: var(--muted-ink);
   --color-heart: var(--heart);
   --color-heart-ink: var(--heart-ink);
@@ -175,12 +176,17 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--indigo-700);
+    outline: 3px solid var(--ink);
     outline-offset: 2px;
   }
 
+  /* On red sections a dark ring disappears: use white (WCAG 2.4.7, 1.4.11). */
+  .surface-dark :focus-visible {
+    outline-color: var(--white);
+  }
+
   ::selection {
-    background: var(--indigo);
+    background: var(--brand);
     color: var(--white);
   }
 

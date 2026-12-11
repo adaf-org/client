@@ -22,7 +22,7 @@ export function StatList({ stats, className }: Readonly<StatListProps>) {
       {stats.map((stat) => (
         <div key={`${stat.value}-${stat.label}`} className="flex flex-col-reverse gap-2 border-l-[3px] border-heart pl-5">
           <dt className="text-base text-muted-ink">{stat.label}</dt>
-          <dd className="text-4xl font-bold tracking-[-0.02em] text-indigo tabular-nums md:text-5xl">{stat.value}</dd>
+          <dd className="text-4xl font-bold tracking-[-0.02em] text-heart-ink tabular-nums md:text-5xl">{stat.value}</dd>
         </div>
       ))}
     </dl>

@@ -15,10 +15,10 @@ interface FiguresMosaicProps {
 
 /** One colour per figure, in order: they read as a set, not as identical cards. */
 const TILE_TONES = [
-  "bg-indigo text-indigo-200 [&_.figure]:text-white",
-  "bg-white ring-1 ring-inset ring-line text-muted-ink [&_.figure]:text-indigo",
-  "bg-heart-ink text-white [&_.figure]:text-white",
-  "bg-mist text-muted-ink [&_.figure]:text-indigo",
+  "bg-brand text-brand-200 [&_.figure]:text-white",
+  "bg-white ring-1 ring-inset ring-line text-muted-ink [&_.figure]:text-heart-ink",
+  "bg-ink text-white [&_.figure]:text-white",
+  "bg-mist text-muted-ink [&_.figure]:text-heart-ink",
 ]
 
 function FigureTile({ figure, locale, tone }: Readonly<{ figure: KeyFigure; locale: Locale; tone: string }>) {

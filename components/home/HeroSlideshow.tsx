@@ -54,7 +54,7 @@ export function HeroSlideshow({ images, labels, className }: Readonly<HeroSlides
       role="group"
       aria-roledescription="carousel"
       aria-label={labels.region}
-      className={cn("relative overflow-hidden bg-indigo", className)}
+      className={cn("relative overflow-hidden bg-brand", className)}
     >
       {images.map((src, index) => (
         <Image
@@ -83,7 +83,7 @@ export function HeroSlideshow({ images, labels, className }: Readonly<HeroSlides
             type="button"
             onClick={() => setPlaying((value) => !value)}
             aria-label={playing ? labels.pause : labels.play}
-            className="flex size-9 items-center justify-center rounded-full text-indigo hover:bg-mist"
+            className="flex size-9 items-center justify-center rounded-full text-ink hover:bg-mist"
           >
             {playing ? <Pause className="size-4" aria-hidden="true" /> : <Play className="size-4" aria-hidden="true" />}
           </button>
@@ -100,7 +100,7 @@ export function HeroSlideshow({ images, labels, className }: Readonly<HeroSlides
                 aria-hidden="true"
                 className={cn(
                   "block h-2 rounded-full transition-all motion-reduce:transition-none",
-                  index === current ? "w-6 bg-heart-ink" : "w-2 bg-indigo/40 group-hover:bg-indigo",
+                  index === current ? "w-6 bg-heart-ink" : "w-2 bg-ink/40 group-hover:bg-ink",
                 )}
               />
             </button>

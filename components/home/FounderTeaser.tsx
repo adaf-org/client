@@ -40,7 +40,7 @@ export function FounderTeaser({ title, quote, linkLabel, photoAlt }: Readonly<Fo
             <span className="font-semibold text-ink">{FOUNDER.name}</span>
             <LocalizedLink
               href={`${ROUTES_PAGES.ABOUT}#founder`}
-              className="font-semibold text-indigo-700 underline underline-offset-4 hover:text-heart-ink"
+              className="font-semibold text-heart-ink underline underline-offset-4 hover:text-brand"
             >
               {linkLabel}
             </LocalizedLink>

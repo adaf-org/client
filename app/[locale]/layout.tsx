@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { getGlobalPageData } from "@/actions"
 import { Footer } from "@/components/global/Footer"
 import { SiteHeader } from "@/components/global/SiteHeader"
+import { TextureBackground } from "@/components/global/TextureBackground"
 import { notFound } from "next/navigation"
 import "../globals.css"
 import { clientEnv } from "@/lib/env"
@@ -88,26 +89,18 @@ export function generateStaticParams() {
   return localeStaticParams()
 }
 
-export default async function RootLayout({
-  children,
-  params,
-}: Readonly<RootLayoutProps>) {
+export default async function RootLayout({ children, params }: Readonly<RootLayoutProps>) {
   const { locale } = await params
 
   if (!isLocale(locale)) notFound()
 
   // Only a CMS 404 is a "not found"; an outage must throw so ISR keeps the
   // last good page (and a first render falls through to global-error.tsx).
-  const [globalData, dict] = await Promise.all([
-    orNotFound(getGlobalPageData(locale)),
-    getDictionary(locale),
-  ])
+  const [globalData, dict] = await Promise.all([orNotFound(getGlobalPageData(locale)), getDictionary(locale)])
 
   const phones = splitContacts(globalData.footer.contact_phone)
   const emails = splitContacts(globalData.footer.contact_email)
-  const sameAs = globalData.footer.social_links
-    .map((social) => social.url)
-    .filter((url) => isUsableProfileUrl(url))
+  const sameAs = globalData.footer.social_links.map((social) => social.url).filter((url) => isUsableProfileUrl(url))
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -148,11 +141,12 @@ export default async function RootLayout({
       <body>
         <a
           href="#main"
-          className="sr-only z-[100] rounded-md bg-indigo px-4 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          className="sr-only z-[100] rounded-md bg-ink px-4 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
           {dict.a11y.skip_to_content}
         </a>
-        <div className="flex min-h-screen flex-col">
+        <div className="relative isolate flex min-h-screen flex-col">
+          <TextureBackground />
           <SiteHeader header={globalData.header} locale={locale} dict={dict} />
           <main id="main" tabIndex={-1} className="flex-1 outline-none">
             {children}

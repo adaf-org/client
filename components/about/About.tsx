@@ -85,7 +85,7 @@ export function About({ aboutData, dict, locale }: Readonly<AboutProps>) {
       )}
 
       {why?.benefits?.length > 0 && (
-        <Section id="why" tone="indigo" title={typeset(why.title)} intro={typeset(why.description)}>
+        <Section id="why" tone="brand" title={typeset(why.title)} intro={typeset(why.description)}>
           <ul className="grid gap-x-12 gap-y-10 md:grid-cols-2">
             {why.benefits.map((benefit) => (
               <li key={benefit.title} className="border-t border-white/20 pt-6">

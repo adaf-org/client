@@ -82,7 +82,7 @@ export function BlogGrid({ posts, locale, labels }: Readonly<BlogGridProps>) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={labels.search_placeholder}
-            className="min-h-12 w-full rounded-md border-2 border-line bg-white px-4 text-base outline-none focus-visible:border-indigo-700"
+            className="min-h-12 w-full rounded-md border-2 border-line bg-white px-4 text-base outline-none focus-visible:border-ink"
           />
         </div>
 
@@ -156,7 +156,7 @@ export function BlogGrid({ posts, locale, labels }: Readonly<BlogGridProps>) {
                 onClick={() => handlePageChange(page)}
                 className={cn(
                   "min-h-11 min-w-11 rounded-md font-semibold",
-                  page === currentPage ? "bg-indigo text-white" : "text-ink hover:bg-mist",
+                  page === currentPage ? "bg-heart-ink text-white" : "text-ink hover:bg-mist",
                 )}
               >
                 {page}

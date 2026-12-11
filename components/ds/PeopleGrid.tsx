@@ -42,7 +42,7 @@ export function PeopleGrid({ people, profileLabel }: Readonly<PeopleGridProps>) 
               target="_blank"
               rel="noopener noreferrer"
               aria-label={profileLabel(person.name)}
-              className="mt-2 inline-block text-sm font-semibold text-indigo-700 underline underline-offset-4 hover:text-heart-ink"
+              className="mt-2 inline-block text-sm font-semibold text-heart-ink underline underline-offset-4 hover:text-brand"
             >
               LinkedIn
             </a>

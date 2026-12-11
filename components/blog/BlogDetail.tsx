@@ -64,7 +64,7 @@ export function BlogDetail({ post, allPosts, locale, dict }: Readonly<BlogDetail
   return (
     <>
       <article>
-        <header className="bg-white">
+        <header>
           <Container width="prose" className="pt-8 pb-10 md:pt-10">
             <Breadcrumbs
               label={dict.a11y.breadcrumb}
@@ -107,13 +107,13 @@ export function BlogDetail({ post, allPosts, locale, dict }: Readonly<BlogDetail
         </header>
 
         <Container width="prose" className="pb-16">
-          <div className="prose prose-lg max-w-none text-ink prose-headings:text-ink prose-a:text-indigo-700 prose-a:underline-offset-4 prose-strong:text-ink prose-blockquote:border-l-heart prose-blockquote:text-ink">
+          <div className="prose prose-lg max-w-none text-ink prose-headings:text-ink prose-a:text-heart-ink prose-a:underline-offset-4 prose-strong:text-ink prose-blockquote:border-l-heart prose-blockquote:text-ink">
             <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} components={markdownComponents}>
               {post.post_content}
             </ReactMarkdown>
           </div>
           <p className="mt-12">
-            <Link href={newsHref} className="font-semibold text-indigo-700 underline underline-offset-4 hover:text-heart-ink">
+            <Link href={newsHref} className="font-semibold text-heart-ink underline underline-offset-4 hover:text-brand">
               {dict.news.back_to_news}
             </Link>
           </p>

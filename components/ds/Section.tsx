@@ -3,9 +3,10 @@ import { cn } from "@/lib/utils"
 import { Container } from "./Container"
 
 const TONES = {
-  white: "bg-white",
+  /** Transparent: the paper texture behind the page shows through. */
+  white: "",
   mist: "bg-mist",
-  indigo: "bg-indigo text-indigo-200 [&_h2]:text-white [&_h3]:text-white",
+  brand: "surface-dark bg-brand text-brand-200 [&_h2]:text-white [&_h3]:text-white",
 } as const
 
 interface SectionProps {
@@ -37,10 +38,19 @@ export function Section({
   const titleId = id ? `${id}-title` : undefined
 
   return (
-    <section id={id} aria-labelledby={title ? titleId : undefined} className={cn(TONES[tone], "py-16 md:py-24", className)}>
+    <section
+      id={id}
+      aria-labelledby={title ? titleId : undefined}
+      className={cn(TONES[tone], "py-16 md:py-24", className)}
+    >
       <Container>
         {title && (
-          <div className={cn("mb-10 flex flex-col gap-6 md:mb-14 md:flex-row md:items-end md:justify-between", hideTitle && "sr-only")}>
+          <div
+            className={cn(
+              "mb-10 flex flex-col gap-6 md:mb-14 md:flex-row md:items-end md:justify-between",
+              hideTitle && "sr-only",
+            )}
+          >
             <div className="max-w-2xl">
               <h2 id={titleId} className="text-3xl md:text-4xl">
                 {title}

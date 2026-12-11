@@ -20,7 +20,7 @@ interface FlagshipSectionProps {
 /** ADAF's flagship programme, the MUFFA women's microbanks, with its figures (deck, slide 16). */
 export function FlagshipSection({ locale, image, linkLabel, mottoLabel }: Readonly<FlagshipSectionProps>) {
   return (
-    <section id="muffa" aria-labelledby="muffa-title" className="bg-indigo py-16 text-indigo-200 md:py-24">
+    <section id="muffa" aria-labelledby="muffa-title" className="surface-dark bg-brand py-16 text-brand-200 md:py-24">
       <Container className="grid items-center gap-10 md:grid-cols-12 md:gap-14">
         <div className="md:col-span-7">
           <h2 id="muffa-title" className="text-3xl text-white md:text-4xl">
@@ -49,7 +49,7 @@ export function FlagshipSection({ locale, image, linkLabel, mottoLabel }: Readon
             asChild
             size="lg"
             variant="outline"
-            className="mt-10 border-white text-white hover:bg-white hover:text-indigo"
+            className="mt-10 border-white text-white hover:bg-white hover:text-brand"
           >
             <LocalizedLink href={`${ROUTES_PAGES.PARTNERS}#${PARTNERS_PAGE_IDS.PRODUCT}`}>{linkLabel}</LocalizedLink>
           </Button>
@@ -62,7 +62,7 @@ export function FlagshipSection({ locale, image, linkLabel, mottoLabel }: Readon
             </div>
           )}
           {/* MUFFA's own motto (2025 calendar). */}
-          <figcaption className="mt-6 border-l-4 border-heart pl-5">
+          <figcaption className="mt-6 border-l-4 border-white pl-5">
             <span className="block font-italic text-2xl leading-snug text-white">
               {locale === "fr" ? typeset(`« ${MUFFA.motto.fr} »`) : `“${MUFFA.motto.en}”`}
             </span>

@@ -40,7 +40,7 @@ export function Footer({ footer, dict, locale }: Readonly<FooterProps>) {
     <>
       {footer.cta && <CTASection cta={footer.cta} />}
 
-      <footer id={GLOBAL_IDS.FOOTER} className="bg-indigo text-indigo-200">
+      <footer id={GLOBAL_IDS.FOOTER} className="surface-dark bg-brand-deep text-brand-200">
         <NdopBand tone="white" className="opacity-70" />
 
         <Container className="grid gap-12 py-14 md:grid-cols-12">

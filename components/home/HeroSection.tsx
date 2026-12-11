@@ -30,12 +30,12 @@ function Heart({ className }: Readonly<{ className?: string }>) {
 
 /**
  * Full-bleed slideshow, photos shown as they are (no veil). The title sits on
- * a solid indigo panel: over the photos on wide screens, under them on phones.
+ * a solid red panel: over the photos on wide screens, under them on phones.
  * The hero fills the screen below the sticky header, so nothing hides under it.
  */
 export function HeroSection({ hero, motto, images, slideshowLabels }: Readonly<HeroSectionProps>) {
   return (
-    <section id={HOME_PAGE_IDS.HERO} aria-labelledby="hero-title" className="relative isolate bg-indigo">
+    <section id={HOME_PAGE_IDS.HERO} aria-labelledby="hero-title" className="surface-dark relative isolate bg-brand">
       <HeroSlideshow
         images={images}
         labels={slideshowLabels}
@@ -43,15 +43,15 @@ export function HeroSection({ hero, motto, images, slideshowLabels }: Readonly<H
       />
 
       <Container className="md:pointer-events-none md:flex md:min-h-[min(calc(100svh-var(--navbar-height)-1rem),48rem)] md:items-end md:py-10">
-        <div className="py-10 text-white md:pointer-events-auto md:max-w-[36rem] md:rounded-lg md:bg-indigo md:p-9 lg:max-w-[46rem] lg:p-11">
+        <div className="py-10 text-white md:pointer-events-auto md:max-w-[36rem] md:rounded-lg md:bg-brand md:p-9 lg:max-w-[46rem] lg:p-11">
           <h1 id="hero-title" className="text-4xl leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl md:text-[2.75rem] lg:text-5xl">
             {typeset(hero.title)}
           </h1>
-          {hero.description && <p className="mt-5 text-lg text-indigo-200">{typeset(hero.description)}</p>}
+          {hero.description && <p className="mt-5 text-lg text-brand-200">{typeset(hero.description)}</p>}
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             {hero.primary_button && (
-              <Button asChild size="lg">
+              <Button asChild size="lg" className="bg-white text-heart-ink hover:bg-brand-200">
                 <LocalizedLink href={resolveHref(hero.primary_button.href, `#${HOME_PAGE_IDS.FOCUS_AREA}`)}>
                   {hero.primary_button.label}
                 </LocalizedLink>
@@ -62,7 +62,7 @@ export function HeroSection({ hero, motto, images, slideshowLabels }: Readonly<H
                 asChild
                 size="lg"
                 variant="outline"
-                className="border-white text-white hover:bg-white hover:text-indigo"
+                className="border-white text-white hover:bg-white hover:text-brand"
               >
                 <LocalizedLink href={resolveHref(hero.secondary_button.href, ROUTES_PAGES.PARTNERS)}>
                   {hero.secondary_button.label}

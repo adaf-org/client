@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils"
 /** Text inputs, selects and text areas share this look (borders meet the 3:1 contrast rule). */
 export const fieldControlClass =
   "block w-full rounded-md border border-muted-ink bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-muted-ink " +
-  "focus-visible:border-indigo-700 aria-invalid:border-2 aria-invalid:border-heart-ink"
+  "focus-visible:border-ink aria-invalid:border-2 aria-invalid:border-heart-ink"
 
 export interface FieldControlProps {
   id: string
