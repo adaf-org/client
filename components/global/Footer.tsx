@@ -31,7 +31,7 @@ export function Footer({ footer, dict, locale }: Readonly<FooterProps>) {
   const legalLinks = footer.quick_links.filter((link) => !isPlaceholderHref(link.href))
   const phones = splitContacts(footer.contact_phone)
   const emails = splitContacts(footer.contact_email)
-  const siteLinks = (["home", ...PRIMARY_NAV] as const).map((key) => ({
+  const siteLinks = PRIMARY_NAV.map((key) => ({
     key,
     href: href(locale, key),
     label: dict.navigation[key],
@@ -50,17 +50,18 @@ export function Footer({ footer, dict, locale }: Readonly<FooterProps>) {
         <NdopBand tone="white" className="opacity-70" />
 
         <Container className="grid gap-12 py-14 md:grid-cols-12">
-          <div className="md:col-span-5">
+          <div className="md:col-span-12 lg:col-span-4">
             <p className="text-3xl font-bold text-white">{footer.title || "ADAF"}</p>
             <p className="mt-2 font-italic text-lg text-white">{dict.footer.motto}</p>
             {footer.description && <p className="mt-5 max-w-md">{typeset(footer.description)}</p>}
           </div>
 
-          <nav aria-label={dict.a11y.footer_navigation} className="md:col-span-2">
+          <nav aria-label={dict.a11y.footer_navigation} className="md:col-span-5 lg:col-span-3">
             <FooterHeading>{dict.footer.navigate}</FooterHeading>
-            <ul className="space-y-2">
+            {/* Two columns, filled top to bottom: the first half of the menu, then the rest. */}
+            <ul className="columns-2 gap-x-8">
               {siteLinks.map((link) => (
-                <li key={link.key}>
+                <li key={link.key} className="mb-2 break-inside-avoid whitespace-nowrap">
                   <Link href={link.href} className={linkClass}>
                     {link.label}
                   </Link>
@@ -69,7 +70,7 @@ export function Footer({ footer, dict, locale }: Readonly<FooterProps>) {
             </ul>
           </nav>
 
-          <div className="md:col-span-3">
+          <div className="md:col-span-4 lg:col-span-3">
             <FooterHeading>{dict.footer.contact}</FooterHeading>
             <ul className="space-y-2">
               {phones.map((phone) => (
@@ -96,7 +97,7 @@ export function Footer({ footer, dict, locale }: Readonly<FooterProps>) {
           </div>
 
           {socialLinks.length > 0 && (
-            <div className="md:col-span-2">
+            <div className="md:col-span-3 lg:col-span-2">
               <FooterHeading>{dict.footer.follow}</FooterHeading>
               <ul className="space-y-2">
                 {socialLinks.map((social) => (
