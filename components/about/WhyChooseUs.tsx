@@ -10,13 +10,14 @@ interface WhyChooseUsProps {
 }
 
 /**
- * "Why choose us", laid out editorially: one numbered row per reason, photo
- * and text alternating sides on wide screens, hairlines between rows.
+ * "Why choose us", laid out editorially: one row per reason, photo and text
+ * alternating sides on wide screens, hairlines between rows. The reasons are
+ * not a sequence, so they carry no numbers.
  */
 export function WhyChooseUs({ why }: Readonly<WhyChooseUsProps>) {
   return (
     <Section id="why" tone="brand" title={typeset(why.title)} intro={typeset(why.description)}>
-      <ol className="border-b border-white/20">
+      <ul className="border-b border-white/20">
         {why.benefits.map((benefit, index) => {
           const photo = WHY_PHOTOS[index]
           const flipped = index % 2 === 1
@@ -48,13 +49,7 @@ export function WhyChooseUs({ why }: Readonly<WhyChooseUsProps>) {
                   flipped && "md:order-1 md:col-start-1",
                 )}
               >
-                <span
-                  aria-hidden="true"
-                  className="block text-6xl leading-none font-bold tracking-[-0.04em] text-white/60 tabular-nums md:text-8xl"
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-6 text-2xl leading-tight md:text-3xl">{typeset(benefit.title)}</h3>
+                <h3 className="text-3xl leading-tight tracking-[-0.01em] md:text-4xl">{typeset(benefit.title)}</h3>
                 {benefit.description && (
                   <p className="mt-4 max-w-xl text-lg leading-relaxed">{typeset(benefit.description)}</p>
                 )}
@@ -62,7 +57,7 @@ export function WhyChooseUs({ why }: Readonly<WhyChooseUsProps>) {
             </li>
           )
         })}
-      </ol>
+      </ul>
     </Section>
   )
 }
