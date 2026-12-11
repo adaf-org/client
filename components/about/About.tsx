@@ -1,5 +1,6 @@
 import { MediaText } from "@/components/ds/MediaText"
 import { FounderSection } from "./FounderSection"
+import { WhyChooseUs } from "./WhyChooseUs"
 import { PageHeader } from "@/components/ds/PageHeader"
 import { PeopleGrid } from "@/components/ds/PeopleGrid"
 import { Section } from "@/components/ds/Section"
@@ -84,18 +85,7 @@ export function About({ aboutData, dict, locale }: Readonly<AboutProps>) {
         </Section>
       )}
 
-      {why?.benefits?.length > 0 && (
-        <Section id="why" tone="brand" title={typeset(why.title)} intro={typeset(why.description)}>
-          <ul className="grid gap-x-12 gap-y-10 md:grid-cols-2">
-            {why.benefits.map((benefit) => (
-              <li key={benefit.title} className="border-t border-white/20 pt-6">
-                <h3 className="text-xl">{typeset(benefit.title)}</h3>
-                {benefit.description && <p className="mt-2">{typeset(benefit.description)}</p>}
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
+      {why?.benefits?.length > 0 && <WhyChooseUs why={why} />}
 
       {/* Kept visible while empty, at ADAF's request: the PDF will go here once published. */}
       <Section id="activity-report" title={dict.about.report_title}>
