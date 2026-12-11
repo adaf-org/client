@@ -26,6 +26,9 @@ const tokens = readTokens()
 const PAIRS: [string, string, number][] = [
   ["ink", "white", 4.5],
   ["ink", "mist", 4.5],
+  ["ink", "paper", 4.5],
+  ["muted-ink", "paper", 4.5],
+  ["heart-ink", "paper", 4.5],
   ["muted-ink", "white", 4.5],
   ["muted-ink", "mist", 4.5],
   ["heart-ink", "white", 4.5],

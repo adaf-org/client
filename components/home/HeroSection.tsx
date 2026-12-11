@@ -30,7 +30,8 @@ function Heart({ className }: Readonly<{ className?: string }>) {
 
 /**
  * Full-bleed slideshow, photos shown as they are (no veil). The title sits on
- * a solid red panel: over the photos on wide screens, under them on phones.
+ * a frosted red panel (80 % red + blur, the photo shows through) on wide
+ * screens, and on solid red under the photos on phones.
  * The hero fills the screen below the sticky header, so nothing hides under it.
  */
 export function HeroSection({ hero, motto, images, slideshowLabels }: Readonly<HeroSectionProps>) {
@@ -43,11 +44,11 @@ export function HeroSection({ hero, motto, images, slideshowLabels }: Readonly<H
       />
 
       <Container className="md:pointer-events-none md:flex md:min-h-[min(calc(100svh-var(--navbar-height)-1rem),48rem)] md:items-end md:py-10">
-        <div className="py-10 text-white md:pointer-events-auto md:max-w-[36rem] md:rounded-lg md:bg-brand md:p-9 lg:max-w-[46rem] lg:p-11">
+        <div className="py-10 text-white md:pointer-events-auto md:max-w-[36rem] md:rounded-lg md:bg-brand/80 md:p-9 md:shadow-xl md:shadow-ink/20 md:backdrop-blur-xl md:backdrop-saturate-150 lg:max-w-[46rem] lg:p-11">
           <h1 id="hero-title" className="text-4xl leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl md:text-[2.75rem] lg:text-5xl">
             {typeset(hero.title)}
           </h1>
-          {hero.description && <p className="mt-5 text-lg text-brand-200">{typeset(hero.description)}</p>}
+          {hero.description && <p className="mt-5 text-lg text-white">{typeset(hero.description)}</p>}
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             {hero.primary_button && (
@@ -72,7 +73,7 @@ export function HeroSection({ hero, motto, images, slideshowLabels }: Readonly<H
           </div>
 
           <p className="mt-8 flex items-center gap-3 text-lg text-white">
-            <Heart className="size-6 shrink-0 text-heart" />
+            <Heart className="size-6 shrink-0 text-white" />
             <em>{motto}</em>
           </p>
         </div>

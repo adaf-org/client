@@ -16,6 +16,7 @@
  *   heart      #E92228  logo red: graphics and large shapes only
  *   heart-ink  #C1121F  red text, links and buttons
  *   mist       #FBF2F2  quiet surfaces (blush)
+ *   paper      #FAF8F5  the page background under the paper texture
  *   line       #ECDADC  borders and rules (decorative)
  */
 :root {
@@ -27,6 +28,7 @@
   --heart: #e92228;
   --heart-ink: #c1121f;
   --mist: #fbf2f2;
+  --paper: #faf8f5;
   --line: #ecdadc;
   --white: #ffffff;
 
@@ -68,6 +70,7 @@
   --color-heart: var(--heart);
   --color-heart-ink: var(--heart-ink);
   --color-mist: var(--mist);
+  --color-paper: var(--paper);
   --color-line: var(--line);
 
   --color-background: var(--background);
