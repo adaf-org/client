@@ -10,11 +10,11 @@ interface PageHeaderProps {
   intro?: ReactNode
   breadcrumbs: Crumb[]
   breadcrumbsLabel: string
-  /** Wide image under the title (optional). */
+  /** Edge-to-edge image under the title (optional). */
   image?: ImageAsset | null
 }
 
-/** Opening of every inner page: breadcrumbs, h1, introduction, optional wide image. */
+/** Opening of every inner page: breadcrumbs, h1, introduction, optional full-width image. */
 export function PageHeader({ title, intro, breadcrumbs, breadcrumbsLabel, image }: Readonly<PageHeaderProps>) {
   return (
     <header className="bg-white">
@@ -24,11 +24,9 @@ export function PageHeader({ title, intro, breadcrumbs, breadcrumbsLabel, image 
         {intro && <p className="mt-6 max-w-[42rem] text-lg text-muted-ink md:text-xl">{intro}</p>}
       </Container>
       {image?.url && (
-        <Container>
-          <div className="relative aspect-[16/9] overflow-hidden rounded-lg md:aspect-[21/9]">
-            <Image src={image.url} alt={image.alt ?? ""} fill priority sizes="(min-width: 1200px) 1200px, 100vw" className="object-cover" />
-          </div>
-        </Container>
+        <div className="relative aspect-[16/9] max-h-[75vh] w-full overflow-hidden md:aspect-[21/9]">
+          <Image src={image.url} alt={image.alt ?? ""} fill priority sizes="100vw" className="object-cover" />
+        </div>
       )}
       <NdopBand tone="heart" className={image?.url ? "mt-12 md:mt-16" : undefined} />
     </header>
