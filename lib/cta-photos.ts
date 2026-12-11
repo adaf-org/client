@@ -41,9 +41,9 @@ export const CTA_PHOTOS: Record<RouteKey, CtaPhoto> = {
     sourceUrl: "https://unsplash.com/photos/I49bIyEHaIs",
   },
   news: {
-    src: "/images/home/insight-1.jpg",
-    author: "Magnific",
-    sourceUrl: `${MAGNIFIC}countryside-people-out-field-together_11290707.htm`,
+    src: "/images/cta/news.jpg",
+    author: "Unsplash",
+    sourceUrl: "https://unsplash.com/photos/_TPjI57-uMk",
   },
   contact: {
     src: "/images/home/hero-2.jpg",
