@@ -63,7 +63,16 @@
   },
   "home": {
     "focus_title": "Nos domaines d'action",
-    "motto": "Un coup de main et de tout cœur"
+    "motto": "Un coup de main et de tout cœur",
+    "mission_title": "Notre mission",
+    "mission_link": "Découvrir l'ADAF",
+    "figures_title": "L'ADAF en chiffres",
+    "fields_intro": "Cinq domaines complémentaires, au service d'un même but : un développement endogène, porté par les populations elles-mêmes.",
+    "flagship_link": "Voir nos réseaux partenaires",
+    "founder_title": "Le mot du fondateur",
+    "founder_link": "Lire sa biographie",
+    "photo_credits": "Photos :",
+    "photo_credits_source": "sur Magnific"
   },
   "about": {
     "profile_of": "Profil LinkedIn de {name}",

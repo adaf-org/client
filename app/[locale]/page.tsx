@@ -17,7 +17,7 @@ export default async function HomePage({ params }: Readonly<HomePageProps>) {
   if (!isLocale(locale)) notFound()
 
   const [homeData, dict] = await Promise.all([orNotFound(getHomePageData(locale)), getDictionary(locale)])
-  return <Home homeData={homeData} dict={dict} />
+  return <Home homeData={homeData} dict={dict} locale={locale} />
 }
 
 export function generateStaticParams() {

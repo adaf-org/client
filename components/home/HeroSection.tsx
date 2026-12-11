@@ -11,6 +11,8 @@ import { typeset } from "@/lib/typography"
 interface HeroSectionProps {
   hero: Hero
   motto: string
+  /** Photo behind the title (local file, CMS image or stand-in). */
+  image: string | null
 }
 
 /** The ADAF heart, after the logo. Decorative. */
@@ -25,15 +27,34 @@ function Heart({ className }: Readonly<{ className?: string }>) {
   )
 }
 
-export function HeroSection({ hero, motto }: Readonly<HeroSectionProps>) {
+/**
+ * Full-bleed photo with the mission title over it. The indigo veil is strong
+ * enough behind the text for white type to pass WCAG AA on any photo.
+ */
+export function HeroSection({ hero, motto, image }: Readonly<HeroSectionProps>) {
   return (
-    <section id={HOME_PAGE_IDS.HERO} aria-labelledby="hero-title" className="bg-white">
-      <Container className="grid items-center gap-10 py-12 md:grid-cols-12 md:gap-12 md:py-20">
-        <div className="md:col-span-7">
-          <h1 id="hero-title" className="text-4xl leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:text-6xl">
+    <section id={HOME_PAGE_IDS.HERO} aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-indigo">
+      {image && (
+        <Image
+          src={image}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="-z-20 object-cover object-[70%_center] md:object-center"
+        />
+      )}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-indigo via-indigo/80 to-indigo/30 md:bg-gradient-to-r md:from-indigo/95 md:via-indigo/75 md:to-indigo/0"
+      />
+
+      <Container className="flex min-h-[min(86svh,46rem)] flex-col justify-end pt-40 pb-14 md:justify-center md:py-24">
+        <div className="max-w-[40rem] text-white">
+          <h1 id="hero-title" className="text-4xl leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl lg:text-6xl">
             {typeset(hero.title)}
           </h1>
-          {hero.description && <p className="mt-6 max-w-[38rem] text-lg text-muted-ink md:text-xl">{typeset(hero.description)}</p>}
+          {hero.description && <p className="mt-6 text-lg text-indigo-200 md:text-xl">{typeset(hero.description)}</p>}
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             {hero.primary_button && (
@@ -44,7 +65,12 @@ export function HeroSection({ hero, motto }: Readonly<HeroSectionProps>) {
               </Button>
             )}
             {hero.secondary_button && (
-              <Button asChild size="lg" variant="outline">
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="border-white text-white hover:bg-white hover:text-indigo"
+              >
                 <LocalizedLink href={resolveHref(hero.secondary_button.href, ROUTES_PAGES.PARTNERS)}>
                   {hero.secondary_button.label}
                 </LocalizedLink>
@@ -52,24 +78,11 @@ export function HeroSection({ hero, motto }: Readonly<HeroSectionProps>) {
             )}
           </div>
 
-          <p className="mt-10 flex items-center gap-3 text-lg text-heart-ink">
+          <p className="mt-10 flex items-center gap-3 text-lg text-white">
             <Heart className="size-6 shrink-0 text-heart" />
             <em>{motto}</em>
           </p>
         </div>
-
-        {hero.image?.url && (
-          <div className="relative aspect-[4/5] overflow-hidden rounded-lg md:col-span-5">
-            <Image
-              src={hero.image.url}
-              alt={hero.image.alt ?? ""}
-              fill
-              priority
-              sizes="(min-width: 1200px) 470px, (min-width: 768px) 40vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-        )}
       </Container>
       <NdopBand tone="heart" />
     </section>

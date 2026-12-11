@@ -63,7 +63,16 @@
   },
   "home": {
     "focus_title": "What we do",
-    "motto": "A helping hand, given with all our heart"
+    "motto": "A helping hand, given with all our heart",
+    "mission_title": "Our mission",
+    "mission_link": "About ADAF",
+    "figures_title": "ADAF in figures",
+    "fields_intro": "Five complementary fields serving one goal: home-grown development, driven by communities themselves.",
+    "flagship_link": "See our partner networks",
+    "founder_title": "A word from our founder",
+    "founder_link": "Read his biography",
+    "photo_credits": "Photos:",
+    "photo_credits_source": "on Magnific"
   },
   "about": {
     "profile_of": "LinkedIn profile of {name}",
