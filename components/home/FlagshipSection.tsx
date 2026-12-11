@@ -2,11 +2,11 @@ import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { CountUp } from "@/components/ds/CountUp"
 import { Container } from "@/components/ds/Container"
-import { LocalizedLink } from "@/components/global/LocalizedLink"
-import { PARTNERS_PAGE_IDS, ROUTES_PAGES } from "@/lib/contants"
+import Link from "next/link"
 import { FLAGSHIP, figureSuffix } from "@/lib/home-content"
 import { MUFFA } from "@/lib/muffa"
 import type { Locale } from "@/lib/i18n"
+import { href } from "@/lib/routes"
 import { typeset } from "@/lib/typography"
 
 interface FlagshipSectionProps {
@@ -51,7 +51,7 @@ export function FlagshipSection({ locale, image, linkLabel, mottoLabel }: Readon
             variant="outline"
             className="mt-10 border-white text-white hover:bg-white hover:text-brand"
           >
-            <LocalizedLink href={`${ROUTES_PAGES.PARTNERS}#${PARTNERS_PAGE_IDS.PRODUCT}`}>{linkLabel}</LocalizedLink>
+            <Link href={href(locale, "projects", "muffa")}>{linkLabel}</Link>
           </Button>
         </div>
 
