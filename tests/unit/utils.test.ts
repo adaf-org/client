@@ -31,9 +31,9 @@ describe("CMS link helpers", () => {
   })
 
   it("splits several phones or emails held in one CMS field", () => {
-    expect(splitContacts("+237 222 20 07 67 / +237 679 14 22 08")).toEqual([
+    expect(splitContacts("+237 222 20 07 67 / +237 600 00 00 00")).toEqual([
       "+237 222 20 07 67",
-      "+237 679 14 22 08",
+      "+237 600 00 00 00",
     ])
     expect(splitContacts("a@x.cm, b@x.cm; c@x.cm")).toEqual(["a@x.cm", "b@x.cm", "c@x.cm"])
     expect(splitContacts(null)).toEqual([])
