@@ -1,4 +1,5 @@
 import Image from "next/image"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { CountUp } from "@/components/ds/CountUp"
 import { PageHeader } from "@/components/ds/PageHeader"
@@ -118,10 +119,17 @@ export function Partners({ partnersData, dict, locale }: Readonly<PartnersProps>
                       </figure>
                     )}
 
-                    {network.cta_button && !isPlaceholderHref(network.cta_button.href) && (
+                    {details?.projectSlug ? (
                       <Button asChild variant="outline" className="mt-8">
-                        <LocalizedLink href={network.cta_button.href}>{network.cta_button.label}</LocalizedLink>
+                        <Link href={href(locale, "projects", details.projectSlug)}>{dict.projects.view_project}</Link>
                       </Button>
+                    ) : (
+                      network.cta_button &&
+                      !isPlaceholderHref(network.cta_button.href) && (
+                        <Button asChild variant="outline" className="mt-8">
+                          <LocalizedLink href={network.cta_button.href}>{network.cta_button.label}</LocalizedLink>
+                        </Button>
+                      )
                     )}
                   </div>
                 </li>

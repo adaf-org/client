@@ -10,6 +10,7 @@ export const DEFAULT_OG_IMAGE = {
 export const ROUTES_PAGES = {
   HOME: '/',
   ABOUT: '/about',
+  PROJECTS: '/projects',
   PARTNERS: '/partners',
   BLOG: '/blog',
   CONTACT: '/contact',

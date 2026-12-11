@@ -5,6 +5,7 @@ import { getAllBlogPostSlugs } from '@/actions/blog'
 import { clientEnv } from '@/lib/env'
 import { ROUTES_PAGES } from '@/lib/contants'
 import { locales } from '@/lib/i18n'
+import { PROJECTS } from '@/lib/projects'
 import { href, localizePath } from '@/lib/routes'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -16,6 +17,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: 'monthly' as const,
       priority: route === '/' ? 1 : 0.8,
+    }))
+  )
+
+  const projectEntries = locales.flatMap((locale) =>
+    PROJECTS.map((project) => ({
+      url: `${base}${href(locale, 'projects', project.slug)}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
     }))
   )
 
@@ -33,5 +43,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     )
   ).flat()
 
-  return [...staticPages, ...blogPostEntries]
+  return [...staticPages, ...projectEntries, ...blogPostEntries]
 }

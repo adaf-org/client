@@ -25,6 +25,11 @@ export const CTA_PHOTOS: Record<RouteKey, CtaPhoto> = {
     author: "Magnific",
     sourceUrl: `${MAGNIFIC}countryside-people-pushing-wheelbarrow_11290705.htm`,
   },
+  projects: {
+    src: "/images/cta/projects.jpg",
+    author: "Unsplash",
+    sourceUrl: "https://unsplash.com/photos/DTUFoTIhzgU",
+  },
   partners: {
     src: "/images/home/field-microfinance.jpg",
     author: "Magnific",

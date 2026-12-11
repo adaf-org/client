@@ -16,6 +16,8 @@ export interface NetworkDetails {
   financialServices?: Record<Locale, string[]>
   nonFinancialServices?: Record<Locale, string[]>
   motto?: Text
+  /** Its page in the projects catalogue (lib/projects.ts). */
+  projectSlug?: string
 }
 
 const [, mc2Count, mc2People] = KEY_FIGURES
@@ -27,8 +29,10 @@ export const NETWORK_DETAILS: Record<string, NetworkDetails> = {
     financialServices: MUFFA.financialServices,
     nonFinancialServices: MUFFA.nonFinancialServices,
     motto: MUFFA.motto,
+    projectSlug: "muffa",
   },
   MC2: {
+    projectSlug: "mc2",
     fullName: { fr: "Mutuelles Communautaires de Croissance", en: "Community Growth Mutuals" },
     figures: [
       { ...mc2Count, label: { fr: "MC² dans les 10 régions (fin 2019)", en: "MC² in all 10 regions (end of 2019)" } },

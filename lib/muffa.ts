@@ -75,16 +75,19 @@ export interface MuffaBranch {
   address: string
   phones: string[]
   email: string
+  /** Approximate position (neighbourhood centre, from OpenStreetMap), for the map. */
+  position: [lat: number, lng: number]
 }
 
 /**
  * The network as printed on the calendar: 7 cooperatives and 8 branches, 15
  * units in 5 regions (Centre, Littoral, West, South-West, South), which
- * matches the deck's "15 units in 5 regions". Transcribed from
- * photos of the calendar: NOT YET CHECKED. Have MUFFA confirm every number and
- * address before any of this goes on the site.
+ * matches the deck's "15 units in 5 regions". Transcribed from photos of the
+ * calendar and not yet confirmed by MUFFA; shown on the MUFFA project page in
+ * full at ADAF's request (2026-12-11). Ask MUFFA to check every number and
+ * address. Positions are neighbourhood centres, not exact addresses.
  */
-export const MUFFA_NETWORK_UNVERIFIED: MuffaBranch[] = [
+export const MUFFA_AGENCIES: MuffaBranch[] = [
   // Yaoundé Nkomkana
   {
     name: "Coop-CA MUFFA Yaoundé Nkomkana",
@@ -93,6 +96,7 @@ export const MUFFA_NETWORK_UNVERIFIED: MuffaBranch[] = [
     address: "Nkomkana, face station Total",
     phones: ["+237 699 50 57 19"],
     email: "muffa_nkomkana@yahoo.fr",
+    position: [3.84301, 11.45902],
   },
   {
     name: "Guichet d'Emana",
@@ -101,6 +105,7 @@ export const MUFFA_NETWORK_UNVERIFIED: MuffaBranch[] = [
     address: "Après Tradex Emana",
     phones: ["+237 680 19 43 76", "+237 658 49 69 13"],
     email: "muffaemana@yahoo.com",
+    position: [3.93283, 11.52233],
   },
   {
     name: "Guichet de Mokolo",
@@ -109,6 +114,7 @@ export const MUFFA_NETWORK_UNVERIFIED: MuffaBranch[] = [
     address: "Descente Mokolo Elobi (Dubaï Market)",
     phones: ["+237 658 03 54 51", "+237 699 50 57 19"],
     email: "muffamokolo@gmail.com",
+    position: [3.87469, 11.50019],
   },
   {
     name: "Angounda Finance Coop-CA",
@@ -117,6 +123,7 @@ export const MUFFA_NETWORK_UNVERIFIED: MuffaBranch[] = [
     address: "Après l'entrée du Lycée de Nkoabang",
     phones: ["+237 656 05 55 35", "+237 695 74 06 95"],
     email: "muffaangoundafinance@gmail.com",
+    position: [3.66257, 11.42163],
   },
   // Yaoundé Biyem-Assi
   {
@@ -126,6 +133,7 @@ export const MUFFA_NETWORK_UNVERIFIED: MuffaBranch[] = [
     address: "À côté de Camtel",
     phones: ["+237 699 73 48 50", "+237 675 85 99 10"],
     email: "biyemassi@yahoo.com",
+    position: [3.84047, 11.48648],
   },
   {
     name: "Guichet Emombo",
@@ -134,6 +142,7 @@ export const MUFFA_NETWORK_UNVERIFIED: MuffaBranch[] = [
     address: "Nouvelle route Mimboman Madison",
     phones: ["+237 670 89 93 21", "+237 691 74 39 95"],
     email: "muffaemombo@yahoo.fr",
+    position: [3.86299, 11.55924],
   },
   {
     name: "Guichet Ahala",
@@ -142,6 +151,7 @@ export const MUFFA_NETWORK_UNVERIFIED: MuffaBranch[] = [
     address: "Rond-point Ahala, face Tradex",
     phones: ["+237 671 19 05 10"],
     email: "muffaahala@gmail.com",
+    position: [3.80365, 11.50097],
   },
   // Douala
   {
@@ -151,6 +161,7 @@ export const MUFFA_NETWORK_UNVERIFIED: MuffaBranch[] = [
     address: "Bali, à côté de la station MRS",
     phones: ["+237 699 13 44 41", "+237 672 42 72 15"],
     email: "muffadouala@yahoo.fr",
+    position: [4.03999, 9.69305],
   },
   // The calendar also prints "+237 697 1 57 65": only 8 digits (Cameroonian
   // numbers have 9), a misprint. Left out until MUFFA gives the right number.
@@ -161,6 +172,7 @@ export const MUFFA_NETWORK_UNVERIFIED: MuffaBranch[] = [
     address: "Maetur Bonamoussadi, face Quiffeurou",
     phones: ["+237 691 74 39 28"],
     email: "muffabonamoussadi@yahoo.fr",
+    position: [4.09435, 9.73937],
   },
   {
     name: "Guichet Yassa",
@@ -169,6 +181,7 @@ export const MUFFA_NETWORK_UNVERIFIED: MuffaBranch[] = [
     address: "Marché Yassa (rue Yactika)",
     phones: ["+237 697 57 33 26", "+237 699 13 44 41", "+237 691 74 39 28"],
     email: "muffayassa@gmail.com",
+    position: [3.99133, 9.81038],
   },
   {
     name: "Guichet Bonabéri",
@@ -177,6 +190,7 @@ export const MUFFA_NETWORK_UNVERIFIED: MuffaBranch[] = [
     address: "Ancienne route, face Tropicana",
     phones: ["+237 691 74 39 28"],
     email: "muffabonaberie@yahoo.fr",
+    position: [4.08221, 9.66497],
   },
   // West, South-West, South
   {
@@ -186,6 +200,7 @@ export const MUFFA_NETWORK_UNVERIFIED: MuffaBranch[] = [
     address: "Marché A, face station Total, rond-point BIAO",
     phones: ["+237 233 44 44 57", "+237 699 50 56 77"],
     email: "muffabafoussam@yahoo.fr",
+    position: [5.47897, 10.41713],
   },
   {
     name: "Guichet Kamkop",
@@ -194,6 +209,7 @@ export const MUFFA_NETWORK_UNVERIFIED: MuffaBranch[] = [
     address: "Face Total Kamkop",
     phones: ["+237 699 74 83 43", "+237 675 72 72 38"],
     email: "muffakamkop@yahoo.com",
+    position: [5.50962, 10.37939],
   },
   {
     name: "MUFFA Buea",
@@ -202,6 +218,7 @@ export const MUFFA_NETWORK_UNVERIFIED: MuffaBranch[] = [
     address: "Mile 17, face Car Wash",
     phones: ["+237 673 16 30 00", "+237 698 08 60 79"],
     email: "muffabuea@yahoo.com",
+    position: [4.15024, 9.30012],
   },
   {
     name: "MUFFA MC² Kyé-Ossi",
@@ -210,5 +227,6 @@ export const MUFFA_NETWORK_UNVERIFIED: MuffaBranch[] = [
     address: "Entrée Direction des Douanes",
     phones: ["+237 696 91 96 18", "+237 679 99 16 28", "+237 677 51 95 22"],
     email: "kyeossimc2@yahoo.com",
+    position: [2.18533, 11.33734],
   },
 ]
