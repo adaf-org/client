@@ -50,7 +50,7 @@ export function WhyChooseUs({ why }: Readonly<WhyChooseUsProps>) {
               >
                 <span
                   aria-hidden="true"
-                  className="block text-6xl leading-none font-bold tracking-[-0.04em] text-white/35 tabular-nums md:text-8xl"
+                  className="block text-6xl leading-none font-bold tracking-[-0.04em] text-white/60 tabular-nums md:text-8xl"
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>
