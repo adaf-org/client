@@ -24,9 +24,11 @@ export function HeaderNav({ items, label, layout = "bar", className, onNavigate 
 
   return (
     <nav aria-label={label} className={className}>
-      <ul className={cn(layout === "bar" ? "flex items-center gap-7" : "flex flex-col gap-1")}>
+      <ul className={cn(layout === "bar" ? "flex items-center gap-5 xl:gap-7" : "flex flex-col gap-1")}>
         {items.map((item) => {
-          const current = pathname === item.href || pathname.startsWith(`${item.href}/`)
+          // Home ("/fr") prefixes every page, so it only counts as current on an exact match.
+          const current =
+            pathname === item.href || (item.key !== "home" && pathname.startsWith(`${item.href}/`))
           return (
             <li key={item.key}>
               <Link

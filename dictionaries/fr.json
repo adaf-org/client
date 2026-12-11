@@ -28,6 +28,7 @@
     "donate": "Faire un don"
   },
   "menu": {
+    "home": "Accueil",
     "about": "À propos",
     "projects": "Nos Projets",
     "impact": "Notre Impact",
@@ -132,6 +133,8 @@
     "units_none": "aucune unité MUFFA",
     "units_one": "{count} unité MUFFA",
     "units_other": "{count} unités MUFFA",
+    "figures_title": "Nos réseaux en chiffres",
+    "figures_intro": "Les chiffres clés de chaque réseau, à la date indiquée.",
     "see_project": "Voir le projet {name}"
   },
   "projects": {
