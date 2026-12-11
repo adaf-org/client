@@ -138,18 +138,18 @@ export function Partners({ partnersData, dict, locale }: Readonly<PartnersProps>
           title={typeset(brand.title)}
           intro={typeset(brand.description)}
         >
-          <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line lg:grid-cols-3">
+          <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-3 lg:grid-cols-6">
             {brand.brands.map((partner) => (
               <li
                 key={partner.name}
-                className="flex flex-col items-center justify-between gap-5 bg-white px-5 py-10 text-center md:py-12"
+                className="flex flex-col items-center justify-between gap-3 bg-white px-3 py-6 text-center"
               >
-                <div className="relative h-20 w-full max-w-[13rem] md:h-24">
+                <div className="relative h-14 w-full max-w-[9rem]">
                   {partner.logo?.url && (
-                    <Image src={partner.logo.url} alt="" fill sizes="208px" className="object-contain" />
+                    <Image src={partner.logo.url} alt="" fill sizes="144px" className="object-contain" />
                   )}
                 </div>
-                <p className="text-base font-semibold text-ink">{partner.name}</p>
+                <p className="text-sm font-semibold text-ink">{partner.name}</p>
               </li>
             ))}
           </ul>
