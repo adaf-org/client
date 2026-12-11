@@ -6,6 +6,7 @@ import { href } from "@/lib/routes"
 import { typeset } from "@/lib/typography"
 import type { BlogData } from "@/types"
 import { BlogGrid } from "./BlogGrid"
+import { MagazineFeature } from "./MagazineFeature"
 
 interface BlogProps {
   blogData: BlogData
@@ -23,7 +24,12 @@ export function Blog({ blogData, locale, dict }: Readonly<BlogProps>) {
         breadcrumbs={[{ label: dict.navigation.home, href: href(locale, "home") }, { label: dict.navigation.news }]}
       />
       <Container className="py-14 md:py-20">
-        <BlogGrid posts={blogData.posts ?? []} locale={locale} labels={dict.news} />
+        {/* No articles yet: present the magazine instead of an empty list. */}
+        {blogData.posts?.length ? (
+          <BlogGrid posts={blogData.posts} locale={locale} labels={dict.news} />
+        ) : (
+          <MagazineFeature locale={locale} labels={dict.news} />
+        )}
       </Container>
     </>
   )

@@ -140,7 +140,13 @@
     "back_to_news": "Toutes les actualités",
     "reading_time": "{n} min de lecture",
     "related": "À lire aussi",
-    "by": "Par {name}"
+    "by": "Par {name}",
+    "magazine_label": "Notre magazine",
+    "magazine_topics": "Microfinance · Micro-entreprise · Développement",
+    "magazine_body": "L'ADAF publie le magazine « Le Défi du Pauvre », consacré à la microfinance, à la micro-entreprise et au développement.",
+    "magazine_issues": "Les anciens numéros seront bientôt disponibles en téléchargement sur cette page.",
+    "magazine_contact": "Nous contacter",
+    "news_soon": "Les actualités de l'ADAF seront également publiées ici prochainement."
   },
   "contact": {
     "meta_title": "Contact – ADAF",
