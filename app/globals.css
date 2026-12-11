@@ -213,3 +213,33 @@
 .no-visible-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Branded scrollbar for long in-page lists (e.g. the MUFFA agencies):
+   a thin red thumb running on a hairline track, wider on hover. */
+.scrollbar-brand {
+  scrollbar-gutter: stable;
+}
+@supports not selector(::-webkit-scrollbar) {
+  .scrollbar-brand {
+    scrollbar-width: thin;
+    scrollbar-color: var(--brand) transparent;
+  }
+}
+.scrollbar-brand::-webkit-scrollbar {
+  width: 14px;
+}
+.scrollbar-brand::-webkit-scrollbar-track {
+  background: linear-gradient(to right, transparent 6px, var(--line) 6px, var(--line) 8px, transparent 8px);
+  margin-block: 4px;
+}
+.scrollbar-brand::-webkit-scrollbar-thumb {
+  background-color: var(--brand);
+  background-clip: padding-box;
+  border: 4px solid transparent;
+  border-radius: 999px;
+}
+.scrollbar-brand::-webkit-scrollbar-thumb:hover,
+.scrollbar-brand::-webkit-scrollbar-thumb:active {
+  background-color: var(--brand-deep);
+  border-width: 3px;
+}

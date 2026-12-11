@@ -99,7 +99,7 @@ export function AgencyMap({ agencies, labels }: Readonly<{ agencies: MapAgency[]
           <LeafletMap agencies={agencies} focus={focus} selected={selected} onSelect={setSelected} labels={mapLabels} />
         </div>
 
-        <ul className="space-y-3 md:col-span-5 md:max-h-[34rem] md:overflow-y-auto md:pr-2">
+        <ul className="space-y-3 md:col-span-5 scrollbar-brand md:max-h-[34rem] md:overflow-y-auto md:pr-3">
           {visible.map(({ agency, index }) => (
             <li
               key={agency.email + agency.name}
