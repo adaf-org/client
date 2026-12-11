@@ -94,6 +94,10 @@ export interface Field {
   image: HomeImageSlot
   title: Text
   text: Text
+  /** More photos for the live tile, after the slot photo (public/images). */
+  morePhotos: string[]
+  /** Short lines the live text tile cycles through (ADAF deck, slides 9–15). */
+  facts: Record<Locale, string[]>
 }
 
 export const FIELDS: Field[] = [
@@ -105,6 +109,23 @@ export const FIELDS: Field[] = [
       fr: "Création et accompagnement des microbanques MC² et des MUFFA : formation, assistance comptable et informatique, contrôle, audit et recherche de partenaires.",
       en: "Setting up and supporting MC² microbanks and MUFFA: training, accounting and IT support, control, audit and finding partners.",
     },
+    morePhotos: [
+      "/images/projects/muffa-2.jpg",
+      "/images/projects/muffa-4.jpg",
+      "/images/projects/mitfund-2.jpg",
+    ],
+    facts: {
+      fr: [
+        "125 microbanques MC² dans les 10 régions (fin 2019)",
+        "15 unités MUFFA dans 5 régions",
+        "Formation, audit, contrôle et assistance comptable",
+      ],
+      en: [
+        "125 MC² microbanks in all 10 regions (end of 2019)",
+        "15 MUFFA units in 5 regions",
+        "Training, audit, control and accounting support",
+      ],
+    },
   },
   {
     id: "agriculture",
@@ -113,6 +134,23 @@ export const FIELDS: Field[] = [
     text: {
       fr: "Organisation des producteurs en coopératives, assistance technique aux projets agricoles et appui à la recherche agricole.",
       en: "Organising farmers into cooperatives, technical support for farming projects and backing for agricultural research.",
+    },
+    morePhotos: [
+      "/images/about/why-1.jpg",
+      "/images/projects/mc2-3.jpg",
+      "/images/projects/mc2-4.jpg",
+    ],
+    facts: {
+      fr: [
+        "Plus d'une dizaine de coopératives de producteurs",
+        "Crédit de groupe, intrants et vente des récoltes",
+        "Appui à la recherche agricole",
+      ],
+      en: [
+        "More than ten producer cooperatives",
+        "Group credit, farm inputs and selling the harvest",
+        "Backing for agricultural research",
+      ],
     },
   },
   {
@@ -123,6 +161,22 @@ export const FIELDS: Field[] = [
       fr: "Formation et recherche en ingénierie, management et développement avec le PKFokam Institute of Excellence, et formation des jeunes aux métiers du bois et aux techniques.",
       en: "Training and research in engineering, management and development with the PKFokam Institute of Excellence, and training young people in woodwork and technical trades.",
     },
+    morePhotos: [
+      "/images/about/why-2.jpg",
+      "/images/projects/mitfund-3.jpg",
+    ],
+    facts: {
+      fr: [
+        "PKFokam Institute of Excellence",
+        "Ingénierie, management et développement",
+        "Métiers du bois et techniques",
+      ],
+      en: [
+        "PKFokam Institute of Excellence",
+        "Engineering, management and development",
+        "Woodwork and technical trades",
+      ],
+    },
   },
   {
     id: "social",
@@ -132,6 +186,22 @@ export const FIELDS: Field[] = [
       fr: "Actions sociales en éducation et culture : équipement d'écoles en tables-bancs, foyers communautaires, promotion des activités féminines.",
       en: "Social work in education and culture: desks and benches for schools, community centres and support for women's activities.",
     },
+    morePhotos: [
+      "/images/about/why-3.jpg",
+      "/images/about/why-4.jpg",
+    ],
+    facts: {
+      fr: [
+        "Tables-bancs pour les écoles de Njombe, Fongo-Tongo et Foto",
+        "Pavillons d'hôpital à Baham et Bafoussam",
+        "Plus de 40 immeubles sièges de MC² construits",
+      ],
+      en: [
+        "Desks and benches for schools in Njombe, Fongo-Tongo and Foto",
+        "Hospital wards in Baham and Bafoussam",
+        "Over 40 MC² head office buildings built",
+      ],
+    },
   },
   {
     id: "research",
@@ -140,6 +210,22 @@ export const FIELDS: Field[] = [
     text: {
       fr: "Études sur la microfinance, la micro-assurance et le développement ; études de faisabilité et d'impact, plans d'affaires et conception de produits financiers.",
       en: "Studies on microfinance, micro-insurance and development; feasibility and impact studies, business plans and financial product design.",
+    },
+    morePhotos: [
+      "/images/about/why-5.jpg",
+      "/images/projects/mc2-2.jpg",
+    ],
+    facts: {
+      fr: [
+        "Microfinance, micro-assurance et développement",
+        "Études de faisabilité et d'impact",
+        "Plans d'affaires et produits financiers",
+      ],
+      en: [
+        "Microfinance, micro-insurance and development",
+        "Feasibility and impact studies",
+        "Business plans and financial products",
+      ],
     },
   },
 ]

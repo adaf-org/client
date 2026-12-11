@@ -58,6 +58,7 @@ export function Home({ homeData, dict, locale }: Readonly<HomeProps>) {
         intro={labels.fields_intro}
         projectsTitle={labels.fields_projects_title}
         projectsBody={labels.fields_projects_body}
+        tileLabels={{ pause: labels.tiles_pause, play: labels.tiles_play }}
         images={fieldImages}
       />
       <FlagshipSection
