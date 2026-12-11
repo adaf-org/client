@@ -1,4 +1,5 @@
 import { REGIONS, type RegionCode } from "@/lib/cameroon-regions"
+import type { Locale } from "@/lib/i18n"
 import { MUFFA_AGENCIES } from "@/lib/muffa"
 import { projectBySlug, type Project } from "@/lib/projects"
 
@@ -13,6 +14,59 @@ import { projectBySlug, type Project } from "@/lib/projects"
 export const IMPACT_PROJECTS: Project[] = ["muffa", "mc2", "mitfund"]
   .map((slug) => projectBySlug(slug))
   .filter((project): project is Project => Boolean(project))
+
+/** Date the headline figures refer to, per programme (deck); none is given for MITFUND. */
+export const IMPACT_DATES: Partial<Record<string, Record<Locale, string>>> = {
+  muffa: { fr: "Au 31 décembre 2025", en: "At 31 December 2025" },
+  mc2: { fr: "Fin 2019", en: "End of 2019" },
+}
+
+export interface ImpactPhoto {
+  src: string
+  alt: Record<Locale, string>
+  /** Kept for the record (Unsplash licence, no credit required); not shown on the site. */
+  sourceUrl: string
+}
+
+const UNSPLASH = "https://unsplash.com/photos/"
+
+/** Page header photo. */
+export const IMPACT_HEADER_PHOTO: ImpactPhoto = {
+  src: "/images/impact/header.jpg",
+  alt: {
+    fr: "Un groupe de femmes en pagnes colorés, réunies devant un abri au toit de tôle",
+    en: "A group of women in colourful wrappers, gathered in front of a tin-roofed shelter",
+  },
+  sourceUrl: `${UNSPLASH}SPS796v4KmM`,
+}
+
+/** One photo per programme row, none shown elsewhere on the site. */
+export const IMPACT_PHOTOS: Partial<Record<string, ImpactPhoto>> = {
+  muffa: {
+    src: "/images/impact/muffa.jpg",
+    alt: {
+      fr: "Des femmes assises côte à côte sur un banc, de dos, pendant une réunion en plein air",
+      en: "Women sitting side by side on a bench, seen from behind, at an outdoor meeting",
+    },
+    sourceUrl: `${UNSPLASH}STAQR34QLeI`,
+  },
+  mc2: {
+    src: "/images/impact/mc2.jpg",
+    alt: {
+      fr: "Une agricultrice souriante récolte des feuilles de légumes dans son champ",
+      en: "A smiling farmer harvests leafy vegetables in her field",
+    },
+    sourceUrl: `${UNSPLASH}HzdCcbUDCbo`,
+  },
+  mitfund: {
+    src: "/images/impact/mitfund.jpg",
+    alt: {
+      fr: "Une commerçante range des pièces de pagne sur son étal",
+      en: "A trader arranges lengths of wax-print fabric on her stall",
+    },
+    sourceUrl: `${UNSPLASH}tvTFMDwH-cQ`,
+  },
+}
 
 /** Region of each city that has a MUFFA unit. */
 const CITY_REGION: Record<string, RegionCode> = {

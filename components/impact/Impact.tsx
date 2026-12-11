@@ -1,10 +1,12 @@
+import Image from "next/image"
 import Link from "next/link"
-import { FigureGrid } from "@/components/ds/FigureGrid"
+import { CountUp } from "@/components/ds/CountUp"
 import { PageHeader } from "@/components/ds/PageHeader"
 import { Section } from "@/components/ds/Section"
 import { REGIONS } from "@/lib/cameroon-regions"
 import type { Dictionary } from "@/lib/dictionaries"
-import { IMPACT_PROJECTS, regionPresence } from "@/lib/impact"
+import { figureSuffix } from "@/lib/home-content"
+import { IMPACT_DATES, IMPACT_HEADER_PHOTO, IMPACT_PHOTOS, IMPACT_PROJECTS, regionPresence } from "@/lib/impact"
 import type { Locale } from "@/lib/i18n"
 import { href } from "@/lib/routes"
 import { typeset } from "@/lib/typography"
@@ -37,6 +39,7 @@ export function Impact({ dict, locale }: Readonly<ImpactProps>) {
       <PageHeader
         title={labels.title}
         intro={typeset(labels.intro)}
+        image={{ url: IMPACT_HEADER_PHOTO.src, alt: IMPACT_HEADER_PHOTO.alt[locale] }}
         breadcrumbsLabel={dict.a11y.breadcrumb}
         breadcrumbs={[{ label: dict.navigation.home, href: href(locale, "home") }, { label: dict.navigation.impact }]}
       />
@@ -105,26 +108,79 @@ export function Impact({ dict, locale }: Readonly<ImpactProps>) {
         </div>
       </Section>
 
-      {IMPACT_PROJECTS.map((project, index) => (
-        <Section
-          key={project.slug}
-          id={project.slug}
-          tone={index % 2 === 0 ? "white" : "mist"}
-          title={project.name}
-          intro={project.fullName[locale]}
-          aside={
-            <Link
-              href={href(locale, "projects", project.slug)}
-              className="font-semibold text-heart-ink underline underline-offset-4 hover:no-underline"
-            >
-              {labels.see_project.replace("{name}", project.name)}
-            </Link>
-          }
-        >
-          <FigureGrid figures={project.figures} locale={locale} />
-          <p className="mt-10 text-sm text-muted-ink">{typeset(project.figuresSource[locale])}</p>
-        </Section>
-      ))}
+      <Section id="figures" title={labels.figures_title} intro={typeset(labels.figures_intro)}>
+        <div className="border-t-2 border-ink">
+          {IMPACT_PROJECTS.map((project) => {
+            const asOf = IMPACT_DATES[project.slug]?.[locale]
+            const photo = IMPACT_PHOTOS[project.slug]
+            return (
+              <article
+                key={project.slug}
+                id={project.slug}
+                aria-labelledby={`${project.slug}-title`}
+                className="grid scroll-mt-28 gap-8 border-b border-line py-10 lg:grid-cols-12 lg:gap-12 lg:py-12"
+              >
+                {photo && (
+                  <div className="relative aspect-[16/9] overflow-hidden rounded-lg bg-line sm:aspect-[2/1] lg:col-span-4 lg:aspect-[4/3]">
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt[locale]}
+                      fill
+                      sizes="(min-width: 1024px) 380px, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                )}
+
+                <div className={photo ? "lg:col-span-8" : "lg:col-span-12"}>
+                  <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                    <div>
+                      <h3 id={`${project.slug}-title`} className="text-3xl md:text-4xl">
+                        {project.name}
+                      </h3>
+                      <p className="mt-1 text-muted-ink">{project.fullName[locale]}</p>
+                      {asOf && (
+                        <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-brand-deep">
+                          <span aria-hidden="true" className="size-2 rotate-45 bg-heart" />
+                          {asOf}
+                        </p>
+                      )}
+                    </div>
+                    <Link
+                      href={href(locale, "projects", project.slug)}
+                      className="shrink-0 font-semibold text-heart-ink underline underline-offset-4 hover:no-underline sm:mt-2"
+                    >
+                      {labels.see_project.replace("{name}", project.name)}
+                    </Link>
+                  </header>
+
+                  <dl className="mt-8 grid gap-5 sm:grid-cols-3 sm:gap-8">
+                    {project.figures.map((figure) => (
+                      <div
+                        key={figure.label.en}
+                        className="flex items-baseline gap-4 sm:flex-col sm:gap-0 sm:border-l-2 sm:border-heart sm:pl-5"
+                      >
+                        <dt className="order-2 text-base sm:mt-3">{figure.label[locale]}</dt>
+                        <dd className="order-1 min-w-32 shrink-0 text-3xl leading-none font-bold tracking-[-0.02em] text-brand tabular-nums sm:min-w-0 md:text-5xl">
+                          <CountUp
+                            value={figure.value}
+                            locale={locale}
+                            decimals={figure.decimals}
+                            suffix={figureSuffix(figure, locale)}
+                            plain={figure.isYear}
+                            still
+                          />
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p className="mt-8 text-sm text-muted-ink">{typeset(project.figuresSource[locale])}</p>
+                </div>
+              </article>
+            )
+          })}
+        </div>
+      </Section>
     </>
   )
 }
