@@ -21,9 +21,9 @@ export const CTA_PHOTOS: Record<RouteKey, CtaPhoto> = {
     sourceUrl: `${MAGNIFIC}medium-shot-farmers-nature_19673430.htm`,
   },
   about: {
-    src: "/images/home/hero-3.jpg",
-    author: "Magnific",
-    sourceUrl: `${MAGNIFIC}countryside-people-pushing-wheelbarrow_11290705.htm`,
+    src: "/images/cta/about.jpg",
+    author: "Unsplash",
+    sourceUrl: "https://unsplash.com/photos/m0DUL38R49Y",
   },
   projects: {
     src: "/images/cta/projects.jpg",
@@ -31,9 +31,9 @@ export const CTA_PHOTOS: Record<RouteKey, CtaPhoto> = {
     sourceUrl: "https://unsplash.com/photos/DTUFoTIhzgU",
   },
   partners: {
-    src: "/images/home/field-microfinance.jpg",
-    author: "Magnific",
-    sourceUrl: `${MAGNIFIC}medium-shot-women-market_11241140.htm`,
+    src: "/images/cta/partners.jpg",
+    author: "Unsplash",
+    sourceUrl: "https://unsplash.com/photos/I49bIyEHaIs",
   },
   news: {
     src: "/images/home/insight-1.jpg",
