@@ -1,8 +1,9 @@
 import Image from "next/image"
 import { FounderSection } from "./FounderSection"
-import { WhyChooseUs } from "./WhyChooseUs"
+import { Governance } from "./Governance"
+import { Identity } from "./Identity"
+import { Milestones } from "./Milestones"
 import { PageHeader } from "@/components/ds/PageHeader"
-import { PeopleGrid } from "@/components/ds/PeopleGrid"
 import { Section } from "@/components/ds/Section"
 import { StatList } from "@/components/ds/StatList"
 import type { Dictionary } from "@/lib/dictionaries"
@@ -33,7 +34,9 @@ function splitLead(text: string | null | undefined): { lead: string; rest: strin
 }
 
 export function About({ aboutData, dict, locale }: Readonly<AboutProps>) {
-  const { hero, commitment_statistics: figures, mission, vision, leadership_team: team, why_choose_us: why } = aboutData
+  // The CMS team (stock photos) and "why choose us" (template text) stay hidden until ADAF sends real content.
+  const { hero, commitment_statistics: figures, mission, vision } = aboutData
+  const labels = dict.about
   const missions = splitMissions(mission?.description)
   const visionText = splitLead(vision?.description)
 
@@ -46,6 +49,8 @@ export function About({ aboutData, dict, locale }: Readonly<AboutProps>) {
         breadcrumbsLabel={dict.a11y.breadcrumb}
         breadcrumbs={[{ label: dict.navigation.home, href: href(locale, "home") }, { label: dict.navigation.about }]}
       />
+
+      <Identity locale={locale} title={labels.identity_title} />
 
       {mission && (
         <Section id="mission">
@@ -112,6 +117,8 @@ export function About({ aboutData, dict, locale }: Readonly<AboutProps>) {
         </Section>
       )}
 
+      <Milestones locale={locale} title={labels.history_title} intro={labels.history_intro} />
+
       {figures?.statistics?.length > 0 && (
         <Section id="figures" tone="mist" title={typeset(figures.title)} intro={typeset(figures.description)}>
           <StatList stats={figures.statistics} />
@@ -120,27 +127,13 @@ export function About({ aboutData, dict, locale }: Readonly<AboutProps>) {
 
       <FounderSection dict={dict} locale={locale} />
 
-      {team?.members?.length > 0 && (
-        <Section id="team" tone="mist" title={typeset(team.title)} intro={typeset(team.description)}>
-          <PeopleGrid
-            people={team.members.map((m) => ({
-              name: m.name,
-              role: m.position,
-              photo: m.image,
-              profileUrl: m.social_network,
-            }))}
-            profileLabel={(name) => dict.about.profile_of.replace("{name}", name)}
-          />
-        </Section>
-      )}
-
-      {why?.benefits?.length > 0 && <WhyChooseUs why={why} />}
+      <Governance locale={locale} title={labels.governance_title} intro={labels.governance_intro} />
 
       {/* Kept visible while empty, at ADAF's request: the PDF will go here once published. */}
-      <Section id="activity-report" title={dict.about.report_title}>
+      <Section id="activity-report" title={labels.report_title}>
         <div className="rounded-lg border border-dashed border-muted-ink/40 bg-mist px-6 py-12 text-center">
           <span aria-hidden="true" className="mx-auto mb-5 block size-3 rotate-45 bg-heart" />
-          <p className="mx-auto max-w-md text-lg text-muted-ink">{dict.about.report_pending}</p>
+          <p className="mx-auto max-w-md text-lg text-muted-ink">{labels.report_pending}</p>
         </div>
       </Section>
     </>

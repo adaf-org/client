@@ -88,6 +88,11 @@
     "muffa_motto_label": "MUFFA's motto"
   },
   "about": {
+    "identity_title": "ADAF at a glance",
+    "history_title": "Milestones",
+    "history_intro": "From the first MC² to the MUFFA network: ADAF's key dates.",
+    "governance_title": "How ADAF is run",
+    "governance_intro": "Four bodies run ADAF.",
     "profile_of": "LinkedIn profile of {name}",
     "missions_title": "Our missions",
     "report_title": "Activity report",

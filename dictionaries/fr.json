@@ -88,6 +88,11 @@
     "muffa_motto_label": "Devise des MUFFA"
   },
   "about": {
+    "identity_title": "L'ADAF en bref",
+    "history_title": "Repères",
+    "history_intro": "De la première MC² au réseau MUFFA : les grandes dates de l'ADAF.",
+    "governance_title": "Nos organes de gestion",
+    "governance_intro": "Quatre organes assurent la gestion de l'ADAF.",
     "profile_of": "Profil LinkedIn de {name}",
     "missions_title": "Nos missions",
     "report_title": "Rapport d'activité",
