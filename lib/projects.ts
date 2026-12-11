@@ -84,8 +84,16 @@ export const PROJECTS: Project[] = [
       en: "ADAF provides the network with technical assistance: training, accounting and IT support, control, audit, drafting procedures and finding partners, with the sponsorship of Afriland First Bank. Since 2019, promoting and developing MUFFA has been at the heart of its work.",
     },
     partners: ["WINC (Women Investment Club)", "Afriland First Bank"],
-    figures: FLAGSHIP.figures,
-    figuresSource: { fr: "Source : ADAF, fin 2025.", en: "Source: ADAF, end of 2025." },
+    // Every MUFFA figure in ADAF's deck (slides 11 and 16): the home page's four, plus deposits and the founding year.
+    figures: [
+      ...FLAGSHIP.figures,
+      { value: 3.7, decimals: 1, suffix: { fr: "\u00a0Md", en: "\u00a0bn" }, label: { fr: "FCFA de dépôts", en: "FCFA in deposits" } },
+      { value: 1998, isYear: true, label: { fr: "création, à Yaoundé", en: "founded, in Yaoundé" } },
+    ],
+    figuresSource: {
+      fr: "Source : ADAF, au 31 décembre 2025. Les 15 unités s'ajoutent à un organe faîtier, MUFFA-Cameroun.",
+      en: "Source: ADAF, at 31 December 2025. The 15 units come in addition to an umbrella body, MUFFA-Cameroun.",
+    },
     photos: [
       {
         src: "/images/projects/muffa-1.jpg",
@@ -142,18 +150,33 @@ export const PROJECTS: Project[] = [
       en: "ADAF gave the MC² technical assistance, with the sponsorship of Afriland First Bank: training, accounting and IT support, control, audit and drafting procedures. It stopped following them in 2019, after a COBAC directive, to focus on the MUFFA network.",
     },
     partners: ["Afriland First Bank"],
+    // Every MC² figure in ADAF's deck (slides 11, 13, 14 and 15). Network figures stop at end 2019.
     figures: [
-      { value: 125, label: { fr: "microbanques opérationnelles", en: "microbanks operating" } },
-      { value: 2.9, decimals: 1, suffix: " M", label: { fr: "personnes touchées", en: "people reached" } },
-      { value: 260855, label: { fr: "membres", en: "members" } },
       {
-        value: 51.65,
-        decimals: 2,
-        suffix: { fr: " Md", en: " bn" },
-        label: { fr: "FCFA de dépôts", en: "FCFA in deposits" },
+        value: 125,
+        label: { fr: "microbanques opérationnelles, dont 8 MUFFA", en: "microbanks operating, 8 of them MUFFA" },
       },
+      { value: 10, label: { fr: "régions du Cameroun couvertes", en: "regions of Cameroon covered" } },
+      { value: 2.9, decimals: 1, suffix: "\u00a0M", label: { fr: "personnes touchées", en: "people reached" } },
+      { value: 260855, label: { fr: "membres recensés", en: "members on record" } },
+      { value: 36067, label: { fr: "groupes", en: "groups" } },
+      { value: 228523, label: { fr: "comptes d'épargne", en: "savings accounts" } },
+      { value: 51.65, decimals: 2, suffix: { fr: "\u00a0Md", en: "\u00a0bn" }, label: { fr: "FCFA de dépôts des membres", en: "FCFA in members' deposits" } },
+      {
+        value: 252.98,
+        decimals: 2,
+        suffix: { fr: "\u00a0Md", en: "\u00a0bn" },
+        label: { fr: "FCFA de crédits octroyés (cumul)", en: "FCFA in loans granted (cumulative)" },
+      },
+      { value: 21.02, decimals: 2, suffix: { fr: "\u00a0Md", en: "\u00a0bn" }, label: { fr: "FCFA d'encours de crédits", en: "FCFA in outstanding loans" } },
+      { value: 1992, isYear: true, label: { fr: "ouverture de la première MC²", en: "first MC² opened" } },
+      { value: 40, suffix: "+", label: { fr: "immeubles sièges de MC² construits", en: "MC² head office buildings built" } },
+      { value: 10, suffix: "+", label: { fr: "coopératives de producteurs créées", en: "producer cooperatives set up" } },
     ],
-    figuresSource: { fr: "Source : ADAF, fin 2019.", en: "Source: ADAF, end of 2019." },
+    figuresSource: {
+      fr: "Source : ADAF. Chiffres du réseau à fin 2019, quand l'ADAF a arrêté le suivi des MC².",
+      en: "Source: ADAF. Network figures at end 2019, when ADAF stopped following the MC².",
+    },
     photos: [
       {
         src: "/images/projects/mc2-1.jpg",
@@ -203,6 +226,7 @@ export const PROJECTS: Project[] = [
         label: { fr: "FCFA de financement", en: "FCFA in financing" },
       },
     ],
+    // ADAF's deck (slide 12) gives these two figures only.
     figuresSource: { fr: "Source : ADAF.", en: "Source: ADAF." },
     photos: [
       {

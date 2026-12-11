@@ -11,6 +11,7 @@ import { MUFFA_AGENCIES } from "@/lib/muffa"
 import { PROJECTS, type Project } from "@/lib/projects"
 import { href } from "@/lib/routes"
 import { typeset } from "@/lib/typography"
+import { cn } from "@/lib/utils"
 import { AgencyMap } from "./AgencyMap"
 import { ProjectLinks } from "./ProjectLinks"
 import { projectWhen } from "./ProjectsIndex"
@@ -19,6 +20,13 @@ interface ProjectDetailProps {
   project: Project
   dict: Dictionary
   locale: Locale
+}
+
+/** Columns for the results grid on wide screens, so rows come out full (2, 3, 4, 6, 9, 12 figures…). */
+function figureColumns(count: number): string {
+  if (count % 4 === 0) return "lg:grid-cols-4"
+  if (count % 3 === 0 || count > 4) return "lg:grid-cols-3"
+  return ""
 }
 
 function Bullets({ items }: Readonly<{ items: string[] }>) {
@@ -102,7 +110,7 @@ export function ProjectDetail({ project, dict, locale }: Readonly<ProjectDetailP
 
       {project.figures.length > 0 && (
         <Section id="results" tone="brand" title={dict.projects.results}>
-          <dl className="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-4">
+          <dl className={cn("grid grid-cols-2 gap-x-8 gap-y-10", figureColumns(project.figures.length))}>
             {project.figures.map((figure) => (
               <div key={figure.label.en} className="flex flex-col border-t border-white/30 pt-5">
                 <dt className="order-2 mt-3 text-base">{figure.label[locale]}</dt>
@@ -112,6 +120,7 @@ export function ProjectDetail({ project, dict, locale }: Readonly<ProjectDetailP
                     locale={locale}
                     decimals={figure.decimals}
                     suffix={figureSuffix(figure, locale)}
+                    plain={figure.isYear}
                     still
                   />
                 </dd>
