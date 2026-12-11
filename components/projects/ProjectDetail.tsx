@@ -1,5 +1,4 @@
 import Image from "next/image"
-import Link from "next/link"
 import { Breadcrumbs } from "@/components/ds/Breadcrumbs"
 import { Container } from "@/components/ds/Container"
 import { CountUp } from "@/components/ds/CountUp"
@@ -13,6 +12,7 @@ import { PROJECTS, type Project } from "@/lib/projects"
 import { href } from "@/lib/routes"
 import { typeset } from "@/lib/typography"
 import { AgencyMap } from "./AgencyMap"
+import { ProjectLinks } from "./ProjectLinks"
 import { projectWhen } from "./ProjectsIndex"
 
 interface ProjectDetailProps {
@@ -185,24 +185,7 @@ export function ProjectDetail({ project, dict, locale }: Readonly<ProjectDetailP
       )}
 
       <Section id="other-projects" tone="mist" title={dict.projects.all_projects}>
-        <ul className="grid gap-6 sm:grid-cols-2">
-          {others.map((other) => (
-            <li key={other.slug}>
-              <Link
-                href={href(locale, "projects", other.slug)}
-                className="group flex items-center gap-5 rounded-lg bg-white p-4 ring-1 ring-line hover:ring-heart-ink"
-              >
-                <span className="relative size-24 shrink-0 overflow-hidden rounded-md">
-                  <Image src={other.photos[0].src} alt="" fill sizes="96px" className="object-cover" />
-                </span>
-                <span>
-                  <span className="block text-2xl font-bold group-hover:underline">{other.name}</span>
-                  <span className="mt-1 block text-base text-muted-ink">{other.fullName[locale]}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <ProjectLinks projects={others} locale={locale} />
       </Section>
     </>
   )

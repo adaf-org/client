@@ -1,6 +1,6 @@
 "use client"
 
-import { useId, useState } from "react"
+import { useId, useMemo, useState } from "react"
 import { ArticleCard } from "@/components/ds/ArticleCard"
 import { EmptyState } from "@/components/ds/EmptyState"
 import { Button } from "@/components/ui/button"
@@ -34,6 +34,11 @@ interface BlogGridProps {
   labels: NewsLabels
 }
 
+function postTime(post: BlogPost): number {
+  const iso = post.published_at ?? post.created_at
+  return iso ? new Date(iso).getTime() : 0
+}
+
 function matches(post: BlogPost, search: string, topic: string): boolean {
   const q = search.trim().toLowerCase()
   const inText =
@@ -51,16 +56,44 @@ export function BlogGrid({ posts, locale, labels }: Readonly<BlogGridProps>) {
   const [topic, setTopic] = useState("")
   const searchId = useId()
   const topics = Array.from(new Set(posts.map((p) => p.tag).filter(Boolean)))
+  // Newest first, whatever order the CMS sends.
+  const sorted = useMemo(() => [...posts].sort((a, b) => postTime(b) - postTime(a)), [posts])
 
-  const { currentPage, totalPages, currentItems, handlePageChange, getPageNumbers, canGoPrevious, canGoNext, filteredCount, totalItems } =
-    usePagination<BlogPost>({
-      items: posts,
-      filterOptions: {
-        searchTerm: search,
-        selectedTag: topic,
-        filterFn: (items, s, t) => items.filter((post) => matches(post, s, t)),
-      },
-    })
+  const {
+    currentPage,
+    totalPages,
+    currentItems,
+    handlePageChange,
+    getPageNumbers,
+    canGoPrevious,
+    canGoNext,
+    filteredCount,
+    totalItems,
+  } = usePagination<BlogPost>({
+    items: sorted,
+    filterOptions: {
+      searchTerm: search,
+      selectedTag: topic,
+      filterFn: (items, s, t) => items.filter((post) => matches(post, s, t)),
+    },
+  })
+
+  // The newest article leads the first page, unless the list is being searched or filtered.
+  const showLead = currentPage === 1 && !search.trim() && !topic && currentItems.length > 1
+  const lead = showLead ? currentItems[0] : undefined
+  const rest = showLead ? currentItems.slice(1) : currentItems
+
+  const cardProps = (post: BlogPost) => {
+    const iso = post.published_at ?? post.created_at
+    return {
+      href: href(toLocale(locale), "news", post.slug),
+      title: post.title,
+      summary: post.description,
+      image: post.post_image,
+      topic: post.tag,
+      date: iso ? { iso, label: formatDate(iso, locale) } : null,
+    }
+  }
 
   const clear = () => {
     setSearch("")
@@ -71,7 +104,11 @@ export function BlogGrid({ posts, locale, labels }: Readonly<BlogGridProps>) {
 
   return (
     <>
-      <div role="search" aria-label={labels.filter_label} className="mb-12 flex flex-col gap-6 border-b border-line pb-8">
+      <div
+        role="search"
+        aria-label={labels.filter_label}
+        className="mb-12 flex flex-col gap-6 border-b border-line pb-8"
+      >
         <div className="max-w-xl">
           <label htmlFor={searchId} className="mb-2 block font-semibold">
             {labels.search_label}
@@ -112,23 +149,24 @@ export function BlogGrid({ posts, locale, labels }: Readonly<BlogGridProps>) {
       </div>
 
       {currentItems.length > 0 ? (
-        <ul className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-          {currentItems.map((post) => {
-            const iso = post.published_at ?? post.created_at
-            return (
-              <li key={post.slug}>
-                <ArticleCard
-                  href={href(toLocale(locale), "news", post.slug)}
-                  title={post.title}
-                  summary={post.description}
-                  image={post.post_image}
-                  topic={post.tag}
-                  date={iso ? { iso, label: formatDate(iso, locale) } : null}
-                />
-              </li>
-            )
-          })}
-        </ul>
+        <>
+          {lead && (
+            <div className="mb-16 border-b border-line pb-16">
+              <ArticleCard {...cardProps(lead)} featured />
+            </div>
+          )}
+          {rest.length > 0 && (
+            <ul className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+              {rest.map((post) => {
+                return (
+                  <li key={post.slug}>
+                    <ArticleCard {...cardProps(post)} />
+                  </li>
+                )
+              })}
+            </ul>
+          )}
+        </>
       ) : (
         <EmptyState title={labels.no_results_title} message={labels.no_results_body}>
           <Button variant="outline" onClick={clear}>

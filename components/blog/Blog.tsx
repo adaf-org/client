@@ -1,9 +1,14 @@
+import Link from "next/link"
 import { Container } from "@/components/ds/Container"
 import { PageHeader } from "@/components/ds/PageHeader"
+import { Section } from "@/components/ds/Section"
+import { ProjectLinks } from "@/components/projects/ProjectLinks"
 import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
+import { PROJECTS } from "@/lib/projects"
 import { href } from "@/lib/routes"
 import { typeset } from "@/lib/typography"
+import { cn } from "@/lib/utils"
 import type { BlogData } from "@/types"
 import { BlogGrid } from "./BlogGrid"
 import { MagazineFeature } from "./MagazineFeature"
@@ -15,6 +20,8 @@ interface BlogProps {
 }
 
 export function Blog({ blogData, locale, dict }: Readonly<BlogProps>) {
+  const hasPosts = Boolean(blogData.posts?.length)
+
   return (
     <>
       <PageHeader
@@ -23,14 +30,38 @@ export function Blog({ blogData, locale, dict }: Readonly<BlogProps>) {
         breadcrumbsLabel={dict.a11y.breadcrumb}
         breadcrumbs={[{ label: dict.navigation.home, href: href(locale, "home") }, { label: dict.navigation.news }]}
       />
-      <Container className="py-14 md:py-20">
-        {/* No articles yet: present the magazine instead of an empty list. */}
-        {blogData.posts?.length ? (
+
+      {hasPosts && (
+        <Section title={dict.navigation.news} hideTitle>
           <BlogGrid posts={blogData.posts} locale={locale} labels={dict.news} />
-        ) : (
+        </Section>
+      )}
+
+      <section aria-labelledby="magazine-title" className={cn("py-16 md:py-24", hasPosts && "bg-mist")}>
+        <Container>
           <MagazineFeature locale={locale} labels={dict.news} />
-        )}
-      </Container>
+        </Container>
+      </section>
+
+      {/* No articles yet: say so, and point to the projects in the meantime. */}
+      {!hasPosts && (
+        <Section
+          id="projects"
+          className="pt-0 md:pt-0"
+          title={dict.news.projects_title}
+          intro={typeset(dict.news.news_soon)}
+          aside={
+            <Link
+              href={href(locale, "projects")}
+              className="text-base font-semibold text-heart-ink underline underline-offset-4 hover:text-brand"
+            >
+              {dict.projects.all_projects}
+            </Link>
+          }
+        >
+          <ProjectLinks projects={PROJECTS} locale={locale} className="lg:grid-cols-3" />
+        </Section>
+      )}
     </>
   )
 }
