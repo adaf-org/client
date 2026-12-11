@@ -93,6 +93,14 @@ export function About({ aboutData, dict, locale }: Readonly<AboutProps>) {
           </ul>
         </Section>
       )}
+
+      {/* Kept visible while empty, at ADAF's request: the PDF will go here once published. */}
+      <Section id="activity-report" title={dict.about.report_title}>
+        <div className="rounded-lg border border-dashed border-muted-ink/40 bg-mist px-6 py-12 text-center">
+          <span aria-hidden="true" className="mx-auto mb-5 block size-3 rotate-45 bg-heart" />
+          <p className="mx-auto max-w-md text-lg text-muted-ink">{dict.about.report_pending}</p>
+        </div>
+      </Section>
     </>
   )
 }

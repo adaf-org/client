@@ -67,7 +67,9 @@
   },
   "about": {
     "profile_of": "LinkedIn profile of {name}",
-    "missions_title": "Our missions"
+    "missions_title": "Our missions",
+    "report_title": "Activity report",
+    "report_pending": "ADAF's activity report will be published here soon."
   },
   "partners": {
     "networks_title": "The networks we support"

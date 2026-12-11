@@ -67,7 +67,9 @@
   },
   "about": {
     "profile_of": "Profil LinkedIn de {name}",
-    "missions_title": "Nos missions"
+    "missions_title": "Nos missions",
+    "report_title": "Rapport d'activité",
+    "report_pending": "Le rapport d'activité de l'ADAF sera publié ici prochainement."
   },
   "partners": {
     "networks_title": "Les réseaux que nous accompagnons"
