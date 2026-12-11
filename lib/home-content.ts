@@ -149,9 +149,14 @@ export const FLAGSHIP = {
     fr: "Les MUFFA, des microbanques créées par et pour les femmes",
     en: "MUFFA: microbanks created by and for women",
   } satisfies Text,
+  /** From MUFFA's 2025 calendar (lib/muffa.ts), plus ADAF's role. */
   text: {
-    fr: "Les Mutuelles Financières des Femmes Africaines donnent aux femmes à faibles revenus un accès à l'épargne et au crédit pour lancer et développer leurs activités. L'ADAF accompagne leur création, leur gestion et leur contrôle.",
-    en: "The Mutuelles Financières des Femmes Africaines give women on low incomes access to savings and credit to start and grow their activities. ADAF supports their creation, management and control.",
+    fr: "Les Mutuelles Financières des Femmes Africaines sont des coopératives d'épargne et de crédit créées et gérées par des femmes, selon le principe « une femme, une voix ». Elles offrent aux femmes à faible revenu épargne, crédit, micro-assurance et transfert d'argent, avec un accompagnement : éducation financière, conseil et suivi.",
+    en: "The Mutuelles Financières des Femmes Africaines are savings and credit cooperatives created and managed by women, on the principle of “one woman, one vote”. They offer women on low incomes savings, credit, micro-insurance and money transfer, with support: financial education, advice and follow-up.",
+  } satisfies Text,
+  role: {
+    fr: "L'ADAF accompagne leur création, leur gestion et leur contrôle.",
+    en: "ADAF supports their creation, management and control.",
   } satisfies Text,
   figures: [
     { value: 148176, label: { fr: "personnes touchées", en: "people reached" } },

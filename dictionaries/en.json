@@ -74,7 +74,8 @@
     "slideshow_label": "Slideshow",
     "slideshow_pause": "Pause the slideshow",
     "slideshow_play": "Play the slideshow",
-    "slideshow_go_to": "Show photo {n} of {total}"
+    "slideshow_go_to": "Show photo {n} of {total}",
+    "muffa_motto_label": "MUFFA's motto"
   },
   "about": {
     "profile_of": "LinkedIn profile of {name}",

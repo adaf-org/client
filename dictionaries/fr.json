@@ -74,7 +74,8 @@
     "slideshow_label": "Diaporama",
     "slideshow_pause": "Mettre le diaporama en pause",
     "slideshow_play": "Relancer le diaporama",
-    "slideshow_go_to": "Afficher la photo {n} sur {total}"
+    "slideshow_go_to": "Afficher la photo {n} sur {total}",
+    "muffa_motto_label": "Devise des MUFFA"
   },
   "about": {
     "profile_of": "Profil LinkedIn de {name}",

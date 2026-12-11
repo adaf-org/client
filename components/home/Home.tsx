@@ -53,7 +53,12 @@ export function Home({ homeData, dict, locale }: Readonly<HomeProps>) {
         photos={[homeImage("mosaic-1"), homeImage("mosaic-2")]}
       />
       <FieldsOfAction locale={locale} title={labels.focus_title} intro={labels.fields_intro} images={fieldImages} />
-      <FlagshipSection locale={locale} image={homeImage("flagship-muffa")} linkLabel={labels.flagship_link} />
+      <FlagshipSection
+        locale={locale}
+        image={homeImage("flagship-muffa")}
+        linkLabel={labels.flagship_link}
+        mottoLabel={labels.muffa_motto_label}
+      />
       <FounderTeaser
         title={labels.founder_title}
         quote={dict.about.founder_quote}
