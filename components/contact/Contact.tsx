@@ -1,13 +1,17 @@
+import Link from "next/link"
 import type { ReactNode } from "react"
-import { Mail, MapPin, Phone, Share2 } from "lucide-react"
 import { PageHeader } from "@/components/ds/PageHeader"
 import { Section } from "@/components/ds/Section"
+import { Button } from "@/components/ui/button"
+import { ADAF_OFFICE_POSITION } from "@/lib/contact-content"
 import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
 import { href } from "@/lib/routes"
+import { typeset } from "@/lib/typography"
 import { cn, isUsableProfileUrl, mapSearchUrl, splitContacts } from "@/lib/utils"
 import type { Footer } from "@/types"
 import { ContactForm } from "./ContactForm"
+import { OfficeMap } from "./OfficeMap"
 
 interface ContactProps {
   /** ADAF's contact details, edited in the CMS (global → footer). */
@@ -18,18 +22,15 @@ interface ContactProps {
   formEnabled: boolean
 }
 
-const linkClass = "font-semibold text-heart-ink underline decoration-heart-ink/40 underline-offset-4 hover:text-brand hover:decoration-current"
+const linkClass =
+  "font-semibold text-heart-ink underline decoration-heart-ink/40 underline-offset-4 hover:text-brand hover:decoration-current"
 
-function DetailBlock({ icon, title, children }: Readonly<{ icon: ReactNode; title: string; children: ReactNode }>) {
+/** One way to reach ADAF: a small label over the detail itself. */
+function Detail({ label, children }: Readonly<{ label: string; children: ReactNode }>) {
   return (
-    <div className="flex gap-4 border-t border-line pt-6">
-      <span aria-hidden="true" className="mt-0.5 text-heart-ink [&_svg]:size-6">
-        {icon}
-      </span>
-      <div className="min-w-0">
-        <h3 className="text-lg">{title}</h3>
-        <div className="mt-2">{children}</div>
-      </div>
+    <div className="border-t border-line pt-5">
+      <h3 className="text-base text-muted-ink">{label}</h3>
+      <div className="mt-2">{children}</div>
     </div>
   )
 }
@@ -50,84 +51,105 @@ export function Contact({ footer, dict, locale, formEnabled }: Readonly<ContactP
         breadcrumbs={[{ label: dict.navigation.home, href: href(locale, "home") }, { label: dict.navigation.contact }]}
       />
 
-      <Section>
-        <div className={cn("grid gap-14", formEnabled && "lg:grid-cols-12 lg:gap-16")}>
-          <div className={cn(formEnabled && "lg:col-span-5")}>
-            <h2 className="text-3xl md:text-4xl">{labels.details_title}</h2>
-            <div className={cn("mt-8 grid gap-8", !formEnabled && "sm:grid-cols-2 lg:grid-cols-3")}>
-              {address && (
-                <DetailBlock icon={<MapPin />} title={labels.address}>
-                  <address className="not-italic">{address}</address>
-                  <a
-                    href={mapSearchUrl(address)}
-                    className={cn(linkClass, "mt-3 inline-block")}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {labels.open_map}
-                    <span className="sr-only"> ({labels.new_tab})</span>
-                  </a>
-                </DetailBlock>
-              )}
+      <Section id="details" title={labels.details_title} hideTitle>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="space-y-8 lg:col-span-5">
+            {phones.length > 0 && (
+              <Detail label={labels.phone}>
+                <ul className="space-y-1">
+                  {phones.map((phone) => (
+                    <li key={phone}>
+                      <a
+                        href={`tel:${phone.replace(/[^\d+]/g, "")}`}
+                        className={cn(linkClass, "text-3xl whitespace-nowrap md:text-4xl")}
+                      >
+                        {phone}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </Detail>
+            )}
 
-              {phones.length > 0 && (
-                <DetailBlock icon={<Phone />} title={labels.phone}>
-                  <ul className="space-y-1">
-                    {phones.map((phone) => (
-                      <li key={phone}>
-                        <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className={cn(linkClass, "whitespace-nowrap")}>
-                          {phone}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </DetailBlock>
-              )}
+            {emails.length > 0 && (
+              <Detail label={labels.email}>
+                <ul className="space-y-1">
+                  {emails.map((email) => (
+                    <li key={email}>
+                      <a href={`mailto:${email}`} className={cn(linkClass, "text-2xl break-all md:text-3xl")}>
+                        {email}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </Detail>
+            )}
 
-              {emails.length > 0 && (
-                <DetailBlock icon={<Mail />} title={labels.email}>
-                  <ul className="space-y-1">
-                    {emails.map((email) => (
-                      <li key={email}>
-                        <a href={`mailto:${email}`} className={cn(linkClass, "break-all")}>
-                          {email}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </DetailBlock>
-              )}
+            {address && (
+              <Detail label={labels.address}>
+                <address className="text-lg not-italic">{address}</address>
+                <a
+                  href={mapSearchUrl(address)}
+                  className={cn(linkClass, "mt-3 inline-block")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {labels.open_map}
+                  <span className="sr-only"> ({labels.new_tab})</span>
+                </a>
+              </Detail>
+            )}
 
-              {socialLinks.length > 0 && (
-                <DetailBlock icon={<Share2 />} title={labels.follow}>
-                  <ul className="space-y-1">
-                    {socialLinks.map((social) => (
-                      <li key={social.platform}>
-                        <a href={social.url} className={linkClass} target="_blank" rel="noopener noreferrer">
-                          {social.platform}
-                          <span className="sr-only"> ({labels.new_tab})</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </DetailBlock>
-              )}
-            </div>
+            {socialLinks.length > 0 && (
+              <Detail label={labels.follow}>
+                <ul className="flex flex-wrap gap-x-5 gap-y-1">
+                  {socialLinks.map((social) => (
+                    <li key={social.platform}>
+                      <a href={social.url} className={linkClass} target="_blank" rel="noopener noreferrer">
+                        {social.platform}
+                        <span className="sr-only"> ({labels.new_tab})</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </Detail>
+            )}
           </div>
 
-          {formEnabled && (
-            <div className="rounded-lg bg-mist p-6 sm:p-8 lg:col-span-7 lg:p-10">
-              <h2 className="text-3xl md:text-4xl">{labels.form_title}</h2>
-              <div className="mt-6">
-                <ContactForm
-                  locale={locale}
-                  labels={labels}
-                  fallbackEmail={emails[0]}
-                  pageHref={href(locale, "contact")}
+          {address && (
+            <div className="lg:col-span-7">
+              <div className="relative isolate z-0 h-80 overflow-hidden rounded-lg ring-1 ring-line md:h-[30rem]">
+                <OfficeMap
+                  address={address}
+                  position={ADAF_OFFICE_POSITION}
+                  label={labels.office}
+                  regionLabel={labels.map_label}
                 />
               </div>
             </div>
           )}
+        </div>
+      </Section>
+
+      {formEnabled && (
+        <Section id="write" tone="mist" title={labels.form_title}>
+          <div className="max-w-3xl">
+            <ContactForm locale={locale} labels={labels} fallbackEmail={emails[0]} pageHref={href(locale, "contact")} />
+          </div>
+        </Section>
+      )}
+
+      <Section id="muffa">
+        <div className="grid gap-8 border-l-4 border-heart pl-6 md:grid-cols-12 md:items-center md:pl-10">
+          <div className="md:col-span-8">
+            <h2 className="text-3xl md:text-4xl">{labels.muffa_title}</h2>
+            <p className="mt-4 max-w-2xl text-lg">{typeset(labels.muffa_body)}</p>
+          </div>
+          <div className="md:col-span-4 md:justify-self-end">
+            <Button asChild size="lg">
+              <Link href={`${href(locale, "projects", "muffa")}#agencies`}>{labels.muffa_link}</Link>
+            </Button>
+          </div>
         </div>
       </Section>
     </>

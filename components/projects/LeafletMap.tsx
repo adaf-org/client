@@ -12,6 +12,8 @@ interface LeafletMapProps {
   selected: number | null
   onSelect: (index: number) => void
   labels: { region: string; headOffice: string; branch: string }
+  /** Zoom when framing a single place. */
+  pointZoom?: number
 }
 
 const RED = "#c1121f"
@@ -30,15 +32,25 @@ function popupContent(agency: MapAgency, labels: LeafletMapProps["labels"]): HTM
 }
 
 /** The Leaflet map itself; loaded only in the browser (see AgencyMap). */
-export default function LeafletMap({ agencies, focus, selected, onSelect, labels }: Readonly<LeafletMapProps>) {
+export default function LeafletMap({
+  agencies,
+  focus,
+  selected,
+  onSelect,
+  labels,
+  pointZoom = 14,
+}: Readonly<LeafletMapProps>) {
   const container = useRef<HTMLDivElement>(null)
   const map = useRef<L.Map | null>(null)
   const markers = useRef<L.CircleMarker[]>([])
   const onSelectRef = useRef(onSelect)
 
+  const selectedRef = useRef(selected)
+
   useEffect(() => {
     onSelectRef.current = onSelect
-  }, [onSelect])
+    selectedRef.current = selected
+  }, [onSelect, selected])
 
   // Create the map once.
   useEffect(() => {
@@ -57,18 +69,21 @@ export default function LeafletMap({ agencies, focus, selected, onSelect, labels
         fillColor: RED,
         fillOpacity: 0.9,
       })
-        .bindPopup(popupContent(agency, labels))
+        .bindPopup(popupContent(agency, labels), { maxWidth: 220, autoPanPaddingTopLeft: [56, 16] })
         .bindTooltip(agency.name)
         .on("click", () => onSelectRef.current(index))
         .addTo(instance),
     )
-    instance.fitBounds(L.latLngBounds(agencies.map((a) => a.position)), { padding: [32, 32] })
+    if (agencies.length === 1) instance.setView(agencies[0].position, pointZoom)
+    else instance.fitBounds(L.latLngBounds(agencies.map((a) => a.position)), { padding: [32, 32] })
     map.current = instance
 
     return () => {
       instance.remove()
       map.current = null
     }
+    // pointZoom only sets the first view: the map is not rebuilt when it changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [agencies, labels])
 
   // Frame a town or the whole network.
@@ -76,9 +91,19 @@ export default function LeafletMap({ agencies, focus, selected, onSelect, labels
     const instance = map.current
     if (!instance || !focus.length) return
     const points = focus.map((index) => agencies[index].position)
-    if (points.length === 1) instance.flyTo(points[0], 14, { duration: 0.6 })
+    // Reopen the selected popup once the map has stopped, so it can pan clear of the zoom buttons.
+    const reopen = () => {
+      const index = selectedRef.current
+      if (index === null || !focus.includes(index)) return
+      markers.current[index]?.closePopup().openPopup()
+    }
+    instance.once("moveend", reopen)
+    if (points.length === 1) instance.flyTo(points[0], pointZoom, { duration: 0.6 })
     else instance.flyToBounds(L.latLngBounds(points), { padding: [32, 32], duration: 0.6, maxZoom: 14 })
-  }, [focus, agencies])
+    return () => {
+      instance.off("moveend", reopen)
+    }
+  }, [focus, agencies, pointZoom])
 
   // Highlight the selected agency and open its popup.
   useEffect(() => {

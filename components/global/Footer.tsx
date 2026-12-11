@@ -9,6 +9,7 @@ import { href } from "@/lib/routes"
 import { isPlaceholderHref, isUsableProfileUrl, splitContacts } from "@/lib/utils"
 import type { Footer as FooterType } from "@/types"
 import { typeset } from "@/lib/typography"
+import { HideOnContact } from "./HideOnContact"
 import { CTASection } from "./CTASection"
 import { LocalizedLink } from "./LocalizedLink"
 
@@ -38,7 +39,12 @@ export function Footer({ footer, dict, locale }: Readonly<FooterProps>) {
 
   return (
     <>
-      {footer.cta && <CTASection cta={footer.cta} />}
+      {/* Its "Contact us" button would point to the page itself on the Contact page. */}
+      {footer.cta && (
+        <HideOnContact>
+          <CTASection cta={footer.cta} />
+        </HideOnContact>
+      )}
 
       <footer id={GLOBAL_IDS.FOOTER} className="surface-dark bg-brand-deep text-brand-200">
         <NdopBand tone="white" className="opacity-70" />
