@@ -22,13 +22,6 @@ interface ProjectDetailProps {
   locale: Locale
 }
 
-/** Columns for the results grid on wide screens, so rows come out full (2, 3, 4, 6, 9, 12 figures…). */
-function figureColumns(count: number): string {
-  if (count % 4 === 0) return "lg:grid-cols-4"
-  if (count % 3 === 0 || count > 4) return "lg:grid-cols-3"
-  return ""
-}
-
 function Bullets({ items }: Readonly<{ items: string[] }>) {
   return (
     <ul className="mt-3 space-y-2">
@@ -109,25 +102,69 @@ export function ProjectDetail({ project, dict, locale }: Readonly<ProjectDetailP
       </Section>
 
       {project.figures.length > 0 && (
-        <Section id="results" tone="brand" title={dict.projects.results}>
-          <dl className={cn("grid grid-cols-2 gap-x-8 gap-y-10", figureColumns(project.figures.length))}>
+        <Section id="results" tone="brand" title={dict.projects.results} intro={project.figuresSource[locale]}>
+          {/* Headline figures, large and counting up, then the rest grouped by theme in quiet panels. */}
+          <dl
+            className={cn(
+              "grid gap-y-10 sm:grid-cols-2 lg:gap-x-0 lg:divide-x lg:divide-white/20",
+              project.figures.length >= 3 ? "lg:grid-cols-3" : "lg:grid-cols-2",
+            )}
+          >
             {project.figures.map((figure) => (
-              <div key={figure.label.en} className="flex flex-col border-t border-white/30 pt-5">
-                <dt className="order-2 mt-3 text-base">{figure.label[locale]}</dt>
-                <dd className="order-1 text-4xl leading-none font-bold tracking-[-0.02em] text-white tabular-nums md:text-5xl">
+              <div key={figure.label.en} className="flex flex-col lg:px-10 lg:first:pl-0 lg:last:pr-0">
+                <dt className="order-2 mt-4 max-w-xs text-lg text-brand-200 lg:mb-6">{figure.label[locale]}</dt>
+                <dd className="order-1 text-6xl leading-none font-bold tracking-[-0.03em] text-white tabular-nums md:text-7xl">
                   <CountUp
                     value={figure.value}
                     locale={locale}
                     decimals={figure.decimals}
                     suffix={figureSuffix(figure, locale)}
                     plain={figure.isYear}
-                    still
+                    still={figure.isYear}
                   />
                 </dd>
+                <span aria-hidden="true" className="order-3 mt-6 block h-1 w-12 rounded-full bg-heart lg:mt-auto" />
               </div>
             ))}
           </dl>
-          <p className="mt-10 text-sm">{project.figuresSource[locale]}</p>
+
+          {project.figureGroups && project.figureGroups.length > 0 && (
+            <div
+              className={cn(
+                "mt-16 grid gap-5 md:mt-20",
+                project.figureGroups.length >= 3 ? "lg:grid-cols-3" : "md:grid-cols-2",
+              )}
+            >
+              {project.figureGroups.map((group) => (
+                <div key={group.title.en} className="rounded-2xl bg-white/[0.07] p-6 ring-1 ring-white/15 md:p-7">
+                  <h3 className="flex items-center gap-3 text-lg">
+                    <span aria-hidden="true" className="size-2 rotate-45 bg-heart" />
+                    {group.title[locale]}
+                  </h3>
+                  <dl className="mt-4">
+                    {group.figures.map((figure) => (
+                      <div
+                        key={figure.label.en}
+                        className="flex items-baseline justify-between gap-6 border-t border-white/15 py-3.5"
+                      >
+                        <dt className="text-base text-brand-200">{figure.label[locale]}</dt>
+                        <dd className="shrink-0 text-2xl font-bold tracking-[-0.02em] whitespace-nowrap text-white tabular-nums">
+                          <CountUp
+                            value={figure.value}
+                            locale={locale}
+                            decimals={figure.decimals}
+                            suffix={figureSuffix(figure, locale)}
+                            plain={figure.isYear}
+                            still
+                          />
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              ))}
+            </div>
+          )}
         </Section>
       )}
 
