@@ -107,7 +107,8 @@ export function BlogDetail({ post, allPosts, locale, dict }: Readonly<BlogDetail
         </header>
 
         <Container width="prose" className="pb-16">
-          <div className="prose prose-lg max-w-none text-ink prose-headings:text-ink prose-a:text-heart-ink prose-a:underline-offset-4 prose-strong:text-ink prose-blockquote:border-l-heart prose-blockquote:text-ink">
+          {/* Quotes keep their own marks (« » in French): the plugin's added “ ” are removed. */}
+          <div className="prose prose-lg max-w-none text-ink prose-headings:text-ink prose-a:text-heart-ink prose-a:underline-offset-4 prose-strong:text-ink prose-blockquote:border-l-heart prose-blockquote:text-ink [--tw-prose-bullets:var(--heart)] [--tw-prose-counters:var(--heart-ink)] [&_blockquote_p]:before:content-none [&_blockquote_p]:after:content-none">
             <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} components={markdownComponents}>
               {post.post_content}
             </ReactMarkdown>

@@ -1,3 +1,4 @@
+import { ArrowUpRight, Mail, MapPin, Phone, Share2, type LucideIcon } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import type { ReactNode } from "react"
@@ -26,14 +27,19 @@ interface ContactProps {
 }
 
 const linkClass =
-  "font-semibold text-heart-ink underline decoration-heart-ink/40 underline-offset-4 hover:text-brand hover:decoration-current"
+  "font-semibold text-heart-ink underline decoration-transparent underline-offset-4 transition-colors hover:text-brand hover:decoration-current"
 
-/** One way to reach ADAF: a small label over the detail itself. */
-function Detail({ label, children }: Readonly<{ label: string; children: ReactNode }>) {
+/** One way to reach ADAF: an icon, a small label, then the detail itself. */
+function Detail({ icon: Icon, label, children }: Readonly<{ icon: LucideIcon; label: string; children: ReactNode }>) {
   return (
-    <div className="border-t border-line pt-5">
-      <h3 className="text-base text-muted-ink">{label}</h3>
-      <div className="mt-2">{children}</div>
+    <div className="flex gap-5 py-7 first:pt-0 last:pb-0">
+      <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-mist text-heart-ink">
+        <Icon className="size-5" strokeWidth={2} />
+      </span>
+      <div className="min-w-0 flex-1">
+        <h3 className="text-base font-semibold text-muted-ink">{label}</h3>
+        <div className="mt-1.5">{children}</div>
+      </div>
     </div>
   )
 }
@@ -77,16 +83,17 @@ export function Contact({ footer, dict, locale, formEnabled }: Readonly<ContactP
       </header>
 
       <Section id="details" title={labels.details_title} hideTitle>
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="space-y-8 lg:col-span-5">
+        {/* One card: the ways to reach ADAF on the left, the office map filling the right. */}
+        <div className="overflow-hidden rounded-xl bg-white shadow-[0_1px_2px_rgb(0_0_0/0.04),0_12px_40px_-12px_rgb(109_13_20/0.18)] ring-1 ring-line lg:grid lg:grid-cols-12">
+          <div className="divide-y divide-line p-7 sm:p-10 lg:col-span-5 lg:p-12">
             {phones.length > 0 && (
-              <Detail label={labels.phone}>
+              <Detail icon={Phone} label={labels.phone}>
                 <ul className="space-y-1">
                   {phones.map((phone) => (
                     <li key={phone}>
                       <a
                         href={`tel:${phone.replace(/[^\d+]/g, "")}`}
-                        className={cn(linkClass, "text-3xl whitespace-nowrap md:text-4xl")}
+                        className={cn(linkClass, "text-2xl whitespace-nowrap sm:text-3xl")}
                       >
                         {phone}
                       </a>
@@ -97,11 +104,11 @@ export function Contact({ footer, dict, locale, formEnabled }: Readonly<ContactP
             )}
 
             {emails.length > 0 && (
-              <Detail label={labels.email}>
+              <Detail icon={Mail} label={labels.email}>
                 <ul className="space-y-1">
                   {emails.map((email) => (
                     <li key={email}>
-                      <a href={`mailto:${email}`} className={cn(linkClass, "text-2xl break-all md:text-3xl")}>
+                      <a href={`mailto:${email}`} className={cn(linkClass, "text-xl break-all sm:text-2xl")}>
                         {email}
                       </a>
                     </li>
@@ -111,22 +118,20 @@ export function Contact({ footer, dict, locale, formEnabled }: Readonly<ContactP
             )}
 
             {address && (
-              <Detail label={labels.address}>
-                <address className="text-lg not-italic">{address}</address>
-                <a
-                  href={mapSearchUrl(address)}
-                  className={cn(linkClass, "mt-3 inline-block")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {labels.open_map}
-                  <span className="sr-only"> ({labels.new_tab})</span>
-                </a>
+              <Detail icon={MapPin} label={labels.address}>
+                <address className="text-lg leading-relaxed not-italic">{address}</address>
+                <Button asChild variant="outline" size="sm" className="mt-4">
+                  <a href={mapSearchUrl(address)} target="_blank" rel="noopener noreferrer">
+                    {labels.open_map}
+                    <ArrowUpRight aria-hidden="true" className="size-4" />
+                    <span className="sr-only"> ({labels.new_tab})</span>
+                  </a>
+                </Button>
               </Detail>
             )}
 
             {socialLinks.length > 0 && (
-              <Detail label={labels.follow}>
+              <Detail icon={Share2} label={labels.follow}>
                 <ul className="flex flex-wrap gap-x-5 gap-y-1">
                   {socialLinks.map((social) => (
                     <li key={social.platform}>
@@ -142,8 +147,8 @@ export function Contact({ footer, dict, locale, formEnabled }: Readonly<ContactP
           </div>
 
           {address && (
-            <div className="lg:col-span-7">
-              <div className="relative isolate z-0 h-64 overflow-hidden rounded-lg ring-1 ring-line md:h-80">
+            <div className="relative isolate z-0 h-80 border-t border-line sm:h-96 lg:col-span-7 lg:h-auto lg:min-h-[30rem] lg:border-t-0 lg:border-l">
+              <div className="absolute inset-0">
                 <OfficeMap
                   address={address}
                   position={ADAF_OFFICE_POSITION}
