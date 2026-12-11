@@ -1,10 +1,10 @@
-import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Container } from "@/components/ds/Container"
 import type { CTA } from "@/types"
 import { GLOBAL_IDS, ROUTES_PAGES } from "@/lib/contants"
 import { resolveHref } from "@/lib/utils"
 import { typeset } from "@/lib/typography"
+import { CTAPhoto } from "./CTAPhoto"
 import { LocalizedLink } from "./LocalizedLink"
 
 interface CTASectionProps {
@@ -12,7 +12,7 @@ interface CTASectionProps {
   className?: string
 }
 
-/** Closing call to action shown above the footer (texts from the CMS). */
+/** Closing call to action shown above the footer (texts from the CMS, photo per page). */
 export function CTASection({ cta, className = "" }: Readonly<CTASectionProps>) {
   return (
     <section aria-labelledby="cta-title" className={`bg-mist ${className}`}>
@@ -35,17 +35,8 @@ export function CTASection({ cta, className = "" }: Readonly<CTASectionProps>) {
             </Button>
           </div>
         </div>
-        {cta.background_image?.url && (
-          <div className="relative hidden aspect-[4/3] overflow-hidden rounded-lg md:col-span-5 md:block">
-            <Image
-              src={cta.background_image.url}
-              alt={cta.background_image.alt ?? ""}
-              fill
-              sizes="(min-width: 1200px) 480px, 40vw"
-              className="object-cover"
-            />
-          </div>
-        )}
+        {/* One photo per page (lib/cta-photos.ts) rather than the single CMS one. */}
+        <CTAPhoto />
       </Container>
     </section>
   )

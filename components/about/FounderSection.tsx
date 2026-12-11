@@ -18,17 +18,18 @@ export function FounderSection({ dict, locale }: Readonly<FounderSectionProps>) 
   return (
     <Section id="founder" title={labels.founder_title}>
       <div className="grid gap-10 md:grid-cols-12 md:gap-14">
-        <div className="md:col-span-4">
+        <div className="md:col-span-5">
+          {/* Phones: the photo runs edge to edge and tall; wide screens: a large portrait. */}
           <div
-            className={`relative mx-auto aspect-[4/5] overflow-hidden rounded-lg bg-mist md:max-w-none ${FOUNDER.photo ? "max-w-xs" : "max-w-56"}`}
+            className={`relative overflow-hidden bg-mist ${FOUNDER.photo ? "-mx-5 aspect-[3/4] sm:-mx-8 md:mx-0 md:aspect-[4/5] md:rounded-lg" : "mx-auto aspect-[4/5] max-w-56 rounded-lg md:max-w-none"}`}
           >
             {FOUNDER.photo ? (
               <Image
                 src={FOUNDER.photo.url}
                 alt={FOUNDER.photo.alt ?? labels.founder_photo_alt.replace("{name}", FOUNDER.name)}
                 fill
-                sizes="(min-width: 768px) 360px, 320px"
-                className="object-cover"
+                sizes="(min-width: 1200px) 480px, (min-width: 768px) 40vw, 100vw"
+                className="object-cover object-top"
               />
             ) : (
               // Placeholder until ADAF sends the portrait: decorative only.
@@ -37,21 +38,9 @@ export function FounderSection({ dict, locale }: Readonly<FounderSectionProps>) 
               </div>
             )}
           </div>
-          {FOUNDER.photo?.credit && (
-            <p className="mx-auto mt-3 max-w-xs text-sm text-muted-ink md:max-w-none">
-              {labels.photo_credit}{" "}
-              <a href={FOUNDER.photo.credit.sourceUrl} className="underline hover:text-heart-ink" target="_blank" rel="noopener noreferrer">
-                {FOUNDER.photo.credit.author}
-              </a>
-              ,{" "}
-              <a href={FOUNDER.photo.credit.licenseUrl} className="underline hover:text-heart-ink" target="_blank" rel="noopener noreferrer" lang="en">
-                {FOUNDER.photo.credit.license}
-              </a>
-            </p>
-          )}
         </div>
 
-        <div className="md:col-span-8">
+        <div className="md:col-span-7">
           <h3 className="text-2xl md:text-3xl">{FOUNDER.name}</h3>
           <p className="mt-1 text-lg text-muted-ink">{labels.founder_role}</p>
           {bio ? (

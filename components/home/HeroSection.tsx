@@ -1,4 +1,3 @@
-import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Container } from "@/components/ds/Container"
 import { NdopBand } from "@/components/ds/NdopBand"
@@ -7,12 +6,14 @@ import type { Hero } from "@/types"
 import { HOME_PAGE_IDS, ROUTES_PAGES } from "@/lib/contants"
 import { resolveHref } from "@/lib/utils"
 import { typeset } from "@/lib/typography"
+import { HeroSlideshow } from "./HeroSlideshow"
 
 interface HeroSectionProps {
   hero: Hero
   motto: string
-  /** Photo behind the title (local file, CMS image or stand-in). */
-  image: string | null
+  /** Slideshow photos (local files, CMS image or stand-in). */
+  images: string[]
+  slideshowLabels: { region: string; pause: string; play: string; goTo: string }
 }
 
 /** The ADAF heart, after the logo. Decorative. */
@@ -28,35 +29,27 @@ function Heart({ className }: Readonly<{ className?: string }>) {
 }
 
 /**
- * Full-bleed photo with the mission title over it. The indigo veil is strong
- * enough behind the text for white type to pass WCAG AA on any photo.
+ * Full-bleed slideshow, photos shown as they are (no veil). The title sits on
+ * a solid indigo panel: over the photos on wide screens, under them on phones.
+ * The hero fills the screen below the sticky header, so nothing hides under it.
  */
-export function HeroSection({ hero, motto, image }: Readonly<HeroSectionProps>) {
+export function HeroSection({ hero, motto, images, slideshowLabels }: Readonly<HeroSectionProps>) {
   return (
-    <section id={HOME_PAGE_IDS.HERO} aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-indigo">
-      {image && (
-        <Image
-          src={image}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="-z-20 object-cover object-[70%_center] md:object-center"
-        />
-      )}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-t from-indigo via-indigo/80 to-indigo/30 md:bg-gradient-to-r md:from-indigo/95 md:via-indigo/75 md:to-indigo/0"
+    <section id={HOME_PAGE_IDS.HERO} aria-labelledby="hero-title" className="relative isolate bg-indigo">
+      <HeroSlideshow
+        images={images}
+        labels={slideshowLabels}
+        className="aspect-[4/3] w-full sm:aspect-[16/9] md:absolute md:inset-0 md:-z-10 md:aspect-auto"
       />
 
-      <Container className="flex min-h-[min(86svh,46rem)] flex-col justify-end pt-40 pb-14 md:justify-center md:py-24">
-        <div className="max-w-[40rem] text-white">
-          <h1 id="hero-title" className="text-4xl leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl lg:text-6xl">
+      <Container className="md:pointer-events-none md:flex md:min-h-[min(calc(100svh-var(--navbar-height)-1rem),48rem)] md:items-end md:py-10">
+        <div className="py-10 text-white md:pointer-events-auto md:max-w-[36rem] md:rounded-lg md:bg-indigo md:p-9 lg:max-w-[46rem] lg:p-11">
+          <h1 id="hero-title" className="text-4xl leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl md:text-[2.75rem] lg:text-5xl">
             {typeset(hero.title)}
           </h1>
-          {hero.description && <p className="mt-6 text-lg text-indigo-200 md:text-xl">{typeset(hero.description)}</p>}
+          {hero.description && <p className="mt-5 text-lg text-indigo-200">{typeset(hero.description)}</p>}
 
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             {hero.primary_button && (
               <Button asChild size="lg">
                 <LocalizedLink href={resolveHref(hero.primary_button.href, `#${HOME_PAGE_IDS.FOCUS_AREA}`)}>
@@ -78,7 +71,7 @@ export function HeroSection({ hero, motto, image }: Readonly<HeroSectionProps>) 
             )}
           </div>
 
-          <p className="mt-10 flex items-center gap-3 text-lg text-white">
+          <p className="mt-8 flex items-center gap-3 text-lg text-white">
             <Heart className="size-6 shrink-0 text-heart" />
             <em>{motto}</em>
           </p>

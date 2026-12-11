@@ -11,7 +11,10 @@ type Text = Record<Locale, string>
 
 /** Photo slots, filled from public/images/home/<slot>.(jpg|webp|png); see lib/home-images.ts. */
 export type HomeImageSlot =
-  | "hero"
+  | "hero-1"
+  | "hero-2"
+  | "hero-3"
+  | "hero-4"
   | "mosaic-1"
   | "mosaic-2"
   | "field-microfinance"
@@ -20,6 +23,15 @@ export type HomeImageSlot =
   | "field-social"
   | "field-research"
   | "flagship-muffa"
+  | "insight-1"
+  | "insight-2"
+  | "insight-3"
+
+/** Hero slideshow, in order. */
+export const HERO_SLIDES: HomeImageSlot[] = ["hero-1", "hero-2", "hero-3", "hero-4"]
+
+/** Photos for the CMS expert insights, by position, until the CMS images are replaced. */
+export const INSIGHT_SLOTS: HomeImageSlot[] = ["insight-1", "insight-2", "insight-3"]
 
 export interface KeyFigure {
   value: number

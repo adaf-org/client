@@ -1,7 +1,7 @@
 import type { Locale } from "@/lib/i18n"
 import type { ImageAsset } from "@/types"
 
-/** Credit owed for a freely licensed photo (shown under it). */
+/** Source and licence of a freely licensed photo (kept for the record, not shown). */
 export interface PhotoCredit {
   author: string
   license: string
@@ -14,9 +14,10 @@ export interface PhotoCredit {
  * nothing else (ADAF's choice). The quote lives in dictionaries/<locale>.json
  * (about.founder_quote).
  *
- * Photo: Wikimedia Commons, CC BY-SA 4.0 (credit required, shown under the
- * photo), cropped to 4:5 and resized in public/images/founder/. Replace it with
- * ADAF's own portrait when they send one, and drop the credit if it is theirs.
+ * Photo: Wikimedia Commons, CC BY-SA 4.0, cropped to 4:5 and resized in
+ * public/images/founder/. The licence asks for a credit, which the site does
+ * not show (ADAF's choice, 2026-12-11): replace it with ADAF's own portrait
+ * when they send one.
  * Biography: written from public sources (French Wikipedia, ADAF's deck), to be
  * checked by ADAF.
  */

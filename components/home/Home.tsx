@@ -1,7 +1,7 @@
 import type { Dictionary } from "@/lib/dictionaries"
 import { FOUNDER } from "@/lib/founder"
-import { FIELDS, type HomeImageSlot } from "@/lib/home-content"
-import { homeImage, homeImageCredits } from "@/lib/home-images"
+import { FIELDS, HERO_SLIDES, INSIGHT_SLOTS } from "@/lib/home-content"
+import { homeImage } from "@/lib/home-images"
 import type { Locale } from "@/lib/i18n"
 import type { HomeData } from "@/types"
 import { ExpertInsightsSection } from "./ExpertInsightsSection"
@@ -11,7 +11,6 @@ import { FlagshipSection } from "./FlagshipSection"
 import { FounderTeaser } from "./FounderTeaser"
 import { HeroSection } from "./HeroSection"
 import { MissionStatement } from "./MissionStatement"
-import { PhotoCredits } from "./PhotoCredits"
 
 interface HomeProps {
   homeData: HomeData
@@ -26,16 +25,33 @@ interface HomeProps {
  */
 export function Home({ homeData, dict, locale }: Readonly<HomeProps>) {
   const labels = dict.home
-  const slots: HomeImageSlot[] = ["hero", "mosaic-1", "mosaic-2", ...FIELDS.map((field) => field.image), "flagship-muffa"]
+  // The first slide falls back to the CMS hero image; missing slides are skipped.
+  const heroImages = HERO_SLIDES.map((slot, index) => homeImage(slot, index === 0 ? homeData.hero?.image?.url : null))
+    .filter((src): src is string => Boolean(src))
+    .filter((src, index, all) => all.indexOf(src) === index)
   const fieldImages = Object.fromEntries(FIELDS.map((field) => [field.image, homeImage(field.image)]))
 
   return (
     <>
       {homeData.hero && (
-        <HeroSection hero={homeData.hero} motto={labels.motto} image={homeImage("hero", homeData.hero.image?.url)} />
+        <HeroSection
+          hero={homeData.hero}
+          motto={labels.motto}
+          images={heroImages}
+          slideshowLabels={{
+            region: labels.slideshow_label,
+            pause: labels.slideshow_pause,
+            play: labels.slideshow_play,
+            goTo: labels.slideshow_go_to,
+          }}
+        />
       )}
       <MissionStatement locale={locale} title={labels.mission_title} linkLabel={labels.mission_link} />
-      <FiguresMosaic locale={locale} title={labels.figures_title} photos={[homeImage("mosaic-1"), homeImage("mosaic-2")]} />
+      <FiguresMosaic
+        locale={locale}
+        title={labels.figures_title}
+        photos={[homeImage("mosaic-1"), homeImage("mosaic-2")]}
+      />
       <FieldsOfAction locale={locale} title={labels.focus_title} intro={labels.fields_intro} images={fieldImages} />
       <FlagshipSection locale={locale} image={homeImage("flagship-muffa")} linkLabel={labels.flagship_link} />
       <FounderTeaser
@@ -44,8 +60,9 @@ export function Home({ homeData, dict, locale }: Readonly<HomeProps>) {
         linkLabel={labels.founder_link}
         photoAlt={dict.about.founder_photo_alt.replace("{name}", FOUNDER.name)}
       />
-      {homeData.expert_insight && <ExpertInsightsSection data={homeData.expert_insight} />}
-      <PhotoCredits label={labels.photo_credits} source={labels.photo_credits_source} credits={homeImageCredits(slots)} />
+      {homeData.expert_insight && (
+        <ExpertInsightsSection data={homeData.expert_insight} images={INSIGHT_SLOTS.map((slot) => homeImage(slot))} />
+      )}
     </>
   )
 }

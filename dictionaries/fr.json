@@ -71,8 +71,10 @@
     "flagship_link": "Voir nos réseaux partenaires",
     "founder_title": "Le mot du fondateur",
     "founder_link": "Lire sa biographie",
-    "photo_credits": "Photos :",
-    "photo_credits_source": "sur Magnific"
+    "slideshow_label": "Diaporama",
+    "slideshow_pause": "Mettre le diaporama en pause",
+    "slideshow_play": "Relancer le diaporama",
+    "slideshow_go_to": "Afficher la photo {n} sur {total}"
   },
   "about": {
     "profile_of": "Profil LinkedIn de {name}",
@@ -83,8 +85,7 @@
     "founder_role": "Père fondateur de l'ADAF",
     "founder_quote": "S'il est vrai que le développement reste l'aspiration de tout un chacun, il n'en demeure pas moins vrai que celui-ci, pour mieux répondre à cette aspiration, doit avoir un visage humain. Ce développement-là, endogène, doit partir de la base vers le sommet, et ce faisant, aider l'homme à s'aider lui-même.",
     "founder_bio_pending": "Sa biographie sera publiée prochainement.",
-    "founder_photo_alt": "Portrait du {name}",
-    "photo_credit": "Photo :"
+    "founder_photo_alt": "Portrait du {name}"
   },
   "partners": {
     "networks_title": "Les réseaux que nous accompagnons"

@@ -71,8 +71,10 @@
     "flagship_link": "See our partner networks",
     "founder_title": "A word from our founder",
     "founder_link": "Read his biography",
-    "photo_credits": "Photos:",
-    "photo_credits_source": "on Magnific"
+    "slideshow_label": "Slideshow",
+    "slideshow_pause": "Pause the slideshow",
+    "slideshow_play": "Play the slideshow",
+    "slideshow_go_to": "Show photo {n} of {total}"
   },
   "about": {
     "profile_of": "LinkedIn profile of {name}",
@@ -83,8 +85,7 @@
     "founder_role": "Founder of ADAF",
     "founder_quote": "While it is true that development remains everyone's aspiration, it is no less true that, to better meet this aspiration, it must have a human face. Such development, endogenous, must rise from the grassroots to the top and, in doing so, help people to help themselves.",
     "founder_bio_pending": "His biography will be published here soon.",
-    "founder_photo_alt": "Portrait of {name}",
-    "photo_credit": "Photo:"
+    "founder_photo_alt": "Portrait of {name}"
   },
   "partners": {
     "networks_title": "The networks we support"

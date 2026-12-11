@@ -9,10 +9,12 @@ import { typeset } from "@/lib/typography"
 
 interface ExpertInsightsSectionProps {
   data: ExpertInsightSectionData
+  /** Local photos by position; each replaces the CMS image of the same insight. */
+  images?: (string | null)[]
 }
 
 /** Short editorial pieces from ADAF's field experience. */
-export function ExpertInsightsSection({ data }: Readonly<ExpertInsightsSectionProps>) {
+export function ExpertInsightsSection({ data, images = [] }: Readonly<ExpertInsightsSectionProps>) {
   if (!data.insights?.length) return null
 
   return (
@@ -23,31 +25,36 @@ export function ExpertInsightsSection({ data }: Readonly<ExpertInsightsSectionPr
       aside={
         data.cta_button && (
           <Button asChild variant="outline">
-            <LocalizedLink href={resolveHref(data.cta_button.href, ROUTES_PAGES.BLOG)}>{data.cta_button.label}</LocalizedLink>
+            <LocalizedLink href={resolveHref(data.cta_button.href, ROUTES_PAGES.BLOG)}>
+              {data.cta_button.label}
+            </LocalizedLink>
           </Button>
         )
       }
     >
       <ul className="grid gap-12 md:grid-cols-3 md:gap-8">
-        {data.insights.map((insight, index) => (
-          <li key={`${insight.title}-${index}`}>
-            <article>
-              {insight.image?.url && (
-                <div className="relative mb-5 aspect-[3/2] overflow-hidden rounded-md bg-mist">
-                  <Image
-                    src={insight.image.url}
-                    alt={insight.image.alt ?? ""}
-                    fill
-                    sizes="(min-width: 768px) 30vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-              )}
-              <h3 className="text-xl">{typeset(insight.title)}</h3>
-              <p className="mt-3 text-muted-ink">{typeset(insight.description)}</p>
-            </article>
-          </li>
-        ))}
+        {data.insights.map((insight, index) => {
+          const image = images[index] ?? insight.image?.url
+          return (
+            <li key={`${insight.title}-${index}`}>
+              <article>
+                {image && (
+                  <div className="relative mb-5 aspect-[3/2] overflow-hidden rounded-md bg-mist">
+                    <Image
+                      src={image}
+                      alt={images[index] ? "" : (insight.image?.alt ?? "")}
+                      fill
+                      sizes="(min-width: 768px) 30vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                )}
+                <h3 className="text-xl">{typeset(insight.title)}</h3>
+                <p className="mt-3 text-muted-ink">{typeset(insight.description)}</p>
+              </article>
+            </li>
+          )
+        })}
       </ul>
     </Section>
   )
