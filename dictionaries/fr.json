@@ -89,7 +89,10 @@
     "founder_photo_alt": "Portrait du {name}"
   },
   "partners": {
-    "networks_title": "Les réseaux que nous accompagnons"
+    "networks_title": "Les réseaux que nous accompagnons",
+    "financial_services": "Services financiers",
+    "non_financial_services": "Services non financiers",
+    "motto_label": "Devise des MUFFA"
   },
   "news": {
     "empty_title": "Aucune actualité pour le moment",

@@ -89,7 +89,10 @@
     "founder_photo_alt": "Portrait of {name}"
   },
   "partners": {
-    "networks_title": "The networks we support"
+    "networks_title": "The networks we support",
+    "financial_services": "Financial services",
+    "non_financial_services": "Non-financial services",
+    "motto_label": "MUFFA's motto"
   },
   "news": {
     "empty_title": "No news yet",
