@@ -3,7 +3,7 @@ import type { ReactNode } from "react"
 import { PageHeader } from "@/components/ds/PageHeader"
 import { Section } from "@/components/ds/Section"
 import { Button } from "@/components/ui/button"
-import { ADAF_OFFICE_POSITION } from "@/lib/contact-content"
+import { ADAF_OFFICE_POSITION, CONTACT_PHOTO } from "@/lib/contact-content"
 import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
 import { href } from "@/lib/routes"
@@ -47,6 +47,7 @@ export function Contact({ footer, dict, locale, formEnabled }: Readonly<ContactP
       <PageHeader
         title={labels.title}
         intro={labels.intro}
+        image={{ url: CONTACT_PHOTO.src, alt: CONTACT_PHOTO.alt[locale] }}
         breadcrumbsLabel={dict.a11y.breadcrumb}
         breadcrumbs={[{ label: dict.navigation.home, href: href(locale, "home") }, { label: dict.navigation.contact }]}
       />
@@ -118,7 +119,7 @@ export function Contact({ footer, dict, locale, formEnabled }: Readonly<ContactP
 
           {address && (
             <div className="lg:col-span-7">
-              <div className="relative isolate z-0 h-80 overflow-hidden rounded-lg ring-1 ring-line md:h-[30rem]">
+              <div className="relative isolate z-0 h-64 overflow-hidden rounded-lg ring-1 ring-line md:h-80">
                 <OfficeMap
                   address={address}
                   position={ADAF_OFFICE_POSITION}
