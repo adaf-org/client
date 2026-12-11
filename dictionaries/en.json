@@ -92,5 +92,58 @@
     "reading_time": "{n} min read",
     "related": "Read next",
     "by": "By {name}"
+  },
+  "contact": {
+    "meta_title": "Contact – ADAF",
+    "meta_description": "Contact ADAF in Yaoundé: address, phone numbers, e-mail addresses and contact form.",
+    "title": "Contact us",
+    "intro": "A question, a partnership idea, a press request? Call us or write to us: the ADAF team will get back to you.",
+    "details_title": "Our details",
+    "address": "Address",
+    "open_map": "View on a map",
+    "new_tab": "opens in a new tab",
+    "phone": "Phone",
+    "email": "E-mail",
+    "follow": "Follow us",
+    "form_title": "Write to ADAF",
+    "form_note": "Fields marked with an asterisk (*) are required.",
+    "required": "(required)",
+    "fields": {
+      "name": "Full name",
+      "email": "E-mail address",
+      "organization": "Organisation",
+      "subject": "Subject",
+      "message": "Your message"
+    },
+    "hints": {
+      "organization": "Optional.",
+      "message": "At least 20 characters."
+    },
+    "subjects": {
+      "general": "General question",
+      "partnership": "Partnership",
+      "volunteering": "Volunteering",
+      "press": "Press and media",
+      "other": "Other"
+    },
+    "choose_subject": "Choose a subject",
+    "errors": {
+      "required": "This field is required.",
+      "too_short": "This text is too short.",
+      "too_long": "This text is too long.",
+      "invalid_email": "Enter a valid e-mail address, for example name@example.com.",
+      "invalid_subject": "Choose a subject from the list."
+    },
+    "error_summary": "Your message was not sent. Please correct {count} field(s):",
+    "error_item": "{field}: {error}",
+    "failed_title": "Your message could not be sent.",
+    "failed_body": "Please try again in a few minutes, or write to us directly at",
+    "submit": "Send message",
+    "sending": "Sending…",
+    "sent_title": "Thank you, your message has been sent.",
+    "sent_body": "The ADAF team will reply to the e-mail address you gave.",
+    "send_another": "Write another message",
+    "privacy": "ADAF uses this information only to reply to your message. It is never published.",
+    "honeypot": "Leave this field empty"
   }
 }

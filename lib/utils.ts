@@ -73,6 +73,15 @@ export function splitContacts(value: string | null | undefined): string[] {
   return (value ?? "").split(/[\/,;]/).map((v) => v.trim()).filter(Boolean)
 }
 
+/**
+ * Map search link for a postal address. The P.O. box is dropped (maps cannot
+ * place it); landmarks such as "(opposite the World Bank)" are kept.
+ */
+export function mapSearchUrl(address: string): string {
+  const place = address.replace(/^\s*(?:B\.?\s?P\.?|P\.?\s?O\.?\s?Box)\s*[\d\s]+,\s*/i, "").trim()
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`
+}
+
 /** Extract the locale from a pathname like "/fr/partners". Falls back to the default locale. */
 export function getLocaleFromPathname(pathname: string): Locale {
   const maybeLocale = pathname.split("/").filter(Boolean)[0]

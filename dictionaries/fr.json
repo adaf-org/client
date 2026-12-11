@@ -92,5 +92,58 @@
     "reading_time": "{n} min de lecture",
     "related": "À lire aussi",
     "by": "Par {name}"
+  },
+  "contact": {
+    "meta_title": "Contact – ADAF",
+    "meta_description": "Contactez l'ADAF à Yaoundé : adresse, téléphones, e-mails et formulaire de contact.",
+    "title": "Contactez-nous",
+    "intro": "Une question, un projet de partenariat, une demande de la presse ? Appelez-nous ou écrivez-nous : l'équipe de l'ADAF vous répond.",
+    "details_title": "Nos coordonnées",
+    "address": "Adresse",
+    "open_map": "Voir sur la carte",
+    "new_tab": "s'ouvre dans un nouvel onglet",
+    "phone": "Téléphone",
+    "email": "E-mail",
+    "follow": "Nous suivre",
+    "form_title": "Écrire à l'ADAF",
+    "form_note": "Les champs marqués d'un astérisque (*) sont obligatoires.",
+    "required": "(obligatoire)",
+    "fields": {
+      "name": "Nom et prénom",
+      "email": "Adresse e-mail",
+      "organization": "Organisation",
+      "subject": "Objet",
+      "message": "Votre message"
+    },
+    "hints": {
+      "organization": "Facultatif.",
+      "message": "20 caractères au minimum."
+    },
+    "subjects": {
+      "general": "Question générale",
+      "partnership": "Partenariat",
+      "volunteering": "Bénévolat",
+      "press": "Presse et médias",
+      "other": "Autre"
+    },
+    "choose_subject": "Choisissez un objet",
+    "errors": {
+      "required": "Ce champ est obligatoire.",
+      "too_short": "Ce texte est trop court.",
+      "too_long": "Ce texte est trop long.",
+      "invalid_email": "Saisissez une adresse e-mail valide, par exemple nom@exemple.com.",
+      "invalid_subject": "Choisissez un objet dans la liste."
+    },
+    "error_summary": "Le message n'a pas été envoyé. Corrigez {count} champ(s) :",
+    "error_item": "{field} : {error}",
+    "failed_title": "Le message n'a pas pu être envoyé.",
+    "failed_body": "Réessayez dans quelques minutes, ou écrivez-nous directement à",
+    "submit": "Envoyer le message",
+    "sending": "Envoi en cours…",
+    "sent_title": "Merci, votre message a bien été envoyé.",
+    "sent_body": "L'équipe de l'ADAF vous répondra à l'adresse e-mail indiquée.",
+    "send_another": "Écrire un autre message",
+    "privacy": "L'ADAF utilise ces informations uniquement pour répondre à votre message. Elles ne sont pas publiées.",
+    "honeypot": "Ne pas remplir ce champ"
   }
 }

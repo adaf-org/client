@@ -12,6 +12,7 @@ export const ROUTES_PAGES = {
   ABOUT: '/about',
   PARTNERS: '/partners',
   BLOG: '/blog',
+  CONTACT: '/contact',
 }
 
 export const HOME_PAGE_IDS = {
