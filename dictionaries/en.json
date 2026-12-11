@@ -76,6 +76,8 @@
     "mission_link": "About ADAF",
     "figures_title": "ADAF in figures",
     "fields_intro": "Five complementary fields serving one goal: home-grown development, driven by communities themselves.",
+    "fields_projects_title": "Our projects in the field",
+    "fields_projects_body": "MUFFA, MC², MITFUND: where this work takes shape.",
     "flagship_link": "See our partner networks",
     "founder_title": "A word from our founder",
     "founder_link": "Read his biography",
@@ -100,7 +102,11 @@
     "networks_title": "The networks we support",
     "financial_services": "Financial services",
     "non_financial_services": "Non-financial services",
-    "motto_label": "MUFFA's motto"
+    "motto_label": "MUFFA's motto",
+    "financial_partners": "Financial partners",
+    "academic_partners": "Education and research",
+    "other_partners": "Other partners",
+    "website": "Website"
   },
   "projects": {
     "title": "Our projects",

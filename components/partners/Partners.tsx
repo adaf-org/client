@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
@@ -10,7 +10,7 @@ import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
 import { PARTNERS_PAGE_IDS } from "@/lib/contants"
 import { figureSuffix } from "@/lib/home-content"
-import { networkDetails } from "@/lib/partners-content"
+import { networkDetails, partnerProfile, type PartnerGroup } from "@/lib/partners-content"
 import { projectBySlug } from "@/lib/projects"
 import { href } from "@/lib/routes"
 import { typeset } from "@/lib/typography"
@@ -32,6 +32,17 @@ export function Partners({ partnersData, dict, locale }: Readonly<PartnersProps>
   const { hero, product, brand } = partnersData
   // The CMS pairs each network's name (tabs) with its card (products) by position.
   const networks = (product?.products ?? []).map((item, index) => ({ ...item, name: product.tabs[index]?.label ?? "" }))
+  const profiled = (brand?.brands ?? []).map((partner) => ({ partner, profile: partnerProfile(partner.name) }))
+  const groupTitles: Record<PartnerGroup | "other", string> = {
+    financial: dict.partners.financial_partners,
+    academic: dict.partners.academic_partners,
+    other: dict.partners.other_partners,
+  }
+  const partnerGroups = (["financial", "academic", "other"] as const).map((key) => ({
+    key,
+    title: groupTitles[key],
+    partners: profiled.filter(({ profile }) => (profile?.group ?? "other") === key),
+  }))
 
   return (
     <>
@@ -76,11 +87,13 @@ export function Partners({ partnersData, dict, locale }: Readonly<PartnersProps>
                     {network.logo?.url && (
                       <div
                         className={cn(
-                          "flex items-center justify-center rounded-lg bg-white p-2.5 shadow-lg ring-1 ring-black/5",
-                          cover ? "absolute bottom-5 left-5 size-24 md:size-28" : "absolute inset-0 m-auto size-40",
+                          "flex items-center justify-center rounded-xl bg-white p-3 shadow-[0_12px_32px_-8px_rgb(0_0_0/0.45)] ring-4 ring-white/60",
+                          cover
+                            ? "absolute bottom-5 left-5 size-32 sm:size-36 md:bottom-6 md:left-6 md:size-44"
+                            : "absolute inset-0 m-auto size-48",
                         )}
                       >
-                        <Image src={network.logo.url} alt="" width={112} height={112} className="size-full object-contain" />
+                        <Image src={network.logo.url} alt="" width={176} height={176} className="size-full object-contain" />
                       </div>
                     )}
                   </div>
@@ -141,21 +154,59 @@ export function Partners({ partnersData, dict, locale }: Readonly<PartnersProps>
           title={typeset(brand.title)}
           intro={typeset(brand.description)}
         >
-          <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-3 lg:grid-cols-6">
-            {brand.brands.map((partner) => (
-              <li
-                key={partner.name}
-                className="flex flex-col items-center justify-between gap-3 bg-white px-3 py-6 text-center"
-              >
-                <div className="relative h-14 w-full max-w-[9rem]">
-                  {partner.logo?.url && (
-                    <Image src={partner.logo.url} alt="" fill sizes="144px" className="object-contain" />
-                  )}
-                </div>
-                <p className="text-sm font-semibold text-ink">{partner.name}</p>
-              </li>
-            ))}
-          </ul>
+          {/* Partners grouped by kind, each a card: logo, kind, name, what it does with ADAF. */}
+          <div className="space-y-14">
+            {partnerGroups.map(
+              (group) =>
+                group.partners.length > 0 && (
+                  <div key={group.key}>
+                    <h3 className="mb-6 text-2xl">{group.title}</h3>
+                    <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                      {group.partners.map(({ partner, profile }) => (
+                        <li
+                          key={partner.name}
+                          className="flex flex-col overflow-hidden rounded-xl bg-white shadow-[0_1px_2px_rgb(0_0_0/0.04),0_10px_30px_-14px_rgb(109_13_20/0.22)] ring-1 ring-line"
+                        >
+                          <div className="relative h-44 border-b border-line">
+                            {partner.logo?.url && (
+                              <Image
+                                src={partner.logo.url}
+                                alt=""
+                                fill
+                                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 40vw, 80vw"
+                                className="object-contain p-5"
+                              />
+                            )}
+                          </div>
+                          <div className="flex flex-1 flex-col p-6">
+                            {profile && <p className="text-sm font-semibold text-heart-ink">{profile.kind[locale]}</p>}
+                            <h4 className="mt-1 text-xl">{partner.name.trim()}</h4>
+                            {profile?.description && (
+                              <p className="mt-3 text-base text-muted-ink">{typeset(profile.description[locale])}</p>
+                            )}
+                            {profile?.website && (
+                              <a
+                                href={profile.website}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="mt-auto inline-flex items-center gap-1.5 self-start pt-5 font-semibold text-heart-ink underline decoration-transparent underline-offset-4 hover:decoration-current"
+                              >
+                                {dict.partners.website}
+                                <ArrowUpRight aria-hidden="true" className="size-4" />
+                                <span className="sr-only">
+                                  {" "}
+                                  {partner.name.trim()} ({dict.contact.new_tab})
+                                </span>
+                              </a>
+                            )}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ),
+            )}
+          </div>
         </Section>
       )}
     </>

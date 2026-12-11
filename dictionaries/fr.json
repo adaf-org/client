@@ -76,6 +76,8 @@
     "mission_link": "Découvrir l'ADAF",
     "figures_title": "L'ADAF en chiffres",
     "fields_intro": "Cinq domaines complémentaires, au service d'un même but : un développement endogène, porté par les populations elles-mêmes.",
+    "fields_projects_title": "Nos projets sur le terrain",
+    "fields_projects_body": "MUFFA, MC², MITFUND : là où ces domaines prennent forme.",
     "flagship_link": "Voir nos réseaux partenaires",
     "founder_title": "Le mot du fondateur",
     "founder_link": "Lire sa biographie",
@@ -100,7 +102,11 @@
     "networks_title": "Les réseaux que nous accompagnons",
     "financial_services": "Services financiers",
     "non_financial_services": "Services non financiers",
-    "motto_label": "Devise des MUFFA"
+    "motto_label": "Devise des MUFFA",
+    "financial_partners": "Partenaires financiers",
+    "academic_partners": "Enseignement et recherche",
+    "other_partners": "Autres partenaires",
+    "website": "Site web"
   },
   "projects": {
     "title": "Nos projets",

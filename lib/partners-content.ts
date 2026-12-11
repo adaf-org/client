@@ -45,3 +45,68 @@ export const NETWORK_DETAILS: Record<string, NetworkDetails> = {
 export function networkDetails(name: string): NetworkDetails | undefined {
   return NETWORK_DETAILS[name.replace("²", "2").trim().toUpperCase()]
 }
+
+export type PartnerGroup = "financial" | "academic"
+
+/**
+ * What the Partners page says about each institutional partner (the CMS holds
+ * only their name and logo). Keep to sourced facts: ADAF's own deck (Aug 2026)
+ * or the partner's site. A partner with no description simply shows none until
+ * ADAF sends its 2-3 lines (list of elements, row 12).
+ */
+export interface PartnerProfile {
+  group: PartnerGroup
+  kind: Text
+  description?: Text
+  website?: string
+}
+
+export const PARTNER_PROFILES: Record<string, PartnerProfile> = {
+  "afriland first bank": {
+    group: "financial",
+    kind: { fr: "Banque", en: "Bank" },
+    // ADAF deck, slides 11: sponsor of the MC² and MUFFA networks.
+    description: {
+      fr: "Parraine les réseaux MC² et MUFFA, que l'ADAF accompagne sur le plan technique.",
+      en: "Sponsors the MC² and MUFFA networks, to which ADAF provides technical assistance.",
+    },
+    website: "https://www.afrilandfirstbank.com",
+  },
+  "mufid union": {
+    group: "financial",
+    kind: { fr: "Microfinance", en: "Microfinance" },
+    // mufidunion.com, "À propos".
+    description: {
+      fr: "Union des Mutuelles Financières de Développement (MUFID) : plus d'une centaine de mutuelles dans les dix régions du Cameroun, la première ouverte à Baham en 1992.",
+      en: "Union of the Development Financial Mutuals (MUFID): over a hundred mutuals across Cameroon's ten regions, the first opened in Baham in 1992.",
+    },
+    website: "https://mufidunion.com",
+  },
+  "saar assurance": {
+    group: "financial",
+    kind: { fr: "Assurance", en: "Insurance" },
+  },
+  "pkfokam institute of excellence": {
+    group: "academic",
+    kind: { fr: "Enseignement supérieur", en: "Higher education" },
+    // ADAF deck, slide 9 (Technologie et Éducation).
+    description: {
+      fr: "Formation et recherche en ingénierie, en management et en développement.",
+      en: "Training and research in engineering, management and development.",
+    },
+  },
+  "université de yaoundé": {
+    group: "academic",
+    kind: { fr: "Université", en: "University" },
+  },
+  "henan university of science & technology": {
+    group: "academic",
+    kind: { fr: "Université, Chine", en: "University, China" },
+    website: "https://www.haust.edu.cn",
+  },
+}
+
+/** The profile for a CMS partner name, matched without case or stray spaces. */
+export function partnerProfile(name: string): PartnerProfile | undefined {
+  return PARTNER_PROFILES[name.trim().toLowerCase()]
+}
