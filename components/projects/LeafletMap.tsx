@@ -79,6 +79,8 @@ export default function LeafletMap({
     map.current = instance
 
     return () => {
+      // Finish any pan or fly first: an animation ending on a removed map throws.
+      instance.stop()
       instance.remove()
       map.current = null
     }
