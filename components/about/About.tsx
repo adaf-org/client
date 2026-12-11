@@ -1,4 +1,5 @@
 import { MediaText } from "@/components/ds/MediaText"
+import { FounderSection } from "./FounderSection"
 import { PageHeader } from "@/components/ds/PageHeader"
 import { PeopleGrid } from "@/components/ds/PeopleGrid"
 import { Section } from "@/components/ds/Section"
@@ -72,21 +73,7 @@ export function About({ aboutData, dict, locale }: Readonly<AboutProps>) {
         </Section>
       )}
 
-      {/* Founder: quote now; ADAF will send his photo and a short biography (nothing else is to be shown). */}
-      <Section id="founder" title={dict.about.founder_title}>
-        <figure className="max-w-4xl border-l-4 border-heart pl-6 md:pl-10">
-          <span aria-hidden="true" className="block font-italic text-7xl leading-none text-heart">
-            “
-          </span>
-          <blockquote className="-mt-6 font-italic text-2xl leading-snug text-ink md:text-3xl">
-            <p>{typeset(dict.about.founder_quote)}</p>
-          </blockquote>
-          <figcaption className="mt-6 text-lg">
-            <span className="font-bold text-ink">{dict.about.founder_name}</span>
-            <span className="text-muted-ink">, {dict.about.founder_role}</span>
-          </figcaption>
-        </figure>
-      </Section>
+      <FounderSection dict={dict} locale={locale} />
 
       {team?.members?.length > 0 && (
         <Section id="team" title={typeset(team.title)} intro={typeset(team.description)}>
