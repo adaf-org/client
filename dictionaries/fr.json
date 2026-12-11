@@ -74,7 +74,8 @@
     "founder_role": "Père fondateur de l'ADAF",
     "founder_quote": "S'il est vrai que le développement reste l'aspiration de tout un chacun, il n'en demeure pas moins vrai que celui-ci, pour mieux répondre à cette aspiration, doit avoir un visage humain. Ce développement-là, endogène, doit partir de la base vers le sommet, et ce faisant, aider l'homme à s'aider lui-même.",
     "founder_bio_pending": "Sa biographie sera publiée prochainement.",
-    "founder_photo_alt": "Portrait du {name}"
+    "founder_photo_alt": "Portrait du {name}",
+    "photo_credit": "Photo :"
   },
   "partners": {
     "networks_title": "Les réseaux que nous accompagnons"

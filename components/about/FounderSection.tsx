@@ -19,7 +19,9 @@ export function FounderSection({ dict, locale }: Readonly<FounderSectionProps>) 
     <Section id="founder" title={labels.founder_title}>
       <div className="grid gap-10 md:grid-cols-12 md:gap-14">
         <div className="md:col-span-4">
-          <div className="relative mx-auto aspect-[4/5] max-w-56 overflow-hidden rounded-lg bg-mist md:max-w-none">
+          <div
+            className={`relative mx-auto aspect-[4/5] overflow-hidden rounded-lg bg-mist md:max-w-none ${FOUNDER.photo ? "max-w-xs" : "max-w-56"}`}
+          >
             {FOUNDER.photo ? (
               <Image
                 src={FOUNDER.photo.url}
@@ -35,6 +37,18 @@ export function FounderSection({ dict, locale }: Readonly<FounderSectionProps>) 
               </div>
             )}
           </div>
+          {FOUNDER.photo?.credit && (
+            <p className="mx-auto mt-3 max-w-xs text-sm text-muted-ink md:max-w-none">
+              {labels.photo_credit}{" "}
+              <a href={FOUNDER.photo.credit.sourceUrl} className="underline hover:text-heart-ink" target="_blank" rel="noopener noreferrer">
+                {FOUNDER.photo.credit.author}
+              </a>
+              ,{" "}
+              <a href={FOUNDER.photo.credit.licenseUrl} className="underline hover:text-heart-ink" target="_blank" rel="noopener noreferrer" lang="en">
+                {FOUNDER.photo.credit.license}
+              </a>
+            </p>
+          )}
         </div>
 
         <div className="md:col-span-8">
