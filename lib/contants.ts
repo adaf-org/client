@@ -1,5 +1,3 @@
-export const PLACEHOLDER_IMAGE = '/file.svg'
-
 export const SITE_NAME = 'ADAF'
 
 export const DEFAULT_OG_IMAGE = {

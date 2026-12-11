@@ -3,7 +3,6 @@ import type { Metadata } from "next"
 import { getGlobalPageData } from "@/actions"
 import { Footer } from "@/components/global/Footer"
 import { SiteHeader } from "@/components/global/SiteHeader"
-import { AppProviders } from "@/providers"
 import { notFound } from "next/navigation"
 import "../globals.css"
 import { clientEnv } from "@/lib/env"
@@ -153,15 +152,13 @@ export default async function RootLayout({
         >
           {dict.a11y.skip_to_content}
         </a>
-        <AppProviders>
-          <div className="flex min-h-screen flex-col">
-            <SiteHeader header={globalData.header} locale={locale} dict={dict} />
-            <main id="main" tabIndex={-1} className="flex-1 outline-none">
-              {children}
-            </main>
-            <Footer footer={globalData.footer} dict={dict} locale={locale} />
-          </div>
-        </AppProviders>
+        <div className="flex min-h-screen flex-col">
+          <SiteHeader header={globalData.header} locale={locale} dict={dict} />
+          <main id="main" tabIndex={-1} className="flex-1 outline-none">
+            {children}
+          </main>
+          <Footer footer={globalData.footer} dict={dict} locale={locale} />
+        </div>
         <SpeedInsights />
       </body>
     </html>

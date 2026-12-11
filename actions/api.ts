@@ -2,23 +2,12 @@ import { api } from "@/lib/api.client"
 import { defaultLocale, type Locale } from "@/lib/i18n"
 import { CACHE_TAGS, getCacheTags } from "@/lib/contants"
 import {
-  type Language,
   type GlobalData,
   type HomeData,
   type AboutData,
   type PartnersData,
   ApiEndpoints,
 } from "@/types"
-
-/**
- * Get available locales/languages
- */
-export async function getAvailableLocales(): Promise<Language[]> {
-  return await api.get<Language[]>(ApiEndpoints.LOCALES, {
-    tags: [CACHE_TAGS.LOCALES],
-    revalidate: 86400,
-  })
-}
 
 /**
  * Get global data (header, footer, etc.) with ISR
