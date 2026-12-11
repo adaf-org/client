@@ -21,7 +21,8 @@ export function SiteHeader({ header, locale, dict }: Readonly<SiteHeaderProps>) 
   const items: NavItem[] = PRIMARY_NAV.map((key) => ({
     key,
     href: href(locale, key),
-    label: dict.navigation[key],
+    // Menu wording ("Nos Projets"…); breadcrumbs and the footer keep the short page names.
+    label: dict.menu[key],
   }))
   const otherLanguage = { full: dict.a11y.other_language, short: dict.a11y.other_language_short }
 
@@ -39,14 +40,14 @@ export function SiteHeader({ header, locale, dict }: Readonly<SiteHeaderProps>) 
           )}
         </Link>
 
-        <HeaderNav items={items} label={dict.a11y.main_navigation} className="hidden md:block" />
+        <HeaderNav items={items} label={dict.a11y.main_navigation} className="hidden lg:block" />
 
         <div className="ml-auto flex items-center gap-2">
           <LanguageLinks locale={locale} labels={{ en: otherLanguage, fr: otherLanguage }} />
           <MobileMenu
             items={items}
             labels={{ open: dict.a11y.open_menu, close: dict.a11y.close_menu, title: dict.a11y.main_navigation }}
-            className="md:hidden"
+            className="lg:hidden"
           />
         </div>
       </Container>

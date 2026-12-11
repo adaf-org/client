@@ -26,6 +26,13 @@
     "contact": "Contact",
     "donate": "Faire un don"
   },
+  "menu": {
+    "about": "À propos",
+    "projects": "Nos Projets",
+    "partners": "Nos Partenaires",
+    "news": "Actualités",
+    "contact": "Nous Contacter"
+  },
   "common": {
     "read_more": "Lire Plus",
     "learn_more": "En Savoir Plus",

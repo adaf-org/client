@@ -36,7 +36,7 @@ export function HeaderNav({ items, label, layout = "bar", className, onNavigate 
                 className={cn(
                   "font-semibold text-ink no-underline transition-colors hover:text-heart-ink",
                   layout === "bar"
-                    ? "relative inline-block py-2 after:absolute after:inset-x-0 after:-bottom-px after:h-[3px] after:rounded-full after:bg-heart after:opacity-0"
+                    ? "relative inline-block whitespace-nowrap py-2 after:absolute after:inset-x-0 after:-bottom-px after:h-[3px] after:rounded-full after:bg-heart after:opacity-0"
                     : "block rounded-md px-3 py-3 text-xl",
                   current && (layout === "bar" ? "text-heart-ink after:opacity-100" : "bg-mist text-heart-ink"),
                 )}

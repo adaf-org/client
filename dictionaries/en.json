@@ -26,6 +26,13 @@
     "contact": "Contact",
     "donate": "Donate"
   },
+  "menu": {
+    "about": "About",
+    "projects": "Our Projects",
+    "partners": "Our Partners",
+    "news": "News",
+    "contact": "Contact Us"
+  },
   "common": {
     "read_more": "Read More",
     "learn_more": "Learn More",
