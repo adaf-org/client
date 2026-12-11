@@ -152,7 +152,8 @@ export const MUFFA_NETWORK_UNVERIFIED: MuffaBranch[] = [
     phones: ["+237 699 13 44 41", "+237 672 42 72 15"],
     email: "muffadouala@yahoo.fr",
   },
-  // Number partly unreadable on the photo ("697 1 57 65"): check with MUFFA.
+  // The calendar also prints "+237 697 1 57 65": only 8 digits (Cameroonian
+  // numbers have 9), a misprint. Left out until MUFFA gives the right number.
   {
     name: "Guichet Bonamoussadi",
     city: "Douala",
