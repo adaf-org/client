@@ -5,6 +5,7 @@ import { Section } from "@/components/ds/Section"
 import { ProjectLinks } from "@/components/projects/ProjectLinks"
 import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
+import type { NewsQuery } from "@/lib/news"
 import { PROJECTS } from "@/lib/projects"
 import { href } from "@/lib/routes"
 import { typeset } from "@/lib/typography"
@@ -15,11 +16,12 @@ import { MagazineFeature } from "./MagazineFeature"
 
 interface BlogProps {
   blogData: BlogData
+  query: NewsQuery
   locale: Locale
   dict: Dictionary
 }
 
-export function Blog({ blogData, locale, dict }: Readonly<BlogProps>) {
+export function Blog({ blogData, query, locale, dict }: Readonly<BlogProps>) {
   const hasPosts = Boolean(blogData.posts?.length)
 
   return (
@@ -33,7 +35,7 @@ export function Blog({ blogData, locale, dict }: Readonly<BlogProps>) {
 
       {hasPosts && (
         <Section title={dict.navigation.news} hideTitle>
-          <BlogGrid posts={blogData.posts} locale={locale} labels={dict.news} />
+          <BlogGrid posts={blogData.posts} query={query} locale={locale} labels={dict.news} />
         </Section>
       )}
 

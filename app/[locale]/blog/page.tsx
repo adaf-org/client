@@ -7,17 +7,19 @@ import { buildLocaleAlternates } from "@/lib/utils"
 import { orNotFound } from "@/lib/api.client"
 import { isLocale, toLocale } from "@/lib/i18n"
 import { getDictionary } from "@/lib/dictionaries"
+import { isFiltered, parseNewsQuery, type SearchParams } from "@/lib/news"
 import { localizePath } from "@/lib/routes"
 
 interface BlogPageProps {
   params: Promise<{ locale: string }>
+  searchParams: Promise<SearchParams>
 }
 
 const FALLBACK_TITLE = "Blog"
 const FALLBACK_DESCRIPTION = "Stay connected to Africa's grassroots development"
 
-export async function generateMetadata({ params }: BlogPageProps): Promise<Metadata> {
-  const { locale } = await params
+export async function generateMetadata({ params, searchParams }: BlogPageProps): Promise<Metadata> {
+  const [{ locale }, search] = await Promise.all([params, searchParams])
 
   let title: string = FALLBACK_TITLE
   let description: string = FALLBACK_DESCRIPTION
@@ -34,6 +36,8 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
     title,
     description,
     alternates: buildLocaleAlternates(locale, "/blog"),
+    // Search and topic results repeat the list: keep them out of search engines.
+    ...(isFiltered(parseNewsQuery(search)) && { robots: { index: false, follow: true } }),
     openGraph: {
       title,
       description,
@@ -50,8 +54,8 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
   }
 }
 
-export default async function BlogPage({ params }: Readonly<BlogPageProps>) {
-  const { locale } = await params
+export default async function BlogPage({ params, searchParams }: Readonly<BlogPageProps>) {
+  const [{ locale }, search] = await Promise.all([params, searchParams])
 
   if (!isLocale(locale)) notFound()
 
@@ -62,7 +66,7 @@ export default async function BlogPage({ params }: Readonly<BlogPageProps>) {
     notFound()
   }
 
-  return <Blog blogData={blogData} locale={locale} dict={dict} />
+  return <Blog blogData={blogData} query={parseNewsQuery(search)} locale={locale} dict={dict} />
 }
 
 export const revalidate = 600
