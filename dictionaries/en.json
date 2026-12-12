@@ -25,6 +25,7 @@
     "partners": "Partners",
     "news": "News",
     "contact": "Contact",
+    "engage": "Get involved",
     "donate": "Donate"
   },
   "menu": {
@@ -34,7 +35,8 @@
     "impact": "Our Impact",
     "partners": "Our Partners",
     "news": "News",
-    "contact": "Contact Us"
+    "contact": "Contact Us",
+    "engage": "Get involved"
   },
   "common": {
     "read_more": "Read More",
@@ -191,6 +193,93 @@
     "magazine_contact": "Contact us",
     "news_soon": "No news has been published yet: ADAF's news will appear here. In the meantime, discover the projects we run.",
     "projects_title": "Our projects in the field"
+  },
+  "engage": {
+    "meta_title": "Get involved with ADAF",
+    "meta_description": "Propose a partnership, volunteer or apply for an ADAF opening.",
+    "title": "Get involved",
+    "intro": "Institutions, companies, volunteers or applicants: there are several ways to work with ADAF for community development.",
+    "ways_title": "Ways to work with us",
+    "ways": {
+      "partnership": {
+        "title": "Become a partner",
+        "body": "Institutions, companies, foundations and donors: support a network such as MUFFA, fund a project or bring your expertise.",
+        "action": "Propose a partnership"
+      },
+      "volunteering": {
+        "title": "Volunteer",
+        "body": "Put your skills to work for our programmes: training, accounting, IT, communication.",
+        "action": "Offer your help"
+      },
+      "work": {
+        "title": "Work with us",
+        "body": "Jobs and internships, volunteering roles and calls for applications or proposals.",
+        "action": "See the openings"
+      }
+    },
+    "form_title": "Write to us",
+    "form_intro": "Tell us about your proposal: ADAF's team will reply by e-mail.",
+    "form_off": "To send us your proposal, write to us from the Contact page.",
+    "form_off_link": "Go to the Contact page",
+    "kind_legend": "You would like to",
+    "kinds": {
+      "partnership": "Propose a partnership",
+      "volunteering": "Volunteer"
+    },
+    "fields": {
+      "kind": "Type of proposal",
+      "name": "Full name",
+      "email": "E-mail address",
+      "phone": "Phone",
+      "organization": "Organisation",
+      "message": "Your message",
+      "cv": "Your CV",
+      "consent": "Consent"
+    },
+    "hints": {
+      "phone": "Optional, with the country code.",
+      "organization": "Required for a partnership.",
+      "message": "Your project, or your skills and availability: at least 20 characters.",
+      "cover": "Your cover letter: at least 20 characters.",
+      "cv": "PDF or Word, 4 MB at most.",
+      "cv_again": "For security, the file is not kept: choose it again."
+    },
+    "errors": {
+      "invalid_phone": "Enter a valid phone number, with the country code.",
+      "invalid_choice": "Choose an option.",
+      "consent_required": "Tick this box to send your application.",
+      "file_required": "Attach your CV.",
+      "file_too_large": "This file is larger than 4 MB.",
+      "file_type": "Attach a PDF or Word file (.pdf, .doc or .docx)."
+    },
+    "submit": "Send my proposal",
+    "sent_title": "Thank you, your proposal has been sent.",
+    "sent_body": "ADAF's team will reply to the e-mail address you gave.",
+    "send_another": "Send another proposal",
+    "privacy": "ADAF uses this information only to reply to your proposal. It is not published.",
+    "offers_title": "Open jobs and calls",
+    "offers_empty": "No opening is available at the moment. Future jobs and internships, volunteering roles and calls will be published here.",
+    "offer_kinds": {
+      "job": "Job",
+      "internship": "Internship",
+      "volunteer": "Volunteering",
+      "call": "Call"
+    },
+    "deadline": "Deadline: {date}",
+    "published": "Published on {date}",
+    "location": "Location: {place}",
+    "see_offer": "See the opening",
+    "all_offers": "All openings",
+    "closed": "This opening closed on {date}.",
+    "apply_title": "Apply",
+    "apply_by_email": "Send your application (CV and cover letter) to",
+    "apply_off": "To apply, write to us from the Contact page, giving the title of the opening.",
+    "consent": "I agree that ADAF may use this information to consider my application.",
+    "apply_submit": "Send my application",
+    "apply_sent_title": "Thank you, your application has been sent.",
+    "apply_sent_body": "ADAF's team will consider it and reply by e-mail.",
+    "apply_privacy": "Your application and CV are sent by e-mail to ADAF, for this recruitment only. The site does not keep them.",
+    "apply_closed": "This opening no longer accepts applications."
   },
   "contact": {
     "meta_title": "Contact – ADAF",

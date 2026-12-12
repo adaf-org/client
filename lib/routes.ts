@@ -27,6 +27,7 @@ export const ROUTES = {
   impact: { folder: "impact", slugs: { en: "impact", fr: "impact" } },
   partners: { folder: "partners", slugs: { en: "partners", fr: "partenaires" } },
   news: { folder: "blog", slugs: { en: "news", fr: "actualites" } },
+  engage: { folder: "get-involved", slugs: { en: "get-involved", fr: "s-engager" } },
   contact: { folder: "contact", slugs: { en: "contact", fr: "contact" } },
 } as const satisfies Record<string, RouteDef>
 
@@ -37,9 +38,7 @@ const routeEntries = Object.entries(ROUTES) as [RouteKey, RouteDef][]
 /** The route whose folder or any localized slug is `segment`. */
 export function routeKeyForSegment(segment: string | undefined): RouteKey | undefined {
   if (!segment) return undefined
-  return routeEntries.find(
-    ([, def]) => def.folder === segment || Object.values(def.slugs).includes(segment),
-  )?.[0]
+  return routeEntries.find(([, def]) => def.folder === segment || Object.values(def.slugs).includes(segment))?.[0]
 }
 
 /** Visitor URL for a route, e.g. href("fr", "news", "my-post") → "/fr/actualites/my-post". */

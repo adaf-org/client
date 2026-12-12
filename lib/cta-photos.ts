@@ -14,7 +14,10 @@ export interface CtaPhoto {
 
 const MAGNIFIC = "https://www.magnific.com/free-photo/"
 
-export const CTA_PHOTOS: Record<RouteKey, CtaPhoto> = {
+/** Pages without the band (see components/global/HideOnContact.tsx). */
+export const NO_CTA_ROUTES = ["contact", "engage"] as const satisfies readonly RouteKey[]
+
+export const CTA_PHOTOS: Record<Exclude<RouteKey, "engage">, CtaPhoto> = {
   home: {
     src: "/images/cta/home.jpg",
     author: "Magnific",
@@ -50,4 +53,9 @@ export const CTA_PHOTOS: Record<RouteKey, CtaPhoto> = {
     author: "wirestock",
     sourceUrl: `${MAGNIFIC}local-market-scene-with-happy-traders_16538591.htm`,
   },
+}
+
+/** The band's photo on the page of `key` (the home page's on any other). */
+export function ctaPhotoFor(key: RouteKey | undefined): CtaPhoto {
+  return key && key !== "engage" ? CTA_PHOTOS[key] : CTA_PHOTOS.home
 }

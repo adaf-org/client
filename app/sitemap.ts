@@ -5,6 +5,7 @@ import { getAllBlogPostSlugs } from '@/actions/blog'
 import { clientEnv } from '@/lib/env'
 import { ROUTES_PAGES } from '@/lib/contants'
 import { locales } from '@/lib/i18n'
+import { openOpportunities } from '@/lib/opportunities'
 import { PROJECTS } from '@/lib/projects'
 import { href, localizePath } from '@/lib/routes'
 
@@ -29,6 +30,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }))
   )
 
+  // Open offers only: a closed one keeps its page but leaves search results.
+  const opportunityEntries = locales.flatMap((locale) =>
+    openOpportunities().map((opportunity) => ({
+      url: `${base}${href(locale, 'engage', opportunity.slug)}`,
+      lastModified: new Date(`${opportunity.publishedOn}T00:00:00Z`),
+      changeFrequency: 'weekly' as const,
+      priority: 0.6,
+    }))
+  )
+
   const blogPostEntries = (
     await Promise.all(
       locales.map(async (locale) => {
@@ -43,5 +54,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     )
   ).flat()
 
-  return [...staticPages, ...projectEntries, ...blogPostEntries]
+  return [...staticPages, ...projectEntries, ...opportunityEntries, ...blogPostEntries]
 }

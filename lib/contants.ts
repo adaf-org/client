@@ -14,6 +14,7 @@ export const ROUTES_PAGES = {
   IMPACT: '/impact',
   PARTNERS: '/partners',
   BLOG: '/blog',
+  GET_INVOLVED: '/get-involved',
   CONTACT: '/contact',
 }
 

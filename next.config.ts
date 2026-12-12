@@ -23,6 +23,11 @@ const nextConfig: NextConfig = {
     ],
   },
   experimental: {
+    // CVs sent with an application (4 MB at most, see lib/schemas/application.ts);
+    // Vercel refuses request bodies over 4.5 MB.
+    serverActions: {
+      bodySizeLimit: "4.4mb",
+    },
     staleTimes: {
       dynamic: 30,
       static: 180,

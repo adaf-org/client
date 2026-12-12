@@ -25,6 +25,7 @@
     "partners": "Partenaires",
     "news": "Actualités",
     "contact": "Contact",
+    "engage": "S'engager",
     "donate": "Faire un don"
   },
   "menu": {
@@ -34,7 +35,8 @@
     "impact": "Notre Impact",
     "partners": "Nos Partenaires",
     "news": "Actualités",
-    "contact": "Nous Contacter"
+    "contact": "Nous Contacter",
+    "engage": "S'engager"
   },
   "common": {
     "read_more": "Lire Plus",
@@ -191,6 +193,93 @@
     "magazine_contact": "Nous contacter",
     "news_soon": "Aucune actualité n'est encore publiée : les nouvelles de l'ADAF paraîtront ici. En attendant, découvrez les projets que nous menons.",
     "projects_title": "Nos projets sur le terrain"
+  },
+  "engage": {
+    "meta_title": "S'engager avec l'ADAF",
+    "meta_description": "Proposer un partenariat, devenir bénévole ou postuler à une offre de l'ADAF.",
+    "title": "S'engager à nos côtés",
+    "intro": "Institutions, entreprises, bénévoles ou candidats : il y a plusieurs façons d'agir avec l'ADAF pour le développement des communautés.",
+    "ways_title": "Comment agir avec nous",
+    "ways": {
+      "partnership": {
+        "title": "Devenir partenaire",
+        "body": "Institutions, entreprises, fondations et bailleurs : soutenez un réseau comme les MUFFA, financez un projet ou apportez une expertise.",
+        "action": "Proposer un partenariat"
+      },
+      "volunteering": {
+        "title": "Devenir bénévole",
+        "body": "Mettez vos compétences au service de nos programmes : formation, comptabilité, informatique, communication.",
+        "action": "Proposer votre aide"
+      },
+      "work": {
+        "title": "Travailler avec nous",
+        "body": "Offres d'emploi et de stage, missions bénévoles et appels à candidatures ou à propositions.",
+        "action": "Voir les offres"
+      }
+    },
+    "form_title": "Écrivez-nous",
+    "form_intro": "Présentez votre proposition : l'équipe de l'ADAF vous répondra par e-mail.",
+    "form_off": "Pour nous faire part de votre proposition, écrivez-nous depuis la page Contact.",
+    "form_off_link": "Aller à la page Contact",
+    "kind_legend": "Vous souhaitez",
+    "kinds": {
+      "partnership": "Proposer un partenariat",
+      "volunteering": "Devenir bénévole"
+    },
+    "fields": {
+      "kind": "Type de proposition",
+      "name": "Nom et prénom",
+      "email": "Adresse e-mail",
+      "phone": "Téléphone",
+      "organization": "Organisation",
+      "message": "Votre message",
+      "cv": "Votre CV",
+      "consent": "Consentement"
+    },
+    "hints": {
+      "phone": "Facultatif, avec l'indicatif du pays.",
+      "organization": "Obligatoire pour un partenariat.",
+      "message": "Votre projet, ou vos compétences et disponibilités : 20 caractères au minimum.",
+      "cover": "Votre lettre de motivation : 20 caractères au minimum.",
+      "cv": "PDF ou Word, 4 Mo au maximum.",
+      "cv_again": "Par sécurité, le fichier n'est pas conservé : choisissez-le à nouveau."
+    },
+    "errors": {
+      "invalid_phone": "Saisissez un numéro de téléphone valide, avec l'indicatif du pays.",
+      "invalid_choice": "Choisissez une option.",
+      "consent_required": "Cochez cette case pour envoyer votre candidature.",
+      "file_required": "Joignez votre CV.",
+      "file_too_large": "Ce fichier dépasse 4 Mo.",
+      "file_type": "Joignez un fichier PDF ou Word (.pdf, .doc ou .docx)."
+    },
+    "submit": "Envoyer ma proposition",
+    "sent_title": "Merci, votre proposition a bien été envoyée.",
+    "sent_body": "L'équipe de l'ADAF vous répondra à l'adresse e-mail indiquée.",
+    "send_another": "Envoyer une autre proposition",
+    "privacy": "L'ADAF utilise ces informations uniquement pour répondre à votre proposition. Elles ne sont pas publiées.",
+    "offers_title": "Offres et appels en cours",
+    "offers_empty": "Aucune offre n'est ouverte pour le moment. Les prochaines offres d'emploi et de stage, missions bénévoles et appels seront publiés ici.",
+    "offer_kinds": {
+      "job": "Emploi",
+      "internship": "Stage",
+      "volunteer": "Bénévolat",
+      "call": "Appel"
+    },
+    "deadline": "Date limite : {date}",
+    "published": "Publiée le {date}",
+    "location": "Lieu : {place}",
+    "see_offer": "Voir l'offre",
+    "all_offers": "Toutes les offres",
+    "closed": "Cette offre est close depuis le {date}.",
+    "apply_title": "Postuler",
+    "apply_by_email": "Envoyez votre candidature (CV et lettre de motivation) à",
+    "apply_off": "Pour postuler, écrivez-nous depuis la page Contact en indiquant l'intitulé de l'offre.",
+    "consent": "J'accepte que l'ADAF utilise ces informations pour étudier ma candidature.",
+    "apply_submit": "Envoyer ma candidature",
+    "apply_sent_title": "Merci, votre candidature a bien été envoyée.",
+    "apply_sent_body": "L'équipe de l'ADAF l'étudiera et vous répondra par e-mail.",
+    "apply_privacy": "Votre candidature et votre CV sont transmis par e-mail à l'ADAF, pour ce recrutement uniquement. Le site ne les conserve pas.",
+    "apply_closed": "Cette offre n'accepte plus de candidatures."
   },
   "contact": {
     "meta_title": "Contact – ADAF",
