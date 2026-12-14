@@ -36,7 +36,7 @@ function isCurrent(pathname: string, item: NavItem) {
 }
 
 const barLink =
-  "relative inline-flex items-center gap-1 whitespace-nowrap py-2 font-semibold text-ink no-underline transition-colors hover:text-heart-ink after:absolute after:inset-x-0 after:-bottom-px after:h-[3px] after:rounded-full after:bg-heart after:opacity-0"
+  "relative inline-flex items-center gap-1 whitespace-nowrap py-2 text-sm font-semibold lg:text-base text-ink no-underline transition-colors hover:text-heart-ink after:absolute after:inset-x-0 after:-bottom-px after:h-[3px] after:rounded-full after:bg-heart after:opacity-0"
 const barCurrent = "text-heart-ink after:opacity-100"
 const stackLink = "block rounded-md px-3 py-3 text-xl font-semibold text-ink no-underline transition-colors hover:text-heart-ink"
 const stackCurrent = "bg-mist text-heart-ink"
@@ -66,7 +66,7 @@ export function HeaderNav({ items, label, layout = "bar", className, onNavigate 
 
   return (
     <nav aria-label={label} className={className}>
-      <ul className={cn(bar ? "flex items-center gap-5 xl:gap-7" : "flex flex-col gap-1")}>
+      <ul className={cn(bar ? "flex items-center gap-3 lg:gap-5 xl:gap-7" : "flex flex-col gap-1")}>
         {items.map((entry) => {
           if (!isGroup(entry)) return <li key={entry.key}>{link(entry)}</li>
 

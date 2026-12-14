@@ -33,7 +33,9 @@ export function LanguageLinks({ locale, labels, className }: Readonly<LanguageLi
               aria-label={labels[other]?.full}
               className="inline-flex min-h-11 items-center rounded-md border border-line px-3 text-sm font-semibold text-ink no-underline transition-colors hover:border-heart-ink hover:text-heart-ink"
             >
-              {labels[other]?.short ?? localeInfo[other].nativeName}
+              {/* On tablets the menu bar needs the room: the language code only (the aria-label keeps the full name). */}
+              <span className="md:max-lg:hidden">{labels[other]?.short ?? localeInfo[other].nativeName}</span>
+              <span className="hidden uppercase md:max-lg:inline">{other}</span>
             </Link>
           </li>
         ))}
