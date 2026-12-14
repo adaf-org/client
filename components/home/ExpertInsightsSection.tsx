@@ -39,7 +39,7 @@ export function ExpertInsightsSection({ data, images = [] }: Readonly<ExpertInsi
             <li key={`${insight.title}-${index}`}>
               <article>
                 {image && (
-                  <div className="relative mb-5 aspect-[3/2] overflow-hidden rounded-md bg-mist">
+                  <div className="relative mb-5 aspect-[3/2] overflow-hidden rounded-md bg-mist saver:hidden">
                     <Image
                       src={image}
                       alt={images[index] ? "" : (insight.image?.alt ?? "")}

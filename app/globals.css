@@ -1,4 +1,8 @@
 @import "tailwindcss";
+
+/* Data-saver mode (lib/data-saver.ts): `saver:hidden` on a decorative photo
+   collapses its box, and its lazy image is then never requested. */
+@custom-variant saver (&:where([data-saver] *));
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
 
@@ -204,13 +208,7 @@
     }
   }
 
-  /* Data-saver mode (lib/data-saver.ts). A hidden lazy image is never
-     requested; eager ones (the first photo of a page) load anyway, so they stay.
-     Photos that carry information (non-empty alt) stay too. */
-  html[data-saver] img[alt=""][loading="lazy"] {
-    display: none;
-  }
-
+  /* Data-saver mode: no animation (photos: see the `saver` variant above). */
   html[data-saver] *,
   html[data-saver] *::before,
   html[data-saver] *::after {

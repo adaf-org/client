@@ -40,9 +40,10 @@ function FigureTile({ figure, locale, tone }: Readonly<{ figure: KeyFigure; loca
 }
 
 function PhotoTile({ src, className }: Readonly<{ src: string | null; className?: string }>) {
-  if (!src) return <div aria-hidden="true" className={cn("rounded-lg bg-mist", className)} />
+  // Data saver: phones drop the photos; wider grids keep the tile's place.
+  if (!src) return <div aria-hidden="true" className={cn("rounded-lg bg-mist saver:max-md:hidden", className)} />
   return (
-    <div className={cn("relative overflow-hidden rounded-lg bg-mist", className)}>
+    <div className={cn("relative overflow-hidden rounded-lg bg-mist saver:max-md:hidden", className)}>
       <Image src={src} alt="" fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" />
     </div>
   )

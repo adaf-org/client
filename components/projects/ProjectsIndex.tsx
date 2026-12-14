@@ -33,7 +33,7 @@ export function ProjectsIndex({ dict, locale }: Readonly<{ dict: Dictionary; loc
             const when = projectWhen(project, dict, locale)
             return (
               <li key={project.slug} className="group relative flex flex-col">
-                <div className="relative aspect-[3/2] overflow-hidden rounded-lg bg-mist">
+                <div className="relative aspect-[3/2] overflow-hidden rounded-lg bg-mist saver:hidden">
                   <Image
                     src={cover.src}
                     alt=""

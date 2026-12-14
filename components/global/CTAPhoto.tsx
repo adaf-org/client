@@ -12,7 +12,7 @@ export function CTAPhoto() {
   const photo = ctaPhotoFor(routeKeyForSegment(segment))
 
   return (
-    <div className="relative hidden aspect-[4/3] overflow-hidden rounded-lg md:col-span-5 md:block">
+    <div className="relative hidden aspect-[4/3] overflow-hidden rounded-lg md:col-span-5 md:block saver:md:hidden">
       <Image src={photo.src} alt="" fill sizes="(min-width: 1200px) 480px, 40vw" className="object-cover" />
     </div>
   )

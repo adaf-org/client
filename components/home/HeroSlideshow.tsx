@@ -80,6 +80,8 @@ export function HeroSlideshow({ images, labels, className }: Readonly<HeroSlides
             className={cn(
               "object-cover transition-opacity duration-1000 ease-out motion-reduce:transition-none",
               index === current ? "opacity-100" : "opacity-0",
+              // Data saver: only the first photo, which loads with the page anyway.
+              index > 0 && "saver:hidden",
             )}
           />
         ) : null,

@@ -40,7 +40,7 @@ export function ArticleCard({
     >
       <div
         className={cn(
-          "relative mb-5 aspect-[3/2] overflow-hidden rounded-md bg-mist",
+          "relative mb-5 aspect-[3/2] overflow-hidden rounded-md bg-mist saver:hidden",
           featured && "md:col-span-7 md:mb-0",
         )}
       >

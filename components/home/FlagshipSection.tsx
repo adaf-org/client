@@ -57,7 +57,7 @@ export function FlagshipSection({ locale, image, linkLabel, mottoLabel }: Readon
 
         <figure className="mx-auto w-full max-w-md md:col-span-5 md:max-w-none">
           {image && (
-            <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-lg saver:hidden">
               <Image src={image} alt="" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
             </div>
           )}

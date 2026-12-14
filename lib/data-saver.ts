@@ -1,8 +1,8 @@
 /**
  * Data-saver mode (plan phase 8): for visitors on slow or metered connections.
  * When on, <html> carries `data-saver`, and the site:
- * - hides decorative photos (empty alt), which are then never downloaded,
- *   since they are lazy-loaded (see app/globals.css);
+ * - hides decorative photos marked `saver:hidden` (Tailwind variant in
+ *   app/globals.css); being lazy-loaded, they are then never downloaded;
  * - stops the hero slideshow and the photo tiles, so no further photos load;
  * - drops animations, as for prefers-reduced-motion.
  *

@@ -4,7 +4,8 @@ import type { CSSProperties } from "react"
  * The warm paper texture of the previous site, fixed behind every page.
  * Texture SVGs are self-hosted in public/textures (first served from cdn.magicpatterns.com).
  * Sections with the "white" tone are transparent so it shows through;
- * coloured bands (brand, mist, ink) paint over it.
+ * coloured bands (brand, mist, ink) paint over it. Data saver drops the four
+ * texture images (about 60 KB); the paper colour and grain stay.
  */
 const TEXTURE_LAYERS: {
   src: string
@@ -65,7 +66,7 @@ export function TextureBackground() {
       {TEXTURE_LAYERS.map((layer) => (
         <div
           key={layer.src}
-          className="absolute h-[120vh] w-[120vw] mix-blend-multiply"
+          className="absolute h-[120vh] w-[120vw] mix-blend-multiply saver:hidden"
           style={{
             ...layer.position,
             transform: `scale(${layer.scale}) rotate(${layer.rotation}deg)`,

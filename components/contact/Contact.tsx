@@ -173,7 +173,7 @@ export function Contact({ footer, dict, locale, formEnabled }: Readonly<ContactP
               />
             </div>
             {/* Stretches to the form's height on wide screens; left out on small ones. */}
-            <div className="relative hidden overflow-hidden rounded-lg lg:col-span-5 lg:block">
+            <div className="relative hidden overflow-hidden rounded-lg lg:col-span-5 lg:block saver:lg:hidden">
               <Image src={FORM_PHOTO.src} alt="" fill sizes="(min-width: 1024px) 40vw, 0px" className="object-cover" />
             </div>
           </div>

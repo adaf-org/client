@@ -106,7 +106,8 @@ export function FieldsOfAction({
                     <Tile
                       order={index * 2}
                       className={cn(
-                        "relative aspect-[16/9] overflow-hidden bg-line md:col-span-2 md:aspect-auto",
+                        // Data saver: phones drop the photo; wider grids keep its place.
+                        "relative aspect-[16/9] overflow-hidden bg-line saver:max-md:hidden md:col-span-2 md:aspect-auto",
                         flip && "md:col-start-3",
                         tile.photo,
                       )}
