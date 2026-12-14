@@ -3,7 +3,9 @@
 import Image from "next/image"
 import { Pause, Play } from "lucide-react"
 import { useCallback, useEffect, useState } from "react"
+import { prefersStill } from "@/lib/data-saver"
 import { cn } from "@/lib/utils"
+import { useDataSaver } from "@/components/global/useDataSaver"
 
 interface HeroSlideshowProps {
   images: string[]
@@ -24,28 +26,38 @@ const INTERVAL_MS = 6000
  * no autoplay when the visitor asked for reduced motion, and the show holds
  * while the pointer or keyboard focus is on its controls. The photos are
  * decorative (the title says what ADAF does), so they carry no alt text.
+ *
+ * A photo is only requested once it is shown, or is next while the show plays;
+ * in data-saver mode the show starts paused, so only the first one loads.
  */
 export function HeroSlideshow({ images, labels, className }: Readonly<HeroSlideshowProps>) {
   const [current, setCurrent] = useState(0)
   const [playing, setPlaying] = useState(true)
   const [held, setHeld] = useState(false)
+  const [shown, setShown] = useState<readonly number[]>([0])
+  const saver = useDataSaver()
   const count = images.length
 
-  // Respect reduced motion: start paused (the visitor can still press play).
+  // Reduced motion or data saver: start paused (the visitor can still press
+  // play), and pause when data saver is turned on.
   useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)")
-    if (!query.matches) return
+    if (!prefersStill()) return
     const frame = requestAnimationFrame(() => setPlaying(false))
     return () => cancelAnimationFrame(frame)
+  }, [saver])
+
+  const goTo = useCallback((index: number) => {
+    setCurrent(index)
+    setShown((list) => (list.includes(index) ? list : [...list, index]))
   }, [])
 
   useEffect(() => {
     if (!playing || held || count < 2) return
-    const timer = window.setTimeout(() => setCurrent((index) => (index + 1) % count), INTERVAL_MS)
+    const timer = window.setTimeout(() => goTo((current + 1) % count), INTERVAL_MS)
     return () => window.clearTimeout(timer)
-  }, [playing, held, current, count])
+  }, [playing, held, current, count, goTo])
 
-  const goTo = useCallback((index: number) => setCurrent(index), [])
+  const next = (current + 1) % count
 
   if (!count) return null
 
@@ -56,20 +68,22 @@ export function HeroSlideshow({ images, labels, className }: Readonly<HeroSlides
       aria-label={labels.region}
       className={cn("relative overflow-hidden bg-brand", className)}
     >
-      {images.map((src, index) => (
-        <Image
-          key={src}
-          src={src}
-          alt=""
-          fill
-          priority={index === 0}
-          sizes="100vw"
-          className={cn(
-            "object-cover transition-opacity duration-1000 ease-out motion-reduce:transition-none",
-            index === current ? "opacity-100" : "opacity-0",
-          )}
-        />
-      ))}
+      {images.map((src, index) =>
+        shown.includes(index) || (playing && index === next) ? (
+          <Image
+            key={src}
+            src={src}
+            alt=""
+            fill
+            priority={index === 0}
+            sizes="100vw"
+            className={cn(
+              "object-cover transition-opacity duration-1000 ease-out motion-reduce:transition-none",
+              index === current ? "opacity-100" : "opacity-0",
+            )}
+          />
+        ) : null,
+      )}
 
       {count > 1 && (
         <div

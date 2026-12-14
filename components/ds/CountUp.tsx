@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import { prefersStill } from "@/lib/data-saver"
 
 interface CountUpProps {
   value: number
@@ -33,7 +34,7 @@ export function CountUp({ value, locale, decimals = 0, suffix = "", plain, still
 
   useEffect(() => {
     const element = ref.current
-    if (!element || still || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (!element || still || prefersStill()) return
     // Only animate figures that start off-screen, so nothing visible jumps back to zero.
     if (element.getBoundingClientRect().top < window.innerHeight) return
 

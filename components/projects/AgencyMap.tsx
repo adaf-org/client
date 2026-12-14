@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic"
 import { useMemo, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
+import { prefersStill } from "@/lib/data-saver"
 
 export interface MapAgency {
   name: string
@@ -61,7 +62,7 @@ export function AgencyMap({ agencies, labels }: Readonly<{ agencies: MapAgency[]
     setSelected(index)
     setFocus([index])
     // On small screens the map sits above the list: bring it back into view.
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const reduce = prefersStill()
     mapBox.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" })
   }
 

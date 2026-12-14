@@ -203,6 +203,22 @@
       scroll-behavior: auto !important;
     }
   }
+
+  /* Data-saver mode (lib/data-saver.ts). A hidden lazy image is never
+     requested; eager ones (the first photo of a page) load anyway, so they stay.
+     Photos that carry information (non-empty alt) stay too. */
+  html[data-saver] img[alt=""][loading="lazy"] {
+    display: none;
+  }
+
+  html[data-saver] *,
+  html[data-saver] *::before,
+  html[data-saver] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 .no-visible-scrollbar {

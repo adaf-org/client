@@ -2,6 +2,7 @@
 
 import Image from "next/image"
 import { motion, useInView, useReducedMotion } from "motion/react"
+import { useDataSaver } from "@/components/global/useDataSaver"
 import { Pause, Play } from "lucide-react"
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react"
 import { cn } from "@/lib/utils"
@@ -25,7 +26,9 @@ export function LiveTilesProvider({
   children,
 }: Readonly<{ labels: { pause: string; play: string }; className?: string; children: ReactNode }>) {
   const [paused, setPaused] = useState(false)
-  const still = useReducedMotion() ?? false
+  // Data saver stops the tiles too: each turn would load another photo.
+  const saver = useDataSaver()
+  const still = (useReducedMotion() ?? false) || saver
 
   return (
     <LiveTilesContext.Provider value={{ paused, still }}>
@@ -100,7 +103,10 @@ export function LivePhoto({
           transition={{ duration: still ? 0 : 0.9, ease: FACE_EASE, opacity: { duration: index === current ? 0 : 0.9 } }}
           style={{ zIndex: index === current ? 2 : index === previous ? 1 : 0 }}
         >
-          <Image src={src} alt="" fill sizes={sizes} className={cn("object-cover", index === 0 && focus)} />
+          {/* Only the photos in play are requested: shown, leaving, or next. */}
+          {(index === current || index === previous || (!still && index === (current + 1) % photos.length)) && (
+            <Image src={src} alt="" fill sizes={sizes} className={cn("object-cover", index === 0 && focus)} />
+          )}
         </motion.div>
       ))}
     </div>
@@ -147,7 +153,8 @@ export function Tile({
   className,
   children,
 }: Readonly<{ order: number; className?: string; children: ReactNode }>) {
-  const still = useReducedMotion()
+  const saver = useDataSaver()
+  const still = (useReducedMotion() ?? false) || saver
 
   return (
     <motion.div

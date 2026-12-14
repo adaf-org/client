@@ -12,6 +12,7 @@ import { typeset } from "@/lib/typography"
 import { HideOnContact } from "./HideOnContact"
 import { CTASection } from "./CTASection"
 import { LocalizedLink } from "./LocalizedLink"
+import { DataSaverToggle } from "./DataSaverToggle"
 
 interface FooterProps {
   footer: FooterType
@@ -117,6 +118,7 @@ export function Footer({ footer, dict, locale }: Readonly<FooterProps>) {
             <p>
               © {new Date().getFullYear()} {footer.copyright_text}
             </p>
+            <DataSaverToggle label={dict.footer.data_saver} hint={dict.footer.data_saver_hint} />
             {legalLinks.length > 0 && (
               <ul aria-label={dict.footer.legal} className="flex flex-wrap gap-x-5 gap-y-2">
                 {legalLinks.map((link) => (

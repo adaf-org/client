@@ -15,7 +15,9 @@
     "follow": "Nous suivre",
     "address": "Adresse",
     "legal": "Informations légales",
-    "motto": "Un coup de main et de tout cœur"
+    "motto": "Un coup de main et de tout cœur",
+    "data_saver": "Économie de données",
+    "data_saver_hint": "Moins de photos, pas d'animation"
   },
   "navigation": {
     "home": "Accueil",

@@ -15,7 +15,9 @@
     "follow": "Follow us",
     "address": "Address",
     "legal": "Legal information",
-    "motto": "A helping hand, given with all our heart"
+    "motto": "A helping hand, given with all our heart",
+    "data_saver": "Data saver",
+    "data_saver_hint": "Fewer photos, no animation"
   },
   "navigation": {
     "home": "Home",

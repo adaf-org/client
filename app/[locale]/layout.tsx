@@ -14,6 +14,7 @@ import { isUsableProfileUrl, splitContacts } from "@/lib/utils"
 import { orNotFound } from "@/lib/api.client"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { atkinson, atkinsonItalic } from "@/lib/fonts"
+import { DATA_SAVER_SCRIPT } from "@/lib/data-saver"
 
 const defaultUrl = clientEnv.CLIENT_URL
 
@@ -133,6 +134,8 @@ export default async function RootLayout({ children, params }: Readonly<RootLayo
   return (
     <html lang={locale} className={`${atkinson.variable} ${atkinsonItalic.variable}`} suppressHydrationWarning>
       <head>
+        {/* Before first paint, so hidden photos are never requested. */}
+        <script dangerouslySetInnerHTML={{ __html: DATA_SAVER_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
