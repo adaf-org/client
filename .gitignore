@@ -47,3 +47,6 @@ mprocs.log
 /test-results/
 /playwright-report/
 /blob-report/
+
+# generated WebP copies of public/images (scripts/optimize-images.mjs)
+/public/images-opt/

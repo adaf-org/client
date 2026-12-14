@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { routeRedirects, routeRewrites } from "./lib/routes";
+import imageWidths from "./lib/image-widths.json";
 
 const nextConfig: NextConfig = {
   // Localized URLs (/fr/a-propos → app/[locale]/about); see lib/routes.ts.
@@ -10,9 +11,13 @@ const nextConfig: NextConfig = {
     return { beforeFiles: [], afterFiles: routeRewrites(), fallback: [] };
   },
   images: {
-    // Cloudinary resizes and converts images on its CDN; see lib/cloudinary-loader.ts.
+    // Cloudinary resizes and converts CMS images on its CDN; the site's own
+    // photos use WebP copies made at build time. See lib/cloudinary-loader.ts.
     loader: "custom",
     loaderFile: "./lib/cloudinary-loader.ts",
+    // The only widths requested, so the build makes a copy for each of them.
+    deviceSizes: imageWidths.deviceSizes,
+    imageSizes: imageWidths.imageSizes,
     remotePatterns: [
       {
         protocol: "https",
