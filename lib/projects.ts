@@ -12,7 +12,7 @@ type Text = Record<Locale, string>
  * left empty and not shown. The spec asks for at least 9 projects, filterable
  * by field, region and status: filters come once there are enough projects.
  *
- * Photos are Unsplash stock (free licence, attribution not required), kept
+ * Photos are Unsplash or Magnific stock (free licences), kept
  * in public/images/projects/ until ADAF sends field photos. Sources are kept
  * for the record and not shown.
  */
@@ -112,8 +112,11 @@ export const PROJECTS: Project[] = [
     photos: [
       {
         src: "/images/projects/muffa-1.jpg",
-        alt: { fr: "Une commerçante à son étal de tomates", en: "A trader at her tomato stall" },
-        sourceUrl: `${UNSPLASH}zlZnNIS7eDk`,
+        alt: {
+          fr: "Une jeune femme souriante règle un achat avec son téléphone et sa carte bancaire",
+          en: "A smiling young woman pays with her phone and bank card",
+        },
+        sourceUrl: "https://www.magnific.com/free-photo/african-female-happily-shopping-online-using-laptop-smartphone-while-holding-her-credit-card_13902135.htm",
       },
       {
         src: "/images/projects/muffa-2.jpg",
@@ -213,13 +216,19 @@ export const PROJECTS: Project[] = [
     photos: [
       {
         src: "/images/projects/mc2-1.jpg",
-        alt: { fr: "Une paysanne au travail dans son champ", en: "A farmer at work in her field" },
-        sourceUrl: `${UNSPLASH}QYcSeY7vuZM`,
+        alt: {
+          fr: "Un conseiller reçoit une cliente à son bureau",
+          en: "An adviser meets a client at his desk",
+        },
+        sourceUrl: "https://www.magnific.com/free-photo/business-executives-interacting-with-each-other_8405418.htm",
       },
       {
         src: "/images/projects/mc2-2.jpg",
-        alt: { fr: "Un agriculteur dans son champ", en: "A farmer in his field" },
-        sourceUrl: `${UNSPLASH}1AoGjqdyDLU`,
+        alt: {
+          fr: "Une poignée de main entre un conseiller et un client après la signature d'un contrat",
+          en: "An adviser and a client shake hands after signing an agreement",
+        },
+        sourceUrl: "https://www.magnific.com/free-photo/banker-advisor-shaking-hands-with-his-senior-client-after-signing-pension-plan_258661791.htm",
       },
       {
         src: "/images/projects/mc2-3.jpg",

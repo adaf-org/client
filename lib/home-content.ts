@@ -14,7 +14,6 @@ export type HomeImageSlot =
   | "hero-1"
   | "hero-2"
   | "hero-3"
-  | "hero-4"
   | "mosaic-1"
   | "mosaic-2"
   | "field-microfinance"
@@ -27,8 +26,13 @@ export type HomeImageSlot =
   | "insight-2"
   | "insight-3"
 
-/** Hero slideshow, in order. */
-export const HERO_SLIDES: HomeImageSlot[] = ["hero-1", "hero-2", "hero-3", "hero-4"]
+/**
+ * Hero slideshow, in order: what visitors see first. Institutional photos
+ * (leaders at work, a boardroom, a forum) so the site reads as an established
+ * foundation; the people ADAF supports come further down. Subjects sit on the
+ * right: the hero card covers the left half on wide screens.
+ */
+export const HERO_SLIDES: HomeImageSlot[] = ["hero-1", "hero-2", "hero-3"]
 
 /** Photos for the CMS expert insights, by position, until the CMS images are replaced. */
 export const INSIGHT_SLOTS: HomeImageSlot[] = ["insight-1", "insight-2", "insight-3"]
@@ -135,11 +139,7 @@ export const FIELDS: Field[] = [
       fr: "Organisation des producteurs en coopératives, assistance technique aux projets agricoles et appui à la recherche agricole.",
       en: "Organising farmers into cooperatives, technical support for farming projects and backing for agricultural research.",
     },
-    morePhotos: [
-      "/images/about/why-1.jpg",
-      "/images/projects/mc2-3.jpg",
-      "/images/projects/mc2-4.jpg",
-    ],
+    morePhotos: ["/images/projects/mc2-3.jpg", "/images/projects/mc2-4.jpg"],
     facts: {
       fr: [
         "Plus d'une dizaine de coopératives de producteurs",

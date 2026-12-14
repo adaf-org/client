@@ -18,7 +18,7 @@ export const WHY_PHOTOS: ReasonPhoto[] = [
   {
     src: "/images/about/why-1.jpg",
     author: "Magnific",
-    sourceUrl: `${MAGNIFIC}medium-shot-smiley-man-picking-cocoa-beans_19673454.htm`,
+    sourceUrl: `${MAGNIFIC}medium-shot-community-working-together_13658962.htm`,
   },
   // Programmes adapted to communities' real needs
   {

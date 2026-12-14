@@ -25,7 +25,7 @@ const STAND_INS: Partial<Record<HomeImageSlot, string>> = {
 }
 
 /**
- * Where each local photo comes from (Magnific stock). Not shown on the site,
+ * Where each local photo comes from (Magnific or Unsplash stock). Not shown on the site,
  * by ADAF's choice: kept so every photo can be traced back to its licence.
  * Magnific's free licence asks for attribution; a Premium plan lifts that.
  * Update this list when a file in public/images/home/ changes.
@@ -38,17 +38,16 @@ export interface ImageCredit {
 const MAGNIFIC = "https://www.magnific.com/free-photo/"
 
 export const PHOTO_SOURCES: Partial<Record<HomeImageSlot, ImageCredit>> = {
-  "hero-1": { author: "Magnific", sourceUrl: `${MAGNIFIC}countryside-workers-together-field_11290768.htm` },
-  "hero-2": { author: "wirestock", sourceUrl: `${MAGNIFIC}local-market-scene-with-happy-traders_16538591.htm` },
-  "hero-3": { author: "Magnific", sourceUrl: `${MAGNIFIC}countryside-people-pushing-wheelbarrow_11290705.htm` },
-  "hero-4": { author: "Magnific", sourceUrl: `${MAGNIFIC}happy-people-working-as-team_13658941.htm` },
-  "insight-1": { author: "Magnific", sourceUrl: `${MAGNIFIC}countryside-people-out-field-together_11290707.htm` },
+  "hero-1": { author: "Iwaria Inc. (Unsplash)", sourceUrl: "https://unsplash.com/photos/M7ALc3UuX_g" },
+  "hero-2": { author: "Christina @ wocintechchat.com (Unsplash)", sourceUrl: "https://unsplash.com/photos/faEfWCdOKIg" },
+  "hero-3": { author: "Ufoma Ojo (Unsplash)", sourceUrl: "https://unsplash.com/photos/MDcaad-_hv0" },
+  "insight-1": { author: "Magnific", sourceUrl: `${MAGNIFIC}close-up-colleagues-discussing_15479695.htm` },
   "insight-2": {
     author: "ASphotofamily",
     sourceUrl: `${MAGNIFIC}young-african-dressmaker-woman-sews-clothes-sewing-machine-tailor-office-black-seamstress-women_26152741.htm`,
   },
-  "insight-3": { author: "wirestock", sourceUrl: `${MAGNIFIC}african-farmer-taking-notes-farm_30222027.htm` },
-  "mosaic-1": { author: "Magnific", sourceUrl: `${MAGNIFIC}countryside-woman-working-field_11290712.htm` },
+  "insight-3": { author: "Magnific", sourceUrl: `${MAGNIFIC}medium-shot-students-with-notebook_13360567.htm` },
+  "mosaic-1": { author: "Magnific", sourceUrl: `${MAGNIFIC}medium-shot-smiley-woman-market_11621480.htm` },
   "mosaic-2": { author: "Magnific", sourceUrl: `${MAGNIFIC}close-up-smiley-woman-making-food_11241194.htm` },
   "field-microfinance": { author: "Magnific", sourceUrl: `${MAGNIFIC}medium-shot-women-market_11241140.htm` },
   "field-agriculture": { author: "Magnific", sourceUrl: `${MAGNIFIC}countryside-worker-holding-basket-with-peanuts_11290700.htm` },

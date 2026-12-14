@@ -21,12 +21,12 @@ export const CTA_PHOTOS: Record<Exclude<RouteKey, "engage">, CtaPhoto> = {
   home: {
     src: "/images/cta/home.jpg",
     author: "Magnific",
-    sourceUrl: `${MAGNIFIC}medium-shot-farmers-nature_19673430.htm`,
+    sourceUrl: `${MAGNIFIC}medium-shot-smiley-woman-outdoors_24747805.htm`,
   },
   about: {
     src: "/images/cta/about.jpg",
-    author: "Unsplash",
-    sourceUrl: "https://unsplash.com/photos/m0DUL38R49Y",
+    author: "Magnific",
+    sourceUrl: `${MAGNIFIC}african-woman-teaching-children-class_13106491.htm`,
   },
   projects: {
     src: "/images/cta/projects.jpg",
@@ -35,8 +35,8 @@ export const CTA_PHOTOS: Record<Exclude<RouteKey, "engage">, CtaPhoto> = {
   },
   impact: {
     src: "/images/home/insight-3.jpg",
-    author: "wirestock",
-    sourceUrl: `${MAGNIFIC}african-farmer-taking-notes-farm_30222027.htm`,
+    author: "Magnific",
+    sourceUrl: `${MAGNIFIC}medium-shot-students-with-notebook_13360567.htm`,
   },
   partners: {
     src: "/images/cta/partners.jpg",
@@ -50,8 +50,8 @@ export const CTA_PHOTOS: Record<Exclude<RouteKey, "engage">, CtaPhoto> = {
   },
   contact: {
     src: "/images/home/hero-2.jpg",
-    author: "wirestock",
-    sourceUrl: `${MAGNIFIC}local-market-scene-with-happy-traders_16538591.htm`,
+    author: "Christina @ wocintechchat.com (Unsplash)",
+    sourceUrl: "https://unsplash.com/photos/faEfWCdOKIg",
   },
 }
 

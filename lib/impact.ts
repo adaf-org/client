@@ -24,7 +24,7 @@ export const IMPACT_DATES: Partial<Record<string, Record<Locale, string>>> = {
 export interface ImpactPhoto {
   src: string
   alt: Record<Locale, string>
-  /** Kept for the record (Unsplash licence, no credit required); not shown on the site. */
+  /** Kept for the record (Unsplash or Magnific free licence); not shown on the site. */
   sourceUrl: string
 }
 
@@ -45,26 +45,26 @@ export const IMPACT_PHOTOS: Partial<Record<string, ImpactPhoto>> = {
   muffa: {
     src: "/images/impact/muffa.jpg",
     alt: {
-      fr: "Des femmes assises côte à côte sur un banc, de dos, pendant une réunion en plein air",
-      en: "Women sitting side by side on a bench, seen from behind, at an outdoor meeting",
+      fr: "Au marché, une commerçante montre un paiement sur son téléphone à une cliente",
+      en: "At the market, a trader shows a customer a payment on her phone",
     },
-    sourceUrl: `${UNSPLASH}STAQR34QLeI`,
+    sourceUrl: "https://www.magnific.com/free-photo/shallow-focus-african-female-seller-showing-content-phone-customer-market_14191815.htm",
   },
   mc2: {
     src: "/images/impact/mc2.jpg",
     alt: {
-      fr: "Une agricultrice souriante récolte des feuilles de légumes dans son champ",
-      en: "A smiling farmer harvests leafy vegetables in her field",
+      fr: "Au marché, un commerçant souriant effectue une opération sur son téléphone",
+      en: "At the market, a smiling trader makes a transaction on his phone",
     },
-    sourceUrl: `${UNSPLASH}HzdCcbUDCbo`,
+    sourceUrl: "https://www.magnific.com/free-photo/medium-shot-smiley-man-with-smartphone_11241150.htm",
   },
   mitfund: {
     src: "/images/impact/mitfund.jpg",
     alt: {
-      fr: "Une commerçante range des pièces de pagne sur son étal",
-      en: "A trader arranges lengths of wax-print fabric on her stall",
+      fr: "Une cliente règle par carte sur un terminal de paiement que lui tend un conseiller",
+      en: "A client pays by card on a payment terminal held out by an adviser",
     },
-    sourceUrl: `${UNSPLASH}tvTFMDwH-cQ`,
+    sourceUrl: "https://www.magnific.com/free-photo/guest-does-nfc-payment-pos_136129652.htm",
   },
 }
 
