@@ -40,6 +40,10 @@
     "contact": "Contact Us",
     "engage": "Get involved"
   },
+  "menu_groups": {
+    "who": "Who we are",
+    "work": "Our work"
+  },
   "common": {
     "read_more": "Read More",
     "learn_more": "Learn More",

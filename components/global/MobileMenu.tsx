@@ -4,10 +4,10 @@ import { useState } from "react"
 import { Menu } from "lucide-react"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { NdopBand } from "@/components/ds/NdopBand"
-import { HeaderNav, type NavItem } from "./HeaderNav"
+import { HeaderNav, type NavEntry } from "./HeaderNav"
 
 interface MobileMenuProps {
-  items: NavItem[]
+  items: NavEntry[]
   labels: { open: string; close: string; title: string }
   className?: string
 }
