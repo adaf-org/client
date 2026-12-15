@@ -1,3 +1,4 @@
+import type { LegalKey } from "./legal-content"
 import type { RouteKey } from "./routes"
 
 /**
@@ -17,7 +18,8 @@ const MAGNIFIC = "https://www.magnific.com/free-photo/"
 /** Pages without the band (see components/global/HideOnContact.tsx). */
 export const NO_CTA_ROUTES = ["contact", "engage"] as const satisfies readonly RouteKey[]
 
-export const CTA_PHOTOS: Record<Exclude<RouteKey, "engage">, CtaPhoto> = {
+/** Legal pages use the home page's photo. */
+export const CTA_PHOTOS: Record<Exclude<RouteKey, "engage" | LegalKey>, CtaPhoto> = {
   home: {
     src: "/images/cta/home.jpg",
     author: "Eye for Ebony (Unsplash)",
@@ -57,5 +59,5 @@ export const CTA_PHOTOS: Record<Exclude<RouteKey, "engage">, CtaPhoto> = {
 
 /** The band's photo on the page of `key` (the home page's on any other). */
 export function ctaPhotoFor(key: RouteKey | undefined): CtaPhoto {
-  return key && key !== "engage" ? CTA_PHOTOS[key] : CTA_PHOTOS.home
+  return key && key in CTA_PHOTOS ? CTA_PHOTOS[key as keyof typeof CTA_PHOTOS] : CTA_PHOTOS.home
 }

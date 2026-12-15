@@ -29,6 +29,10 @@ export const ROUTES = {
   news: { folder: "blog", slugs: { en: "news", fr: "actualites" } },
   engage: { folder: "get-involved", slugs: { en: "get-involved", fr: "s-engager" } },
   contact: { folder: "contact", slugs: { en: "contact", fr: "contact" } },
+  legalNotice: { folder: "legal-notice", slugs: { en: "legal-notice", fr: "mentions-legales" } },
+  privacy: { folder: "privacy", slugs: { en: "privacy", fr: "confidentialite" } },
+  terms: { folder: "terms", slugs: { en: "terms-of-use", fr: "conditions-utilisation" } },
+  cookies: { folder: "cookies", slugs: { en: "cookies", fr: "cookies" } },
 } as const satisfies Record<string, RouteDef>
 
 export type RouteKey = keyof typeof ROUTES

@@ -5,15 +5,16 @@ import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
 import { GLOBAL_IDS } from "@/lib/contants"
 import { PRIMARY_NAV } from "@/lib/navigation"
-import { href } from "@/lib/routes"
+import { LEGAL, LEGAL_KEYS } from "@/lib/legal-content"
+import { ROUTES, href } from "@/lib/routes"
 import { socialLinks } from "@/lib/contact-content"
-import { isPlaceholderHref, splitContacts } from "@/lib/utils"
+import { cn, splitContacts } from "@/lib/utils"
+import { SocialIcon } from "./SocialIcon"
 import type { Footer as FooterType } from "@/types"
 import { typeset } from "@/lib/typography"
 import { HideOnContact } from "./HideOnContact"
 import { CTASection } from "./CTASection"
 import { LocalizedLink } from "./LocalizedLink"
-import { DataSaverToggle } from "./DataSaverToggle"
 
 interface FooterProps {
   footer: FooterType
@@ -30,7 +31,8 @@ function FooterHeading({ children }: Readonly<{ children: React.ReactNode }>) {
 
 export function Footer({ footer, dict, locale }: Readonly<FooterProps>) {
   const socials = socialLinks(footer.social_links)
-  const legalLinks = footer.quick_links.filter((link) => !isPlaceholderHref(link.href))
+  // The legal pages live in code (lib/legal-content.ts); the CMS quick_links still point to "#".
+  const legalLinks = LEGAL_KEYS.map((key) => ({ label: LEGAL[locale][key].title, href: `/${ROUTES[key].folder}` }))
   const phones = splitContacts(footer.contact_phone)
   const emails = splitContacts(footer.contact_email)
   const siteLinks = PRIMARY_NAV.map((key) => ({
@@ -104,7 +106,13 @@ export function Footer({ footer, dict, locale }: Readonly<FooterProps>) {
               <ul className="space-y-2">
                 {socials.map((social) => (
                   <li key={social.platform}>
-                    <a href={social.url} className={linkClass} target="_blank" rel="noopener noreferrer">
+                    <a
+                      href={social.url}
+                      className={cn(linkClass, "inline-flex items-center gap-2")}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <SocialIcon platform={social.platform} />
                       {social.platform}
                     </a>
                   </li>
@@ -115,11 +123,7 @@ export function Footer({ footer, dict, locale }: Readonly<FooterProps>) {
         </Container>
 
         <div className="border-t border-white/15">
-          <Container className="flex flex-col gap-3 py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
-            <p>
-              © {new Date().getFullYear()} {footer.copyright_text}
-            </p>
-            <DataSaverToggle label={dict.footer.data_saver} hint={dict.footer.data_saver_hint} />
+          <Container className="flex flex-col gap-4 py-6 text-sm">
             {legalLinks.length > 0 && (
               <ul aria-label={dict.footer.legal} className="flex flex-wrap gap-x-5 gap-y-2">
                 {legalLinks.map((link) => (
@@ -131,6 +135,10 @@ export function Footer({ footer, dict, locale }: Readonly<FooterProps>) {
                 ))}
               </ul>
             )}
+            {/* Last line of the page. */}
+            <p>
+              © {new Date().getFullYear()} {footer.copyright_text}
+            </p>
           </Container>
         </div>
       </footer>

@@ -1,30 +1,26 @@
 import { describe, expect, it } from "vitest"
-import { DATA_SAVER_SCRIPT, shouldSaveData } from "@/lib/data-saver"
+import { DATA_SAVER_SCRIPT, DATA_SAVER_STORAGE_KEY, shouldSaveData } from "@/lib/data-saver"
 
 describe("shouldSaveData", () => {
-  it("follows the visitor's stored choice first", () => {
-    expect(shouldSaveData("on", { effectiveType: "4g" })).toBe(true)
-    expect(shouldSaveData("off", { saveData: true, effectiveType: "2g" })).toBe(false)
-  })
-
   it("turns on when the browser asks to save data or the connection is 2G", () => {
-    expect(shouldSaveData(null, { saveData: true })).toBe(true)
-    expect(shouldSaveData(null, { effectiveType: "2g" })).toBe(true)
-    expect(shouldSaveData(null, { effectiveType: "slow-2g" })).toBe(true)
+    expect(shouldSaveData({ saveData: true })).toBe(true)
+    expect(shouldSaveData({ effectiveType: "2g" })).toBe(true)
+    expect(shouldSaveData({ effectiveType: "slow-2g" })).toBe(true)
   })
 
   it("stays off otherwise", () => {
-    expect(shouldSaveData(null, { effectiveType: "3g" })).toBe(false)
-    expect(shouldSaveData(null, undefined)).toBe(false)
+    expect(shouldSaveData({ effectiveType: "3g" })).toBe(false)
+    expect(shouldSaveData(undefined)).toBe(false)
   })
 })
 
 describe("DATA_SAVER_SCRIPT", () => {
   // The inline <head> script repeats shouldSaveData; run it against the same cases.
-  function run(stored: string | null, connection: object | undefined): boolean {
+  function run(connection: object | undefined, stored: string | null = null) {
     let set = false
+    const storage = new Map(stored ? [[DATA_SAVER_STORAGE_KEY, stored]] : [])
     const globals = {
-      localStorage: { getItem: () => stored },
+      localStorage: { removeItem: (key: string) => storage.delete(key) },
       navigator: { connection },
       document: { documentElement: { setAttribute: () => (set = true) } },
     }
@@ -33,23 +29,26 @@ describe("DATA_SAVER_SCRIPT", () => {
       globals.navigator,
       globals.document,
     )
-    return set
+    return { set, storage }
   }
 
-  it.each([
-    ["on", { effectiveType: "4g" }],
-    ["off", { saveData: true }],
-    [null, { saveData: true }],
-    [null, { effectiveType: "slow-2g" }],
-    [null, { effectiveType: "3g" }],
-    [null, undefined],
-  ] as const)("matches shouldSaveData for stored=%s, connection=%o", (stored, connection) => {
-    expect(run(stored, connection)).toBe(shouldSaveData(stored, connection))
+  it.each([[{ saveData: true }], [{ effectiveType: "slow-2g" }], [{ effectiveType: "3g" }], [undefined]] as const)(
+    "matches shouldSaveData for connection=%o",
+    (connection) => {
+      expect(run(connection).set).toBe(shouldSaveData(connection))
+    },
+  )
+
+  it("ignores and clears the choice the old footer switch stored", () => {
+    const on = run({ effectiveType: "4g" }, "on")
+    expect(on.set).toBe(false)
+    expect(on.storage.size).toBe(0)
+    expect(run({ saveData: true }, "off").set).toBe(true)
   })
 
   it("never throws, even when storage is blocked", () => {
     const blocked = {
-      getItem: () => {
+      removeItem: () => {
         throw new Error("SecurityError")
       },
     }

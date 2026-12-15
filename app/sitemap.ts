@@ -5,6 +5,7 @@ import { getAllBlogPostSlugs } from '@/actions/blog'
 import { clientEnv } from '@/lib/env'
 import { ROUTES_PAGES } from '@/lib/contants'
 import { locales } from '@/lib/i18n'
+import { LEGAL_KEYS, LEGAL_UPDATED_ON, isLegalDraft } from '@/lib/legal-content'
 import { openOpportunities } from '@/lib/opportunities'
 import { PROJECTS } from '@/lib/projects'
 import { href, localizePath } from '@/lib/routes'
@@ -40,6 +41,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }))
   )
 
+  // Legal pages join the sitemap once ADAF has validated them (drafts are noindex).
+  const legalEntries = isLegalDraft()
+    ? []
+    : locales.flatMap((locale) =>
+        LEGAL_KEYS.map((key) => ({
+          url: `${base}${href(locale, key)}`,
+          lastModified: LEGAL_UPDATED_ON ? new Date(`${LEGAL_UPDATED_ON}T00:00:00Z`) : new Date(),
+          changeFrequency: 'yearly' as const,
+          priority: 0.2,
+        }))
+      )
+
   const blogPostEntries = (
     await Promise.all(
       locales.map(async (locale) => {
@@ -54,5 +67,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     )
   ).flat()
 
-  return [...staticPages, ...projectEntries, ...opportunityEntries, ...blogPostEntries]
+  return [...staticPages, ...projectEntries, ...opportunityEntries, ...legalEntries, ...blogPostEntries]
 }
