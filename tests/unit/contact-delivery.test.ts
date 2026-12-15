@@ -7,6 +7,8 @@ const createTransport = vi.fn((options: unknown) => {
   return { sendMail }
 })
 vi.mock("nodemailer", () => ({ default: { createTransport } }))
+const getGlobalPageData = vi.fn()
+vi.mock("@/actions/api", () => ({ getGlobalPageData }))
 
 const { contactEmail, getContactDelivery, isContactFormEnabled } = await import("@/lib/contact-delivery")
 
@@ -46,10 +48,12 @@ describe("contact e-mail", () => {
     expect(isContactFormEnabled()).toBe(false)
   })
 
-  it("sends to ADAF's mailbox with the visitor as Reply-To", async () => {
+  it("sends to the contact e-mail the site displays, with the visitor as Reply-To", async () => {
     vi.stubEnv("CONTACT_FORM_DELIVERY", "email")
-    vi.stubEnv("SMTP_USER", "contact@adaf.example.test")
+    vi.stubEnv("SMTP_USER", "site@adaf.example.test")
     vi.stubEnv("SMTP_PASS", "test-password")
+    vi.stubEnv("CONTACT_FORM_TO", "other@adaf.example.test")
+    getGlobalPageData.mockResolvedValue({ footer: { contact_email: "contact@adaf.example.test / info@adaf.example.test" } })
     await getContactDelivery()?.send(message)
 
     expect(createTransport).toHaveBeenCalledWith(
@@ -57,9 +61,26 @@ describe("contact e-mail", () => {
     )
     expect(sendMail).toHaveBeenCalledWith(
       expect.objectContaining({
+        from: { name: "Site ADAF", address: "site@adaf.example.test" },
         to: "contact@adaf.example.test",
         replyTo: { name: "Awa Mbarga", address: "awa@example.test" },
       }),
     )
+  })
+
+  it("falls back to CONTACT_FORM_TO, then the sending mailbox, when the CMS gives no e-mail", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {})
+    vi.stubEnv("CONTACT_FORM_DELIVERY", "email")
+    vi.stubEnv("SMTP_USER", "site@adaf.example.test")
+    vi.stubEnv("SMTP_PASS", "test-password")
+    vi.stubEnv("CONTACT_FORM_TO", "other@adaf.example.test")
+    getGlobalPageData.mockRejectedValue(new Error("CMS down"))
+    await getContactDelivery()?.send(message)
+    expect(sendMail).toHaveBeenLastCalledWith(expect.objectContaining({ to: "other@adaf.example.test" }))
+
+    vi.stubEnv("CONTACT_FORM_TO", "")
+    getGlobalPageData.mockResolvedValue({ footer: { contact_email: "not an address" } })
+    await getContactDelivery()?.send(message)
+    expect(sendMail).toHaveBeenLastCalledWith(expect.objectContaining({ to: "site@adaf.example.test" }))
   })
 })
