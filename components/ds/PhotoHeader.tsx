@@ -9,7 +9,8 @@ interface PhotoHeaderProps {
   intro?: ReactNode
   breadcrumbs: Crumb[]
   breadcrumbsLabel: string
-  photo: { src: string; alt: string }
+  /** `position`: CSS object-position, to keep the subject in frame when the photo is cropped. */
+  photo: { src: string; alt: string; position?: string }
   /** Under the introduction, still on the photo (e.g. links to the page's parts). */
   children?: ReactNode
 }
@@ -22,7 +23,15 @@ export function PhotoHeader({ title, intro, breadcrumbs, breadcrumbsLabel, photo
   return (
     <header>
       <div className="relative isolate overflow-hidden bg-ink">
-        <Image src={photo.src} alt={photo.alt} fill priority sizes="100vw" className="-z-10 object-cover" />
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          fill
+          priority
+          sizes="100vw"
+          className="-z-10 object-cover"
+          style={photo.position ? { objectPosition: photo.position } : undefined}
+        />
         <Container className="surface-dark flex min-h-[26rem] flex-col justify-between gap-16 pt-8 pb-12 [text-shadow:0_1px_3px_rgb(0_0_0/0.8),0_2px_24px_rgb(0_0_0/0.6)] md:min-h-[32rem] md:pb-16">
           <Breadcrumbs tone="inverse" label={breadcrumbsLabel} items={breadcrumbs} />
           <div className="max-w-2xl">

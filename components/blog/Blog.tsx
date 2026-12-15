@@ -1,11 +1,12 @@
 import Link from "next/link"
 import { Container } from "@/components/ds/Container"
-import { PageHeader } from "@/components/ds/PageHeader"
+import { PhotoHeader } from "@/components/ds/PhotoHeader"
 import { Section } from "@/components/ds/Section"
 import { ProjectLinks } from "@/components/projects/ProjectLinks"
 import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
 import type { NewsQuery } from "@/lib/news"
+import { NEWS_HEADER_PHOTO } from "@/lib/news-photos"
 import { PROJECTS } from "@/lib/projects"
 import { href } from "@/lib/routes"
 import { typeset } from "@/lib/typography"
@@ -26,9 +27,10 @@ export function Blog({ blogData, query, locale, dict }: Readonly<BlogProps>) {
 
   return (
     <>
-      <PageHeader
+      <PhotoHeader
         title={typeset(blogData.pageData?.title) || dict.navigation.news}
         intro={typeset(blogData.pageData?.description)}
+        photo={{ src: NEWS_HEADER_PHOTO.src, alt: NEWS_HEADER_PHOTO.alt[locale], position: NEWS_HEADER_PHOTO.position }}
         breadcrumbsLabel={dict.a11y.breadcrumb}
         breadcrumbs={[{ label: dict.navigation.home, href: href(locale, "home") }, { label: dict.navigation.news }]}
       />
