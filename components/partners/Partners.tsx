@@ -79,13 +79,18 @@ export function Partners({ partnersData, dict, locale }: Readonly<PartnersProps>
                     )}
                   >
                     {cover && (
-                      <Image
-                        src={cover.src}
-                        alt={cover.alt[locale]}
-                        fill
-                        sizes="(min-width: 768px) 40vw, 100vw"
-                        className="object-cover"
-                      />
+                      // Wide screens: a 4:5 frame at the top rather than the whole column (as tall as
+                      // the text), so a landscape photo is not blown up; the blush band below holds the logo.
+                      <div className="absolute inset-0 overflow-hidden md:bottom-auto md:aspect-[4/5] md:max-h-full">
+                        <Image
+                          src={cover.src}
+                          alt={cover.alt[locale]}
+                          fill
+                          sizes="(min-width: 768px) 40vw, 100vw"
+                          className="object-cover"
+                          style={{ objectPosition: cover.focus }}
+                        />
+                      </div>
                     )}
                     {logo && (
                       <div

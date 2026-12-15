@@ -76,7 +76,15 @@ export function ProjectDetail({ project, dict, locale }: Readonly<ProjectDetailP
           </div>
         </Container>
         <div className="relative aspect-[16/9] max-h-[75vh] w-full overflow-hidden md:aspect-[21/9]">
-          <Image src={cover.src} alt={cover.alt[locale]} fill priority sizes="100vw" className="object-cover" />
+          <Image
+            src={cover.src}
+            alt={cover.alt[locale]}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+            style={{ objectPosition: cover.focus }}
+          />
         </div>
         <NdopBand tone="heart" className="mt-12 md:mt-16" />
       </header>
@@ -223,6 +231,7 @@ export function ProjectDetail({ project, dict, locale }: Readonly<ProjectDetailP
                   fill
                   sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
                   className="object-cover"
+                  style={{ objectPosition: photo.focus }}
                 />
               </li>
             ))}

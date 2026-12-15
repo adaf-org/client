@@ -139,7 +139,8 @@ export const FIELDS: Field[] = [
       fr: "Organisation des producteurs en coopératives, assistance technique aux projets agricoles et appui à la recherche agricole.",
       en: "Organising farmers into cooperatives, technical support for farming projects and backing for agricultural research.",
     },
-    morePhotos: ["/images/projects/mc2-3.jpg", "/images/projects/mc2-4.jpg"],
+    // A researcher at work in a lab: Hush Naidoo Jade Photography, https://unsplash.com/photos/SZJoYW4eLHE
+    morePhotos: ["/images/home/agriculture-research.jpg"],
     facts: {
       fr: [
         "Plus d'une dizaine de coopératives de producteurs",

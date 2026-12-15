@@ -17,8 +17,8 @@ export const WHY_PHOTOS: ReasonPhoto[] = [
   // 30 years of local development and field expertise
   {
     src: "/images/about/why-1.jpg",
-    author: "Magnific",
-    sourceUrl: `${MAGNIFIC}medium-shot-community-working-together_13658962.htm`,
+    author: "NinthGrid (Unsplash)",
+    sourceUrl: "https://unsplash.com/photos/YsJUxCIW14U",
   },
   // Programmes adapted to communities' real needs
   {
@@ -35,8 +35,8 @@ export const WHY_PHOTOS: ReasonPhoto[] = [
   // Lasting solutions carried by local leadership
   {
     src: "/images/about/why-4.jpg",
-    author: "Magnific",
-    sourceUrl: `${MAGNIFIC}medium-shot-senior-black-woman-posing_39425645.htm`,
+    author: "Eric Oliveira (Unsplash)",
+    sourceUrl: "https://unsplash.com/photos/Ri9fa7m6wc8",
   },
   // A network of strong institutional partners
   {

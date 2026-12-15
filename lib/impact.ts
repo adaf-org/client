@@ -34,10 +34,10 @@ const UNSPLASH = "https://unsplash.com/photos/"
 export const IMPACT_HEADER_PHOTO: ImpactPhoto = {
   src: "/images/impact/header.jpg",
   alt: {
-    fr: "Un groupe de femmes en pagnes colorés, réunies devant un abri au toit de tôle",
-    en: "A group of women in colourful wrappers, gathered in front of a tin-roofed shelter",
+    fr: "Une salle de conférence, les participants assis à des tables rondes",
+    en: "A conference hall, with participants seated at round tables",
   },
-  sourceUrl: `${UNSPLASH}SPS796v4KmM`,
+  sourceUrl: `${UNSPLASH}dxyyr_UzH6Q`,
 }
 
 /** One photo per programme row, none shown elsewhere on the site. */

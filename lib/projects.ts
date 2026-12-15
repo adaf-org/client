@@ -23,6 +23,11 @@ export interface ProjectPhoto {
   src: string
   alt: Text
   sourceUrl: string
+  /**
+   * CSS object-position: where to keep the subject when a frame crops the
+   * photo (e.g. "25% 30%" for a person left of centre). Defaults to the centre.
+   */
+  focus?: string
 }
 
 export interface Project {
@@ -112,6 +117,8 @@ export const PROJECTS: Project[] = [
     photos: [
       {
         src: "/images/projects/muffa-1.jpg",
+        // She stands left of centre: keep her in the tall partner card.
+        focus: "25% 30%",
         alt: {
           fr: "Une jeune femme souriante règle un achat avec son téléphone et sa carte bancaire",
           en: "A smiling young woman pays with her phone and bank card",
@@ -120,8 +127,11 @@ export const PROJECTS: Project[] = [
       },
       {
         src: "/images/projects/muffa-2.jpg",
-        alt: { fr: "Des femmes au marché", en: "Women at the market" },
-        sourceUrl: `${UNSPLASH}Sn04BHfa2AY`,
+        alt: {
+          fr: "Deux femmes travaillent ensemble sur leurs ordinateurs portables",
+          en: "Two women working together on their laptops",
+        },
+        sourceUrl: `${UNSPLASH}bD3DiLuuOPM`,
       },
       {
         src: "/images/projects/muffa-3.jpg",
@@ -133,8 +143,11 @@ export const PROJECTS: Project[] = [
       },
       {
         src: "/images/projects/muffa-4.jpg",
-        alt: { fr: "Une couturière à sa machine à coudre", en: "A seamstress at her sewing machine" },
-        sourceUrl: `${UNSPLASH}2gXFPxAvrIw`,
+        alt: {
+          fr: "Une couturière sourit à sa machine à coudre, dans son atelier",
+          en: "A seamstress smiling at her sewing machine, in her workshop",
+        },
+        sourceUrl: `${UNSPLASH}RXcYC-z6NY4`,
       },
     ],
     services: { financial: MUFFA.financialServices, nonFinancial: MUFFA.nonFinancialServices },
@@ -281,8 +294,11 @@ export const PROJECTS: Project[] = [
       },
       {
         src: "/images/projects/mitfund-2.jpg",
-        alt: { fr: "Une artisane tresse un panier", en: "A craftswoman weaving a basket" },
-        sourceUrl: `${UNSPLASH}M-MzUrjQjtY`,
+        alt: {
+          fr: "Une jeune entrepreneure à son bureau, téléphone en main",
+          en: "A young entrepreneur at her desk, phone in hand",
+        },
+        sourceUrl: `${UNSPLASH}KoPq2yXjhAs`,
       },
       {
         src: "/images/projects/mitfund-3.jpg",

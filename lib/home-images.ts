@@ -48,16 +48,16 @@ export const PHOTO_SOURCES: Partial<Record<HomeImageSlot, ImageCredit>> = {
   },
   "insight-3": { author: "Magnific", sourceUrl: `${MAGNIFIC}medium-shot-students-with-notebook_13360567.htm` },
   "mosaic-1": { author: "Magnific", sourceUrl: `${MAGNIFIC}medium-shot-smiley-woman-market_11621480.htm` },
-  "mosaic-2": { author: "Magnific", sourceUrl: `${MAGNIFIC}close-up-smiley-woman-making-food_11241194.htm` },
-  "field-microfinance": { author: "Magnific", sourceUrl: `${MAGNIFIC}medium-shot-women-market_11241140.htm` },
-  "field-agriculture": { author: "Magnific", sourceUrl: `${MAGNIFIC}countryside-worker-holding-basket-with-peanuts_11290700.htm` },
+  "mosaic-2": { author: "Blessing Olarewaju (Unsplash)", sourceUrl: "https://unsplash.com/photos/_PZ6HHGyB_o" },
+  "field-microfinance": { author: "Vitaly Gariev (Unsplash)", sourceUrl: "https://unsplash.com/photos/HDp1gq6FsRI" },
+  "field-agriculture": { author: "Desmond Charles Mushi (Unsplash)", sourceUrl: "https://unsplash.com/photos/PM_gR1RAm9c" },
   "field-education": { author: "Magnific", sourceUrl: `${MAGNIFIC}medium-shot-people-measuring-wood_13658943.htm` },
-  "field-social": { author: "Magnific", sourceUrl: `${MAGNIFIC}group-african-kids-paying-attention-class_13106444.htm` },
+  "field-social": { author: "nappy (Unsplash)", sourceUrl: "https://unsplash.com/photos/9aBsCd9Fvgc" },
   "field-research": {
     author: "pressfoto",
     sourceUrl: `${MAGNIFIC}side-view-businesswoman-showing-analytical-charts-her-male-coworker_5839622.htm`,
   },
-  "flagship-muffa": { author: "wirestock", sourceUrl: `${MAGNIFIC}women-shopping-fruit-market_16538429.htm` },
+  "flagship-muffa": { author: "Christina @ wocintechchat.com (Unsplash)", sourceUrl: "https://unsplash.com/photos/4PU-OC8sW98" },
 }
 
 function localFile(slot: HomeImageSlot): string | null {

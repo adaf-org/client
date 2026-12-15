@@ -20,8 +20,8 @@ export const NO_CTA_ROUTES = ["contact", "engage"] as const satisfies readonly R
 export const CTA_PHOTOS: Record<Exclude<RouteKey, "engage">, CtaPhoto> = {
   home: {
     src: "/images/cta/home.jpg",
-    author: "Magnific",
-    sourceUrl: `${MAGNIFIC}medium-shot-smiley-woman-outdoors_24747805.htm`,
+    author: "Eye for Ebony (Unsplash)",
+    sourceUrl: "https://unsplash.com/photos/aZzXKGcyWqk",
   },
   about: {
     src: "/images/cta/about.jpg",
@@ -30,8 +30,8 @@ export const CTA_PHOTOS: Record<Exclude<RouteKey, "engage">, CtaPhoto> = {
   },
   projects: {
     src: "/images/cta/projects.jpg",
-    author: "Unsplash",
-    sourceUrl: "https://unsplash.com/photos/DTUFoTIhzgU",
+    author: "Olawale Munna (Unsplash)",
+    sourceUrl: "https://unsplash.com/photos/_ObjhzjnMmc",
   },
   impact: {
     src: "/images/home/insight-3.jpg",
@@ -45,8 +45,8 @@ export const CTA_PHOTOS: Record<Exclude<RouteKey, "engage">, CtaPhoto> = {
   },
   news: {
     src: "/images/cta/news.jpg",
-    author: "Unsplash",
-    sourceUrl: "https://unsplash.com/photos/_TPjI57-uMk",
+    author: "Christina @ wocintechchat.com (Unsplash)",
+    sourceUrl: "https://unsplash.com/photos/FqVyXS4T6PI",
   },
   contact: {
     src: "/images/home/hero-2.jpg",
