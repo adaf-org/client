@@ -62,7 +62,7 @@ export function ProjectDetail({ project, dict, locale }: Readonly<ProjectDetailP
           <div className="mt-8 grid gap-10 md:grid-cols-12 md:gap-12">
             <div className="md:col-span-7">
               <h1 className="text-5xl leading-[1.04] tracking-[-0.02em] lg:text-7xl">{project.name}</h1>
-              <p className="mt-4 text-xl text-muted-ink md:text-2xl">{project.fullName[locale]}</p>
+              {project.fullName && <p className="mt-4 text-xl text-muted-ink md:text-2xl">{project.fullName[locale]}</p>}
               <p className="mt-8 max-w-[38rem] text-lg md:text-xl">{typeset(project.summary[locale])}</p>
             </div>
             <dl className="self-end border-t-[3px] border-heart md:col-span-5">

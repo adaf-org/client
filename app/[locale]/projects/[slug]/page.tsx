@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: ProjectPageProps) {
   if (!project) return {}
 
   const lang = toLocale(locale)
-  const title = `${project.name} - ${project.fullName[lang]} - ADAF`
+  const title = [project.name, project.fullName?.[lang], "ADAF"].filter(Boolean).join(" - ")
   const description = project.summary[lang]
   const path = `/projects/${project.slug}`
   const image = { url: project.photos[0].src, width: 1600, height: 1067, alt: project.photos[0].alt[lang] }

@@ -10,7 +10,8 @@ import { clientEnv } from "@/lib/env"
 import { getDictionary } from "@/lib/dictionaries"
 import { defaultLocale, isLocale, localeInfo, locales, localeStaticParams } from "@/lib/i18n"
 import { DEFAULT_OG_IMAGE, SITE_NAME } from "@/lib/contants"
-import { isUsableProfileUrl, splitContacts } from "@/lib/utils"
+import { splitContacts } from "@/lib/utils"
+import { socialLinks } from "@/lib/contact-content"
 import { orNotFound } from "@/lib/api.client"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { atkinson, atkinsonItalic } from "@/lib/fonts"
@@ -101,7 +102,7 @@ export default async function RootLayout({ children, params }: Readonly<RootLayo
 
   const phones = splitContacts(globalData.footer.contact_phone)
   const emails = splitContacts(globalData.footer.contact_email)
-  const sameAs = globalData.footer.social_links.map((social) => social.url).filter((url) => isUsableProfileUrl(url))
+  const sameAs = socialLinks(globalData.footer.social_links).map((social) => social.url)
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -114,7 +115,7 @@ export default async function RootLayout({ children, params }: Readonly<RootLayo
     foundingDate: "1992",
     founder: {
       "@type": "Person",
-      name: "Paul Kammogne Fokam",
+      name: "Kammogne Fokam",
       honorificPrefix: "Dr",
     },
     address: {

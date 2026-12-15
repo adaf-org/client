@@ -48,8 +48,8 @@ export const MILESTONES: Milestone[] = [
   {
     year: 1992,
     text: {
-      fr: "Création de l'ADAF. La première MC² ouvre ses portes : une microbanque rurale créée et gérée par la population, avec l'assistance technique de l'ADAF.",
-      en: "ADAF is founded. The first MC² opens: a rural microbank created and run by local people, with ADAF's technical support.",
+      fr: "Création de l'ADAF. La première MC² ouvre ses portes : une mutuelle de développement rural créée et gérée par la population, avec l'assistance technique de l'ADAF.",
+      en: "ADAF is founded. The first MC² opens: a rural development mutual created and run by local people, with ADAF's technical support.",
     },
   },
   {
@@ -62,15 +62,15 @@ export const MILESTONES: Milestone[] = [
   {
     year: 1998,
     text: {
-      fr: "Première MUFFA à Yaoundé, à l'initiative du Women Investment Club : une microbanque créée et gérée par des femmes.",
-      en: "First MUFFA in Yaoundé, on the initiative of the Women Investment Club: a microbank created and run by women.",
+      fr: "Première MUFFA à Yaoundé, à l'initiative du Women Investment Club : le début d'un réseau d'établissements de microfinance créé et géré par des femmes.",
+      en: "First MUFFA in Yaoundé, on the initiative of the Women Investment Club: the start of a network of microfinance institutions created and run by women.",
     },
   },
   {
     year: 2019,
     text: {
-      fr: "Le réseau MC² compte 125 microbanques dans les 10 régions et touche près de 3 millions de personnes. Sur directive de la COBAC, l'ADAF en arrête le suivi et se consacre au réseau MUFFA.",
-      en: "The MC² network has 125 microbanks in all 10 regions and reaches nearly 3 million people. Following a COBAC directive, ADAF stops monitoring it and focuses on the MUFFA network.",
+      fr: "Le réseau MC² compte 125 mutuelles de développement rural dans les 10 régions et touche près de 3 millions de personnes. Sur directive de la COBAC, l'ADAF en arrête le suivi et se consacre au réseau MUFFA.",
+      en: "The MC² network has 125 rural development mutuals in all 10 regions and reaches nearly 3 million people. Following a COBAC directive, ADAF stops monitoring it and focuses on the MUFFA network.",
     },
   },
   {
@@ -96,7 +96,7 @@ export const GOVERNANCE: GovernanceBody[] = [
   {
     id: "founder",
     name: { fr: "Le Père fondateur", en: "The Founding Father" },
-    holder: { fr: "Dr Paul K. Fokam", en: "Dr Paul K. Fokam" },
+    holder: { fr: "Dr K. Fokam", en: "Dr K. Fokam" },
     anchor: "founder",
   },
   { id: "general-assembly", name: { fr: "L'Assemblée générale des membres", en: "The General Assembly of members" } },

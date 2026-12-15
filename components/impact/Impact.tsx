@@ -138,7 +138,7 @@ export function Impact({ dict, locale }: Readonly<ImpactProps>) {
                       <h3 id={`${project.slug}-title`} className="text-3xl md:text-4xl">
                         {project.name}
                       </h3>
-                      <p className="mt-1 text-muted-ink">{project.fullName[locale]}</p>
+                      {project.fullName && <p className="mt-1 text-muted-ink">{project.fullName[locale]}</p>}
                       {asOf && (
                         <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-brand-deep">
                           <span aria-hidden="true" className="size-2 rotate-45 bg-heart" />

@@ -13,7 +13,6 @@ import type { Locale } from "@/lib/i18n"
 type Text = Record<Locale, string>
 
 export const MUFFA = {
-  name: { fr: "Mutuelle Financière des Femmes Africaines", en: "African Women Saving and Credit Cooperative" },
   /** Who they are (calendar, "Qu'est-ce que la MUFFA ?"), shortened. */
   about: {
     fr: "Un réseau d'établissements de microfinance de première catégorie qui aide les femmes à faible revenu des zones urbaines et périurbaines à créer de la richesse, grâce à des services financiers adaptés à leurs besoins.",
@@ -21,8 +20,8 @@ export const MUFFA = {
   } satisfies Text,
   /** Origin and governance. */
   origin: {
-    fr: "Née de l'initiative d'un club d'investissement de femmes, le WINC (Women Investment Club), la MUFFA est une coopérative créée et gérée par des femmes, selon le principe « une femme, une voix ».",
-    en: "Born from a women's investment club, the WINC (Women Investment Club), MUFFA is a cooperative created and managed by women, on the principle of “one woman, one vote”.",
+    fr: "Née de l'initiative d'un club d'investissement de femmes, le WINC (Women Investment Club), la MUFFA est un réseau d'établissements de microfinance créé et géré par des femmes, selon le principe « une femme, une voix ».",
+    en: "Born from a women's investment club, the WINC (Women Investment Club), MUFFA is a network of microfinance institutions created and managed by women, on the principle of “one woman, one vote”.",
   } satisfies Text,
   vision: {
     fr: "Des femmes épanouies qui contribuent au bien-être social et économique de leur famille, de leur communauté et au développement de leur pays.",
@@ -61,7 +60,7 @@ export const MUFFA = {
     fr: ["Appui-conseil aux mutualistes", "Éducation financière", "Encadrement", "Suivi comptable"],
     en: ["Support and advice to members", "Financial education", "Mentoring", "Account monitoring"],
   } satisfies Record<Locale, string[]>,
-  /** Regulatory status of the Yaoundé Nkomkana cooperative (calendar header). */
+  /** Regulatory status of the Yaoundé Nkomkana mutual (calendar header). */
   licence:
     "Établissement de microfinance de 1re catégorie (règlement n° 01/17/CEMAC/UMAC/COBAC du 27 septembre 2017), agrément n° 00189/MINFI du 8 mai 2002",
   union: "MUFFA Cameroun Union",
@@ -70,7 +69,7 @@ export const MUFFA = {
 export interface MuffaBranch {
   name: string
   city: string
-  /** "Siège" for a cooperative's head office, "Guichet" for a branch. */
+  /** "Siège" for a mutual's head office, "Guichet" for a branch. */
   kind: "siege" | "guichet"
   address: string
   phones: string[]
@@ -80,7 +79,7 @@ export interface MuffaBranch {
 }
 
 /**
- * The network as printed on the calendar: 7 cooperatives and 8 branches, 15
+ * The network as printed on the calendar: 7 mutuals and 8 branches, 15
  * units in 5 regions (Centre, Littoral, West, South-West, South), which
  * matches the deck's "15 units in 5 regions". Transcribed from photos of the
  * calendar and not yet confirmed by MUFFA; shown on the MUFFA project page in

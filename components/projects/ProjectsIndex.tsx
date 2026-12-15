@@ -51,7 +51,7 @@ export function ProjectsIndex({ dict, locale }: Readonly<{ dict: Dictionary; loc
                       {project.name}
                     </Link>
                   </h2>
-                  <p className="mt-1 text-base text-muted-ink">{project.fullName[locale]}</p>
+                  {project.fullName && <p className="mt-1 text-base text-muted-ink">{project.fullName[locale]}</p>}
                   <p className="mt-4 text-lg">{typeset(project.summary[locale])}</p>
                   <dl className="mt-5 space-y-1 text-sm">
                     <div className="flex gap-2">

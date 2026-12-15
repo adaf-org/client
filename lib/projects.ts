@@ -29,7 +29,8 @@ export interface Project {
   /** URL segment, the same in every language. */
   slug: string
   name: string
-  fullName: Text
+  /** The expanded name, shown under `name`. None for MUFFA, known by its acronym. */
+  fullName?: Text
   domain: Text
   status?: ProjectStatus
   period?: Text
@@ -60,7 +61,6 @@ export const PROJECTS: Project[] = [
   {
     slug: "muffa",
     name: "MUFFA",
-    fullName: { fr: "Mutuelles Financières des Femmes Africaines", en: MUFFA.name.en },
     domain: MICROFINANCE,
     status: "ongoing",
     period: { fr: "Depuis 1998", en: "Since 1998" },
@@ -69,17 +69,17 @@ export const PROJECTS: Project[] = [
       en: "Centre, Littoral, West, South-West and South regions",
     },
     summary: {
-      fr: "Un réseau de microfinance créé et géré par des femmes, pour les femmes à faible revenu et du secteur informel.",
-      en: "A microfinance network created and run by women, for women on low incomes and in the informal sector.",
+      fr: "Un réseau d'établissements de microfinance créé et géré par des femmes, pour les femmes à faible revenu et du secteur informel.",
+      en: "A network of microfinance institutions created and run by women, for women on low incomes and in the informal sector.",
     },
     description: [
       {
-        fr: "La MUFFA-Cameroun est un établissement de microfinance de 1re catégorie qui offre des services financiers aux femmes à faible revenu et à celles du secteur informel, dans les villes et les zones périurbaines. Née en 1998 à Yaoundé à l'initiative du WINC (Women Investment Club), elle est gérée par les femmes, selon le principe « une femme, une voix ».",
-        en: "MUFFA-Cameroun is a category 1 microfinance institution that offers financial services to women on low incomes and in the informal sector, in towns and suburbs. Founded in 1998 in Yaoundé on the initiative of the WINC (Women Investment Club), it is run by women, on the principle of “one woman, one vote”.",
+        fr: "La MUFFA-Cameroun est un réseau d'établissements de microfinance de 1re catégorie qui offre des services financiers aux femmes à faible revenu et à celles du secteur informel, dans les villes et les zones périurbaines. Née en 1998 à Yaoundé à l'initiative du WINC (Women Investment Club), elle est gérée par les femmes, selon le principe « une femme, une voix ».",
+        en: "MUFFA-Cameroun is a network of category 1 microfinance institutions that offers financial services to women on low incomes and in the informal sector, in towns and suburbs. Founded in 1998 in Yaoundé on the initiative of the WINC (Women Investment Club), it is run by women, on the principle of “one woman, one vote”.",
       },
       {
-        fr: "C'est aujourd'hui un réseau formé d'un organe central, MUFFA-Cameroun, et de 15 unités de base à Yaoundé, Douala, Bafoussam, Buea et Kyé-Ossi.",
-        en: "Today it is a network made up of a central body, MUFFA-Cameroun, and 15 local units in Yaoundé, Douala, Bafoussam, Buea and Kyé-Ossi.",
+        fr: "Il se compose aujourd'hui d'un organe central, MUFFA-Cameroun, et de 15 unités de base à Yaoundé, Douala, Bafoussam, Buea et Kyé-Ossi.",
+        en: "Today it is made up of a central body, MUFFA-Cameroun, and 15 local units in Yaoundé, Douala, Bafoussam, Buea and Kyé-Ossi.",
       },
     ],
     adafRole: {
@@ -150,13 +150,13 @@ export const PROJECTS: Project[] = [
     period: { fr: "1992 – 2019", en: "1992 – 2019" },
     area: { fr: "Les 10 régions du Cameroun", en: "All 10 regions of Cameroon" },
     summary: {
-      fr: "Des microbanques de développement rural créées et gérées par les populations, dans les 10 régions du Cameroun.",
-      en: "Rural development microbanks created and run by local people, in all 10 regions of Cameroon.",
+      fr: "Des mutuelles de développement rural créées et gérées par les populations, dans les 10 régions du Cameroun.",
+      en: "Rural development mutuals created and run by local people, in all 10 regions of Cameroon.",
     },
     description: [
       {
-        fr: "Les MC² sont des microbanques de développement rural, créées et gérées par les populations de leur zone d'implantation. La première a vu le jour en 1992. Fin 2019, 125 MC² étaient opérationnelles dans les 10 régions du Cameroun et touchaient près de 3 millions de personnes.",
-        en: "MC² are rural development microbanks, created and run by the people of the area where they are set up. The first opened in 1992. At the end of 2019, 125 MC² were operating in all 10 regions of Cameroon and reached nearly 3 million people.",
+        fr: "Les MC² sont des mutuelles de développement rural, créées et gérées par les populations de leur zone d'implantation. La première a vu le jour en 1992. Fin 2019, 125 MC² étaient opérationnelles dans les 10 régions du Cameroun et touchaient près de 3 millions de personnes.",
+        en: "MC² are rural development mutuals, created and run by the people of the area where they are set up. The first opened in 1992. At the end of 2019, 125 MC² were operating in all 10 regions of Cameroon and reached nearly 3 million people.",
       },
       {
         fr: "Avec le concours des MC², l'ADAF a aidé les paysans à s'organiser en coopératives de producteurs, et elle a construit les immeubles sièges de plus d'une quarantaine d'entre elles.",
@@ -173,7 +173,7 @@ export const PROJECTS: Project[] = [
     figures: [
       {
         value: 125,
-        label: { fr: "microbanques opérationnelles, dont 8 MUFFA", en: "microbanks operating, 8 of them MUFFA" },
+        label: { fr: "mutuelles opérationnelles, dont 8 MUFFA", en: "mutuals operating, 8 of them MUFFA" },
       },
       { value: 2.9, decimals: 1, suffix: "\u00a0M", label: { fr: "personnes touchées", en: "people reached" } },
       { value: 10, label: { fr: "régions du Cameroun couvertes", en: "regions of Cameroon covered" } },

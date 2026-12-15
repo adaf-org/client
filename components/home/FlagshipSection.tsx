@@ -17,7 +17,7 @@ interface FlagshipSectionProps {
   mottoLabel: string
 }
 
-/** ADAF's flagship programme, the MUFFA women's microbanks, with its figures (deck, slide 16). */
+/** ADAF's flagship programme, MUFFA, the women's network of microfinance institutions, with its figures (deck, slide 16). */
 export function FlagshipSection({ locale, image, linkLabel, mottoLabel }: Readonly<FlagshipSectionProps>) {
   return (
     <section id="muffa" aria-labelledby="muffa-title" className="surface-dark bg-brand py-16 text-brand-200 md:py-24">

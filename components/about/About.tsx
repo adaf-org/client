@@ -33,6 +33,14 @@ function splitLead(text: string | null | undefined): { lead: string; rest: strin
   return match ? { lead: match[1], rest: match[2] } : { lead: (text ?? "").trim(), rest: "" }
 }
 
+/**
+ * The CMS calls the MC² "microbanks"; they are rural development mutuals (ADAF,
+ * Dec 2026). Corrected here: the CMS also feeds the live site.
+ */
+function mc2Wording(label: string): string {
+  return label.replace(/\bmicro-?banks\b/i, "rural development mutuals").replace(/\bmicro-?banques\b/i, "mutuelles de développement rural")
+}
+
 export function About({ aboutData, dict, locale }: Readonly<AboutProps>) {
   // The CMS team (stock photos) and "why choose us" (template text) stay hidden until ADAF sends real content.
   const { hero, commitment_statistics: figures, mission, vision } = aboutData
@@ -121,7 +129,7 @@ export function About({ aboutData, dict, locale }: Readonly<AboutProps>) {
 
       {figures?.statistics?.length > 0 && (
         <Section id="figures" tone="mist" title={typeset(figures.title)} intro={typeset(figures.description)}>
-          <StatList stats={figures.statistics} />
+          <StatList stats={figures.statistics.map((stat) => ({ ...stat, label: mc2Wording(stat.label) }))} />
         </Section>
       )}
 

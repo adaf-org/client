@@ -27,8 +27,8 @@ export const FOUNDER: {
   photo: (ImageAsset & { credit?: PhotoCredit }) | null
   bio: Record<Locale, string | null>
 } = {
-  name: "Dr Paul K. Fokam",
-  initials: "PKF",
+  name: "Dr K. Fokam",
+  initials: "KF",
   photo: {
     url: "/images/founder/paul-k-fokam.jpg",
     alt: null,
@@ -41,12 +41,12 @@ export const FOUNDER: {
   },
   bio: {
     fr:
-      "Né en 1948 à Baham, dans l'Ouest du Cameroun, Paul K. Fokam est docteur en sciences de gestion de l'université de Bordeaux. " +
+      "Né en 1948 à Baham, dans l'Ouest du Cameroun, K. Fokam est docteur en sciences de gestion de l'université de Bordeaux. " +
       "Banquier et entrepreneur, il fonde en 1986 la banque qui deviendra Afriland First Bank, puis crée l'ADAF en 1992 et conçoit " +
       "le modèle des Mutuelles communautaires de croissance (MC²), dont la première unité voit le jour la même année. " +
       "Il a également fondé le PKFokam Institute of Excellence, consacré à la formation des jeunes talents africains.",
     en:
-      "Born in 1948 in Baham, in western Cameroon, Paul K. Fokam holds a doctorate in management science from the University of Bordeaux. " +
+      "Born in 1948 in Baham, in western Cameroon, K. Fokam holds a doctorate in management science from the University of Bordeaux. " +
       "A banker and entrepreneur, he founded in 1986 the bank that became Afriland First Bank, then created ADAF in 1992 and designed " +
       "the Mutuelles Communautaires de Croissance (MC²) model, whose first unit opened that same year. " +
       "He also founded the PKFokam Institute of Excellence, dedicated to training young African talent.",

@@ -1,4 +1,25 @@
 import type { Locale } from "@/lib/i18n"
+import { isPlaceholderHref, isUsableProfileUrl } from "@/lib/utils"
+import type { SocialLink } from "@/types"
+
+/**
+ * ADAF's social profiles, sent by ADAF (15 Dec 2026), keyed by the CMS
+ * platform name. The CMS holds "#" for each; these fill a placeholder only,
+ * so a real CMS link always wins. Instagram and LinkedIn: none received yet.
+ */
+const SOCIAL_PROFILES: Record<string, string> = {
+  facebook: "https://www.facebook.com/share/1dRCviC6ee/",
+}
+
+/** The CMS social links with known profiles filled in, keeping only real pages. */
+export function socialLinks(links: SocialLink[] | null | undefined): SocialLink[] {
+  return (links ?? [])
+    .map((link) => {
+      const known = SOCIAL_PROFILES[link.platform.trim().toLowerCase()]
+      return isPlaceholderHref(link.url) && known ? { ...link, url: known } : link
+    })
+    .filter((link) => isUsableProfileUrl(link.url))
+}
 
 /**
  * Contact page content not in the CMS yet, shaped for a future Strapi field

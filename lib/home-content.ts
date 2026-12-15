@@ -68,8 +68,8 @@ export const KEY_FIGURES: KeyFigure[] = [
   {
     value: 125,
     label: {
-      fr: "microbanques MC² en activité dans les 10 régions du Cameroun (fin 2019)",
-      en: "MC² microbanks operating in all 10 regions of Cameroon (end of 2019)",
+      fr: "mutuelles de développement rural MC² en activité dans les 10 régions du Cameroun (fin 2019)",
+      en: "MC² rural development mutuals operating in all 10 regions of Cameroon (end of 2019)",
     },
   },
   {
@@ -110,8 +110,8 @@ export const FIELDS: Field[] = [
     image: "field-microfinance",
     title: { fr: "Microfinance", en: "Microfinance" },
     text: {
-      fr: "Création et accompagnement des microbanques MC² et des MUFFA : formation, assistance comptable et informatique, contrôle, audit et recherche de partenaires.",
-      en: "Setting up and supporting MC² microbanks and MUFFA: training, accounting and IT support, control, audit and finding partners.",
+      fr: "Création et accompagnement des mutuelles de développement rural MC² et des MUFFA : formation, assistance comptable et informatique, contrôle, audit et recherche de partenaires.",
+      en: "Setting up and supporting MC² rural development mutuals and MUFFA: training, accounting and IT support, control, audit and finding partners.",
     },
     morePhotos: [
       "/images/projects/muffa-2.jpg",
@@ -120,12 +120,12 @@ export const FIELDS: Field[] = [
     ],
     facts: {
       fr: [
-        "125 microbanques MC² dans les 10 régions (fin 2019)",
+        "125 mutuelles de développement rural MC² dans les 10 régions (fin 2019)",
         "15 unités MUFFA dans 5 régions",
         "Formation, audit, contrôle et assistance comptable",
       ],
       en: [
-        "125 MC² microbanks in all 10 regions (end of 2019)",
+        "125 MC² rural development mutuals in all 10 regions (end of 2019)",
         "15 MUFFA units in 5 regions",
         "Training, audit, control and accounting support",
       ],
@@ -232,17 +232,17 @@ export const FIELDS: Field[] = [
 
 export const FLAGSHIP = {
   title: {
-    fr: "Les MUFFA, des microbanques créées par et pour les femmes",
-    en: "MUFFA: microbanks created by and for women",
+    fr: "La MUFFA, un réseau d'établissements de microfinance créé par et pour les femmes",
+    en: "MUFFA: a network of microfinance institutions created by and for women",
   } satisfies Text,
   /** From MUFFA's 2025 calendar (lib/muffa.ts), plus ADAF's role. */
   text: {
-    fr: "Les Mutuelles Financières des Femmes Africaines sont des coopératives d'épargne et de crédit créées et gérées par des femmes, selon le principe « une femme, une voix ». Elles offrent aux femmes à faible revenu épargne, crédit, micro-assurance et transfert d'argent, avec un accompagnement : éducation financière, conseil et suivi.",
-    en: "The Mutuelles Financières des Femmes Africaines are savings and credit cooperatives created and managed by women, on the principle of “one woman, one vote”. They offer women on low incomes savings, credit, micro-insurance and money transfer, with support: financial education, advice and follow-up.",
+    fr: "La MUFFA est un réseau d'établissements de microfinance créé et géré par des femmes, selon le principe « une femme, une voix ». Il offre aux femmes à faible revenu épargne, crédit, micro-assurance et transfert d'argent, avec un accompagnement : éducation financière, conseil et suivi.",
+    en: "MUFFA is a network of microfinance institutions created and managed by women, on the principle of “one woman, one vote”. It offers women on low incomes savings, credit, micro-insurance and money transfer, with support: financial education, advice and follow-up.",
   } satisfies Text,
   role: {
-    fr: "L'ADAF accompagne leur création, leur gestion et leur contrôle.",
-    en: "ADAF supports their creation, management and control.",
+    fr: "L'ADAF accompagne la création, la gestion et le contrôle de ses établissements.",
+    en: "ADAF supports the creation, management and control of its institutions.",
   } satisfies Text,
   figures: [
     { value: 148176, label: { fr: "personnes touchées", en: "people reached" } },

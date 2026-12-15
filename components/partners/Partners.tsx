@@ -10,7 +10,7 @@ import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
 import { PARTNERS_PAGE_IDS } from "@/lib/contants"
 import { figureSuffix } from "@/lib/home-content"
-import { networkDetails, partnerProfile, type PartnerGroup } from "@/lib/partners-content"
+import { isListedPartner, networkDetails, partnerProfile, type PartnerGroup } from "@/lib/partners-content"
 import { projectBySlug } from "@/lib/projects"
 import { href } from "@/lib/routes"
 import { typeset } from "@/lib/typography"
@@ -32,7 +32,9 @@ export function Partners({ partnersData, dict, locale }: Readonly<PartnersProps>
   const { hero, product, brand } = partnersData
   // The CMS pairs each network's name (tabs) with its card (products) by position.
   const networks = (product?.products ?? []).map((item, index) => ({ ...item, name: product.tabs[index]?.label ?? "" }))
-  const profiled = (brand?.brands ?? []).map((partner) => ({ partner, profile: partnerProfile(partner.name) }))
+  const profiled = (brand?.brands ?? [])
+    .filter((partner) => isListedPartner(partner.name))
+    .map((partner) => ({ partner, profile: partnerProfile(partner.name) }))
   const groupTitles: Record<PartnerGroup | "other", string> = {
     financial: dict.partners.financial_partners,
     academic: dict.partners.academic_partners,
@@ -63,6 +65,7 @@ export function Partners({ partnersData, dict, locale }: Readonly<PartnersProps>
               const details = networkDetails(network.name)
               const project = details?.projectSlug ? projectBySlug(details.projectSlug) : undefined
               const cover = project?.photos[0]
+              const logo = details?.logo ?? network.logo?.url
               const flip = index % 2 === 1
               return (
                 <li
@@ -84,7 +87,7 @@ export function Partners({ partnersData, dict, locale }: Readonly<PartnersProps>
                         className="object-cover"
                       />
                     )}
-                    {network.logo?.url && (
+                    {logo && (
                       <div
                         className={cn(
                           "flex items-center justify-center rounded-xl bg-white p-3 shadow-[0_12px_32px_-8px_rgb(0_0_0/0.45)] ring-4 ring-white/60",
@@ -93,15 +96,17 @@ export function Partners({ partnersData, dict, locale }: Readonly<PartnersProps>
                             : "absolute inset-0 m-auto size-48",
                         )}
                       >
-                        <Image src={network.logo.url} alt="" width={176} height={176} className="size-full object-contain" />
+                        <Image src={logo} alt="" width={176} height={176} className="size-full object-contain" />
                       </div>
                     )}
                   </div>
 
                   <div className="flex flex-col p-7 sm:p-10 md:col-span-7 lg:p-12">
                     <h3 className="text-4xl leading-none tracking-[-0.01em] md:text-5xl">{displayName(network.name)}</h3>
-                    {details && <p className="mt-3 text-lg font-semibold text-heart-ink">{details.fullName[locale]}</p>}
-                    <p className="mt-6 text-lg leading-relaxed">{typeset(network.description)}</p>
+                    {details?.fullName && (
+                      <p className="mt-3 text-lg font-semibold text-heart-ink">{details.fullName[locale]}</p>
+                    )}
+                    <p className="mt-6 text-lg leading-relaxed">{typeset(details?.description?.[locale] ?? network.description)}</p>
 
                     {details && details.figures.length > 0 && (
                       <dl className="mt-8 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-line pt-7">
@@ -147,7 +152,7 @@ export function Partners({ partnersData, dict, locale }: Readonly<PartnersProps>
         </Section>
       )}
 
-      {brand?.brands?.length > 0 && (
+      {profiled.length > 0 && (
         <Section
           id={PARTNERS_PAGE_IDS.BRAND}
           tone="mist"

@@ -7,12 +7,12 @@ import { Container } from "@/components/ds/Container"
 import { NdopBand } from "@/components/ds/NdopBand"
 import { Section } from "@/components/ds/Section"
 import { Button } from "@/components/ui/button"
-import { ADAF_OFFICE_POSITION, CONTACT_PHOTO, FORM_PHOTO } from "@/lib/contact-content"
+import { ADAF_OFFICE_POSITION, CONTACT_PHOTO, FORM_PHOTO, socialLinks } from "@/lib/contact-content"
 import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
 import { href } from "@/lib/routes"
 import { typeset } from "@/lib/typography"
-import { cn, isUsableProfileUrl, mapSearchUrl, splitContacts } from "@/lib/utils"
+import { cn, mapSearchUrl, splitContacts } from "@/lib/utils"
 import type { Footer } from "@/types"
 import { ContactForm } from "./ContactForm"
 import { OfficeMap } from "./OfficeMap"
@@ -48,7 +48,7 @@ export function Contact({ footer, dict, locale, formEnabled }: Readonly<ContactP
   const labels = dict.contact
   const phones = splitContacts(footer.contact_phone)
   const emails = splitContacts(footer.contact_email)
-  const socialLinks = footer.social_links.filter((social) => isUsableProfileUrl(social.url))
+  const socials = socialLinks(footer.social_links)
   const address = footer.contact_address?.trim()
 
   return (
@@ -130,10 +130,10 @@ export function Contact({ footer, dict, locale, formEnabled }: Readonly<ContactP
               </Detail>
             )}
 
-            {socialLinks.length > 0 && (
+            {socials.length > 0 && (
               <Detail icon={Share2} label={labels.follow}>
                 <ul className="flex flex-wrap gap-x-5 gap-y-1">
-                  {socialLinks.map((social) => (
+                  {socials.map((social) => (
                     <li key={social.platform}>
                       <a href={social.url} className={linkClass} target="_blank" rel="noopener noreferrer">
                         {social.platform}

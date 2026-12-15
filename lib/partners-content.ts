@@ -11,28 +11,44 @@ type Text = Record<Locale, string>
  * Figures reuse ADAF's deck figures (lib/home-content.ts) so they never drift.
  */
 export interface NetworkDetails {
-  fullName: Text
+  /** The expanded name, shown under the network's. None for MUFFA, known by its acronym. */
+  fullName?: Text
+  /** Shown in place of the CMS description (the CMS also feeds the live site). */
+  description?: Text
   figures: KeyFigure[]
   financialServices?: Record<Locale, string[]>
   nonFinancialServices?: Record<Locale, string[]>
   motto?: Text
   /** Its page in the projects catalogue (lib/projects.ts). */
   projectSlug?: string
+  /** The network's current logo, sent by ADAF (Dec 2026); shown in place of the CMS one. */
+  logo?: string
 }
 
 const [, mc2Count, mc2People] = KEY_FIGURES
 
 export const NETWORK_DETAILS: Record<string, NetworkDetails> = {
   MUFFA: {
-    fullName: { fr: "Mutuelles Financières des Femmes Africaines", en: MUFFA.name.en },
+    // The CMS text, corrected: MUFFA is a network of microfinance institutions (ADAF, Dec 2026).
+    description: {
+      fr: "Réseau d'établissements de microfinance de 1re catégorie créé en 1998 à l'initiative du Women Investment Club (WINC), la MUFFA-Cameroun est gérée par des femmes et sert les femmes à faibles revenus et du secteur informel. Avec l'assistance technique de l'ADAF et le parrainage d'Afriland First Bank, ses 15 unités dans 5 régions touchent 148 176 personnes.",
+      en: "A network of first-category microfinance institutions founded in 1998 on the initiative of the Women Investment Club (WINC), MUFFA-Cameroon is run by women and serves low-income women and those in the informal sector. With technical assistance from ADAF and sponsorship from Afriland First Bank, its 15 units in 5 regions reach 148,176 people.",
+    },
     figures: FLAGSHIP.figures,
     financialServices: MUFFA.financialServices,
     nonFinancialServices: MUFFA.nonFinancialServices,
     motto: MUFFA.motto,
     projectSlug: "muffa",
+    logo: "/images/logos/muffa.png",
   },
   MC2: {
+    // The CMS text, corrected: the MC² are rural development mutuals, not microbanks (ADAF, Dec 2026).
+    description: {
+      fr: "Mutuelles de développement rural créées et gérées par les populations locales, les MC² ont été développées avec l'assistance technique de l'ADAF et le parrainage d'Afriland First Bank. Fin 2019, le réseau comptait 125 MC² dans les 10 régions du Cameroun et touchait près de 3 millions de personnes.",
+      en: "Rural development mutuals created and run by local communities, the MC² were developed with technical assistance from ADAF and sponsorship from Afriland First Bank. By the end of 2019, the network had 125 MC² across Cameroon's 10 regions, reaching nearly 3 million people.",
+    },
     projectSlug: "mc2",
+    logo: "/images/logos/mc2.png",
     fullName: { fr: "Mutuelles Communautaires de Croissance", en: "Community Growth Mutuals" },
     figures: [
       { ...mc2Count, label: { fr: "MC² dans les 10 régions (fin 2019)", en: "MC² in all 10 regions (end of 2019)" } },
@@ -72,16 +88,6 @@ export const PARTNER_PROFILES: Record<string, PartnerProfile> = {
     },
     website: "https://www.afrilandfirstbank.com",
   },
-  "mufid union": {
-    group: "financial",
-    kind: { fr: "Microfinance", en: "Microfinance" },
-    // mufidunion.com, "À propos".
-    description: {
-      fr: "Union des Mutuelles Financières de Développement (MUFID) : plus d'une centaine de mutuelles dans les dix régions du Cameroun, la première ouverte à Baham en 1992.",
-      en: "Union of the Development Financial Mutuals (MUFID): over a hundred mutuals across Cameroon's ten regions, the first opened in Baham in 1992.",
-    },
-    website: "https://mufidunion.com",
-  },
   "saar assurance": {
     group: "financial",
     kind: { fr: "Assurance", en: "Insurance" },
@@ -108,6 +114,17 @@ export const PARTNER_PROFILES: Record<string, PartnerProfile> = {
     kind: { fr: "Université, Chine", en: "University, China" },
     website: "https://www.haust.edu.cn",
   },
+}
+
+/**
+ * Names the CMS lists as partners that are not ADAF's partners (ADAF, Dec 2026).
+ * Hidden here so the live site, which reads the same CMS, is not changed.
+ */
+const NOT_PARTNERS = new Set(["mufid union"])
+
+/** Whether a CMS partner name is shown on the Partners page. */
+export function isListedPartner(name: string): boolean {
+  return !NOT_PARTNERS.has(name.trim().toLowerCase())
 }
 
 /** The profile for a CMS partner name, matched without case or stray spaces. */

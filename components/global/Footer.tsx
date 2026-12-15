@@ -6,7 +6,8 @@ import type { Locale } from "@/lib/i18n"
 import { GLOBAL_IDS } from "@/lib/contants"
 import { PRIMARY_NAV } from "@/lib/navigation"
 import { href } from "@/lib/routes"
-import { isPlaceholderHref, isUsableProfileUrl, splitContacts } from "@/lib/utils"
+import { socialLinks } from "@/lib/contact-content"
+import { isPlaceholderHref, splitContacts } from "@/lib/utils"
 import type { Footer as FooterType } from "@/types"
 import { typeset } from "@/lib/typography"
 import { HideOnContact } from "./HideOnContact"
@@ -28,7 +29,7 @@ function FooterHeading({ children }: Readonly<{ children: React.ReactNode }>) {
 }
 
 export function Footer({ footer, dict, locale }: Readonly<FooterProps>) {
-  const socialLinks = footer.social_links.filter((social) => isUsableProfileUrl(social.url))
+  const socials = socialLinks(footer.social_links)
   const legalLinks = footer.quick_links.filter((link) => !isPlaceholderHref(link.href))
   const phones = splitContacts(footer.contact_phone)
   const emails = splitContacts(footer.contact_email)
@@ -97,11 +98,11 @@ export function Footer({ footer, dict, locale }: Readonly<FooterProps>) {
             )}
           </div>
 
-          {socialLinks.length > 0 && (
+          {socials.length > 0 && (
             <div className="md:col-span-3 lg:col-span-2">
               <FooterHeading>{dict.footer.follow}</FooterHeading>
               <ul className="space-y-2">
-                {socialLinks.map((social) => (
+                {socials.map((social) => (
                   <li key={social.platform}>
                     <a href={social.url} className={linkClass} target="_blank" rel="noopener noreferrer">
                       {social.platform}

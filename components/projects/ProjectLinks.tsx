@@ -24,7 +24,7 @@ export function ProjectLinks({
             </span>
             <span>
               <span className="block text-2xl font-bold group-hover:underline">{project.name}</span>
-              <span className="mt-1 block text-base text-muted-ink">{project.fullName[locale]}</span>
+              {project.fullName && <span className="mt-1 block text-base text-muted-ink">{project.fullName[locale]}</span>}
             </span>
           </Link>
         </li>
