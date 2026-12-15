@@ -5,6 +5,19 @@ import { MUFFA } from "@/lib/muffa"
 type Text = Record<Locale, string>
 
 /**
+ * Photo under the Partners page title, in place of the CMS one (a close-up of
+ * village children): young people laughing together. Ufoma Ojo, Unsplash (free licence).
+ */
+export const PARTNERS_HEADER_PHOTO: { src: string; alt: Text; sourceUrl: string } = {
+  src: "/images/partners/header.jpg",
+  alt: {
+    fr: "Un groupe de jeunes femmes et d'hommes rient ensemble devant un bâtiment moderne",
+    en: "A group of young women and men laughing together outside a modern building",
+  },
+  sourceUrl: "https://unsplash.com/photos/qcv6ueSHzk0",
+}
+
+/**
  * Details shown with each network on the Partners page, beyond what the CMS
  * holds today (name, logo, description). Shaped like a future Strapi
  * component on the partner product, keyed by the CMS tab label.
@@ -72,6 +85,8 @@ export type PartnerGroup = "financial" | "academic"
  */
 export interface PartnerProfile {
   group: PartnerGroup
+  /** Shown in place of the CMS name, when the CMS one is incomplete. */
+  name?: Text
   kind: Text
   description?: Text
   website?: string
@@ -91,6 +106,11 @@ export const PARTNER_PROFILES: Record<string, PartnerProfile> = {
   "saar assurance": {
     group: "financial",
     kind: { fr: "Assurance", en: "Insurance" },
+    // Its own site (saar-assurances.com/fr/group, read 15 Dec 2026).
+    description: {
+      fr: "La Société Africaine d'Assurances et de Réassurances, créée au Cameroun en 1990, dont le réseau couvre sept pays d'Afrique.",
+      en: "The Société Africaine d'Assurances et de Réassurances, founded in Cameroon in 1990, with a network covering seven African countries.",
+    },
     website: "https://saar-assurances.com",
   },
   "pkfokam institute of excellence": {
@@ -105,13 +125,25 @@ export const PARTNER_PROFILES: Record<string, PartnerProfile> = {
   },
   "université de yaoundé": {
     group: "academic",
+    // The CMS names it "Université de Yaoundé"; ADAF's partner is Yaoundé II (Soa), whose logo the CMS holds.
+    name: { fr: "Université de Yaoundé II", en: "University of Yaoundé II" },
     kind: { fr: "Université", en: "University" },
-    // The CMS logo is Université de Yaoundé II (Soa).
+    // ADAF (15 Dec 2026): a partner in education and research. Its own site (site.univ-yaounde2.org)
+    // calls it the "Technopole des Sciences Sociales et de l'Innovation Technologique", in Soa.
+    description: {
+      fr: "Basée à Soa, près de Yaoundé, cette technopole des sciences sociales et de l'innovation technologique est partenaire de l'ADAF pour l'enseignement et la recherche.",
+      en: "Based in Soa, near Yaoundé, this hub for the social sciences and technological innovation is ADAF's partner in education and research.",
+    },
     website: "https://site.univ-yaounde2.org",
   },
   "henan university of science & technology": {
     group: "academic",
     kind: { fr: "Université, Chine", en: "University, China" },
+    // Its own profile (haust.edu.cn/xxgk/kdjj.htm, read 15 Dec 2026): founded 1952, strong in engineering, 50,600+ students.
+    description: {
+      fr: "Université pluridisciplinaire de Luoyang, dans la province du Henan, fondée en 1952 et réputée pour ses formations d'ingénieurs ; plus de 50 000 étudiants.",
+      en: "A comprehensive university in Luoyang, Henan Province, founded in 1952 and known for engineering, with more than 50,000 students.",
+    },
     website: "https://www.haust.edu.cn",
   },
 }
@@ -127,7 +159,20 @@ export function isListedPartner(name: string): boolean {
   return !NOT_PARTNERS.has(name.trim().toLowerCase())
 }
 
-/** The profile for a CMS partner name, matched without case or stray spaces. */
+/** Lower case, no accents or stray spaces: "University Of Yaoundé " → "university of yaounde". */
+function profileKey(name: string): string {
+  return name.normalize("NFD").replace(/\p{Diacritic}/gu, "").trim().toLowerCase()
+}
+
+/** The same partner under its name in another CMS locale (English CMS: "University Of Yaounde"). */
+const PROFILE_ALIASES: Record<string, string> = {
+  "university of yaounde": "universite de yaounde",
+}
+
+const PROFILES_BY_KEY = new Map(Object.entries(PARTNER_PROFILES).map(([name, profile]) => [profileKey(name), profile]))
+
+/** The profile for a CMS partner name, in either locale, matched without case, accents or stray spaces. */
 export function partnerProfile(name: string): PartnerProfile | undefined {
-  return PARTNER_PROFILES[name.trim().toLowerCase()]
+  const key = profileKey(name)
+  return PROFILES_BY_KEY.get(PROFILE_ALIASES[key] ?? key)
 }

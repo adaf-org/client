@@ -10,7 +10,13 @@ import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
 import { PARTNERS_PAGE_IDS } from "@/lib/contants"
 import { figureSuffix } from "@/lib/home-content"
-import { isListedPartner, networkDetails, partnerProfile, type PartnerGroup } from "@/lib/partners-content"
+import {
+  PARTNERS_HEADER_PHOTO,
+  isListedPartner,
+  networkDetails,
+  partnerProfile,
+  type PartnerGroup,
+} from "@/lib/partners-content"
 import { projectBySlug } from "@/lib/projects"
 import { href } from "@/lib/routes"
 import { typeset } from "@/lib/typography"
@@ -51,7 +57,7 @@ export function Partners({ partnersData, dict, locale }: Readonly<PartnersProps>
       <PageHeader
         title={typeset(hero?.title) || dict.navigation.partners}
         intro={typeset(hero?.description)}
-        image={hero?.image}
+        image={{ url: PARTNERS_HEADER_PHOTO.src, alt: PARTNERS_HEADER_PHOTO.alt[locale] }}
         breadcrumbsLabel={dict.a11y.breadcrumb}
         breadcrumbs={[{ label: dict.navigation.home, href: href(locale, "home") }, { label: dict.navigation.partners }]}
       />
@@ -190,7 +196,7 @@ export function Partners({ partnersData, dict, locale }: Readonly<PartnersProps>
                           </div>
                           <div className="flex flex-1 flex-col p-6">
                             {profile && <p className="text-sm font-semibold text-heart-ink">{profile.kind[locale]}</p>}
-                            <h4 className="mt-1 text-xl">{partner.name.trim()}</h4>
+                            <h4 className="mt-1 text-xl">{profile?.name?.[locale] ?? partner.name.trim()}</h4>
                             {profile?.description && (
                               <p className="mt-3 text-base text-muted-ink">{typeset(profile.description[locale])}</p>
                             )}
@@ -205,7 +211,7 @@ export function Partners({ partnersData, dict, locale }: Readonly<PartnersProps>
                                 <ArrowUpRight aria-hidden="true" className="size-4" />
                                 <span className="sr-only">
                                   {" "}
-                                  {partner.name.trim()} ({dict.contact.new_tab})
+                                  {profile?.name?.[locale] ?? partner.name.trim()} ({dict.contact.new_tab})
                                 </span>
                               </a>
                             )}

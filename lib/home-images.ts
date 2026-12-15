@@ -52,7 +52,7 @@ export const PHOTO_SOURCES: Partial<Record<HomeImageSlot, ImageCredit>> = {
   "field-microfinance": { author: "Vitaly Gariev (Unsplash)", sourceUrl: "https://unsplash.com/photos/HDp1gq6FsRI" },
   "field-agriculture": { author: "Desmond Charles Mushi (Unsplash)", sourceUrl: "https://unsplash.com/photos/PM_gR1RAm9c" },
   "field-education": { author: "Magnific", sourceUrl: `${MAGNIFIC}medium-shot-people-measuring-wood_13658943.htm` },
-  "field-social": { author: "nappy (Unsplash)", sourceUrl: "https://unsplash.com/photos/9aBsCd9Fvgc" },
+  "field-social": { author: "Nem Malosi (Unsplash)", sourceUrl: "https://unsplash.com/photos/eeENbZucSK0" },
   "field-research": {
     author: "pressfoto",
     sourceUrl: `${MAGNIFIC}side-view-businesswoman-showing-analytical-charts-her-male-coworker_5839622.htm`,
