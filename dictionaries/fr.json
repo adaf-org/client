@@ -202,69 +202,197 @@
   },
   "engage": {
     "meta_title": "S'engager avec l'ADAF",
-    "meta_description": "Proposer un partenariat, devenir bénévole ou postuler à une offre de l'ADAF.",
+    "meta_description": "Proposer un partenariat, devenir bénévole ou postuler à une offre de l'ADAF : ce qui est demandé, et le formulaire pour l'envoyer.",
     "title": "S'engager à nos côtés",
-    "intro": "Institutions, entreprises, bénévoles ou candidats : il y a plusieurs façons d'agir avec l'ADAF pour le développement des communautés.",
+    "intro": "Financer un projet, prêter vos compétences, rejoindre l'équipe : choisissez votre démarche, préparez ce qui est demandé, et écrivez-nous depuis cette page.",
     "ways_title": "Comment agir avec nous",
+    "prepare": "À préparer",
     "ways": {
       "partnership": {
         "title": "Devenir partenaire",
-        "body": "Institutions, entreprises, fondations et bailleurs : soutenez un réseau comme les MUFFA, financez un projet ou apportez une expertise.",
+        "body": "Pour les institutions, bailleurs, fondations, entreprises et associations qui veulent soutenir un réseau comme les MUFFA, financer un projet ou apporter une expertise.",
+        "prepare": [
+          "le nom et le type de votre organisation",
+          "ce que vous proposez, où, et à quelle échéance",
+          "une présentation ou une note de projet, si vous en avez une"
+        ],
         "action": "Proposer un partenariat"
       },
       "volunteering": {
         "title": "Devenir bénévole",
-        "body": "Mettez vos compétences au service de nos programmes : formation, comptabilité, informatique, communication.",
+        "body": "Pour mettre vos compétences au service de nos programmes, au Cameroun ou à distance : formation, comptabilité, informatique, communication, agriculture.",
+        "prepare": [
+          "votre ville et vos domaines de compétence",
+          "le temps que vous pouvez donner",
+          "votre CV, si vous le souhaitez"
+        ],
         "action": "Proposer votre aide"
       },
       "work": {
         "title": "Travailler avec nous",
-        "body": "Offres d'emploi et de stage, missions bénévoles et appels à candidatures ou à propositions.",
-        "action": "Voir les offres"
+        "body": "Offres d'emploi et de stage, missions bénévoles, appels à candidatures ou à propositions : chaque offre a sa page et sa date limite.",
+        "prepare": [
+          "un numéro de téléphone où vous joindre",
+          "les pièces listées sur l'offre, en général un CV et une lettre de motivation"
+        ],
+        "action": "Voir les offres",
+        "count_none": "Aucune offre ouverte en ce moment",
+        "count_one": "1 offre ouverte",
+        "count_many": "{count} offres ouvertes"
       }
     },
     "form_title": "Écrivez-nous",
-    "form_intro": "Présentez votre proposition : l'équipe de l'ADAF vous répondra par e-mail.",
+    "form_intro": "Votre message arrive à l'équipe de l'ADAF à Yaoundé, qui vous répond par e-mail.",
     "form_off": "Pour nous faire part de votre proposition, écrivez-nous depuis la page Contact.",
     "form_off_link": "Aller à la page Contact",
     "kind_legend": "Vous souhaitez",
     "kinds": {
-      "partnership": "Proposer un partenariat",
-      "volunteering": "Devenir bénévole"
+      "partnership": {
+        "label": "Proposer un partenariat",
+        "note": "Au nom d'une organisation"
+      },
+      "volunteering": {
+        "label": "Devenir bénévole",
+        "note": "À titre personnel"
+      }
+    },
+    "groups": {
+      "you": "Vos coordonnées",
+      "organization": "Votre organisation",
+      "volunteering": "Vos compétences et votre disponibilité",
+      "message": "Votre proposition",
+      "studies": "Vos études",
+      "documents": "Vos documents"
     },
     "fields": {
       "kind": "Type de proposition",
       "name": "Nom et prénom",
       "email": "Adresse e-mail",
       "phone": "Téléphone",
-      "organization": "Organisation",
+      "city": "Ville et pays",
+      "organization": "Nom de l'organisation",
+      "org_type": "Type d'organisation",
+      "role": "Votre fonction",
+      "org_website": "Site web",
+      "contribution": "Ce que vous envisagez",
+      "skills": "Vos domaines",
+      "availability": "Temps disponible",
+      "mode": "Où",
       "message": "Votre message",
-      "cv": "Votre CV",
+      "school": "Établissement et filière",
+      "available_from": "Disponible à partir du",
       "consent": "Consentement"
     },
     "hints": {
       "phone": "Facultatif, avec l'indicatif du pays.",
-      "organization": "Obligatoire pour un partenariat.",
-      "message": "Votre projet, ou vos compétences et disponibilités : 20 caractères au minimum.",
-      "cover": "Votre lettre de motivation : 20 caractères au minimum.",
-      "cv": "PDF ou Word, 4 Mo au maximum.",
-      "cv_again": "Par sécurité, le fichier n'est pas conservé : choisissez-le à nouveau."
+      "phone_required": "Avec l'indicatif du pays, pour vous appeler en cas d'entretien.",
+      "city": "Par exemple : Bafoussam, Cameroun.",
+      "role": "Facultatif.",
+      "org_website": "Facultatif.",
+      "contribution": "Facultatif, plusieurs choix possibles.",
+      "skills": "Une case au moins.",
+      "message_partnership": "Ce que vous proposez, avec qui, où et à quelle échéance : 20 caractères au minimum.",
+      "message_volunteering": "Ce que vous aimeriez faire, et ce que vous avez déjà fait : 20 caractères au minimum.",
+      "message": "Le contexte de votre proposition : 20 caractères au minimum.",
+      "application_message": "Facultatif : une précision pour l'équipe.",
+      "school": "Par exemple : Université de Dschang, licence en agronomie.",
+      "available_from": "Facultatif.",
+      "files": "PDF ou Word, 4 Mo au total pour l'ensemble des fichiers.",
+      "files_again": "Les fichiers ne sont jamais gardés entre deux envois : joignez-les à nouveau."
     },
+    "choose": "Choisissez",
+    "optional": "facultatif",
+    "options": {
+      "org_type": {
+        "public": "Institution publique",
+        "donor": "Bailleur de fonds ou fondation",
+        "company": "Entreprise",
+        "ngo": "ONG ou association",
+        "academic": "Université ou centre de recherche",
+        "other": "Autre"
+      },
+      "contribution": {
+        "funding": "Financer un projet",
+        "expertise": "Apporter une expertise",
+        "in_kind": "Donner du matériel",
+        "research": "Mener une étude ou une recherche",
+        "other": "Autre forme de collaboration"
+      },
+      "skills": {
+        "training": "Formation et enseignement",
+        "finance": "Comptabilité, finance, microfinance",
+        "digital": "Informatique et numérique",
+        "communication": "Communication et rédaction",
+        "agriculture": "Agriculture et environnement",
+        "social": "Santé et action sociale",
+        "research": "Recherche et études"
+      },
+      "availability": {
+        "hours_month": "Quelques heures par mois",
+        "days_week": "Un ou deux jours par semaine",
+        "mission": "Une mission de quelques semaines",
+        "months": "Plusieurs mois, à plein temps"
+      },
+      "mode": {
+        "on_site": "Sur place, au Cameroun",
+        "remote": "À distance",
+        "both": "Les deux"
+      }
+    },
+    "documents": {
+      "cv": {
+        "label": "CV",
+        "hint": "Deux pages au plus, de préférence."
+      },
+      "letter": {
+        "label": "Lettre de motivation",
+        "hint": "Adressée à l'ADAF, pour cette offre."
+      },
+      "diploma": {
+        "label": "Copie du diplôme le plus élevé",
+        "hint": "Une copie numérisée suffit."
+      },
+      "enrolment": {
+        "label": "Attestation d'inscription ou de scolarité",
+        "hint": "Ou la convention de stage de votre établissement."
+      },
+      "proposal": {
+        "label": "Proposition technique",
+        "hint": "Objectifs, activités, calendrier et résultats attendus."
+      },
+      "profile": {
+        "label": "Présentation de l'organisation",
+        "hint": "Plaquette, rapport d'activité ou note de projet."
+      },
+      "budget": {
+        "label": "Budget prévisionnel",
+        "hint": "Un tableau en PDF ou Word."
+      },
+      "legal": {
+        "label": "Documents légaux de l'organisation",
+        "hint": "Statuts et récépissé de déclaration, ou registre du commerce, en un seul fichier."
+      }
+    },
+    "files_total": "Fichiers joints : {size} sur {max}.",
     "errors": {
       "invalid_phone": "Saisissez un numéro de téléphone valide, avec l'indicatif du pays.",
+      "invalid_url": "Saisissez une adresse web valide, par exemple www.exemple.org.",
       "invalid_choice": "Choisissez une option.",
+      "choose_one": "Cochez au moins une case.",
+      "invalid_date": "Saisissez une date valide.",
       "consent_required": "Cochez cette case pour envoyer votre candidature.",
-      "file_required": "Joignez votre CV.",
-      "file_too_large": "Ce fichier dépasse 4 Mo.",
+      "file_required": "Joignez ce document.",
+      "file_too_large": "Vos fichiers dépassent 4 Mo au total : allégez celui-ci, par exemple en l'enregistrant en PDF compressé.",
       "file_type": "Joignez un fichier PDF ou Word (.pdf, .doc ou .docx)."
     },
     "submit": "Envoyer ma proposition",
     "sent_title": "Merci, votre proposition a bien été envoyée.",
     "sent_body": "L'équipe de l'ADAF vous répondra à l'adresse e-mail indiquée.",
     "send_another": "Envoyer une autre proposition",
-    "privacy": "L'ADAF utilise ces informations uniquement pour répondre à votre proposition. Elles ne sont pas publiées.",
+    "privacy": "L'ADAF utilise ces informations et ces fichiers uniquement pour répondre à votre proposition. Le site n'en garde pas de copie.",
     "offers_title": "Offres et appels en cours",
     "offers_empty": "Aucune offre n'est ouverte pour le moment. Les prochaines offres d'emploi et de stage, missions bénévoles et appels seront publiés ici.",
+    "offers_empty_action": "En attendant, vous pouvez proposer votre aide comme bénévole.",
     "offer_kinds": {
       "job": "Emploi",
       "internship": "Stage",
@@ -278,13 +406,16 @@
     "all_offers": "Toutes les offres",
     "closed": "Cette offre est close depuis le {date}.",
     "apply_title": "Postuler",
-    "apply_by_email": "Envoyez votre candidature (CV et lettre de motivation) à",
+    "apply_intro": "Remplissez le formulaire et joignez les pièces demandées, avant le {date}.",
+    "apply_documents_title": "Pièces à fournir",
+    "apply_documents_note": "En PDF ou en Word, 4 Mo au total.",
+    "apply_by_email": "Envoyez votre candidature, avec les pièces demandées, à",
     "apply_off": "Pour postuler, écrivez-nous depuis la page Contact en indiquant l'intitulé de l'offre.",
-    "consent": "J'accepte que l'ADAF utilise ces informations pour étudier ma candidature.",
+    "consent": "J'accepte que l'ADAF utilise ces informations et ces fichiers pour étudier ma candidature.",
     "apply_submit": "Envoyer ma candidature",
     "apply_sent_title": "Merci, votre candidature a bien été envoyée.",
     "apply_sent_body": "L'équipe de l'ADAF l'étudiera et vous répondra par e-mail.",
-    "apply_privacy": "Votre candidature et votre CV sont transmis par e-mail à l'ADAF, pour ce recrutement uniquement. Le site ne les conserve pas.",
+    "apply_privacy": "Votre candidature et vos fichiers sont transmis par e-mail à l'ADAF, pour ce recrutement uniquement. Le site n'en garde pas de copie.",
     "apply_closed": "Cette offre n'accepte plus de candidatures."
   },
   "contact": {

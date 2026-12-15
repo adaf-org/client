@@ -202,69 +202,197 @@
   },
   "engage": {
     "meta_title": "Get involved with ADAF",
-    "meta_description": "Propose a partnership, volunteer or apply for an ADAF opening.",
-    "title": "Get involved",
-    "intro": "Institutions, companies, volunteers or applicants: there are several ways to work with ADAF for community development.",
-    "ways_title": "Ways to work with us",
+    "meta_description": "Propose a partnership, volunteer or apply for an ADAF opening: what we ask for, and the form to send it.",
+    "title": "Get involved with us",
+    "intro": "Fund a project, lend your skills or join the team: pick your route, have the listed items ready, and write to us from this page.",
+    "ways_title": "How to work with us",
+    "prepare": "Have ready",
     "ways": {
       "partnership": {
         "title": "Become a partner",
-        "body": "Institutions, companies, foundations and donors: support a network such as MUFFA, fund a project or bring your expertise.",
+        "body": "For institutions, donors, foundations, companies and associations that want to support a network such as MUFFA, fund a project or bring expertise.",
+        "prepare": [
+          "your organisation's name and type",
+          "what you propose, where, and by when",
+          "an organisation profile or concept note, if you have one"
+        ],
         "action": "Propose a partnership"
       },
       "volunteering": {
         "title": "Volunteer",
-        "body": "Put your skills to work for our programmes: training, accounting, IT, communication.",
+        "body": "To put your skills to work for our programmes, in Cameroon or remotely: training, accounting, IT, communication, farming.",
+        "prepare": [
+          "your city and areas of skill",
+          "how much time you can give",
+          "your CV, if you wish"
+        ],
         "action": "Offer your help"
       },
       "work": {
         "title": "Work with us",
-        "body": "Jobs and internships, volunteering roles and calls for applications or proposals.",
-        "action": "See the openings"
+        "body": "Jobs and internships, volunteering roles, calls for applications or proposals: each opening has its own page and deadline.",
+        "prepare": [
+          "a phone number where we can reach you",
+          "the documents listed on the opening, usually a CV and a cover letter"
+        ],
+        "action": "See the openings",
+        "count_none": "No openings at the moment",
+        "count_one": "1 opening available",
+        "count_many": "{count} openings available"
       }
     },
     "form_title": "Write to us",
-    "form_intro": "Tell us about your proposal: ADAF's team will reply by e-mail.",
-    "form_off": "To send us your proposal, write to us from the Contact page.",
+    "form_intro": "Your message goes to the ADAF team in Yaoundé, who will reply by e-mail.",
+    "form_off": "To tell us about your proposal, write to us from the Contact page.",
     "form_off_link": "Go to the Contact page",
     "kind_legend": "You would like to",
     "kinds": {
-      "partnership": "Propose a partnership",
-      "volunteering": "Volunteer"
+      "partnership": {
+        "label": "Propose a partnership",
+        "note": "On behalf of an organisation"
+      },
+      "volunteering": {
+        "label": "Volunteer",
+        "note": "As an individual"
+      }
+    },
+    "groups": {
+      "you": "Your details",
+      "organization": "Your organisation",
+      "volunteering": "Your skills and availability",
+      "message": "Your proposal",
+      "studies": "Your studies",
+      "documents": "Your documents"
     },
     "fields": {
       "kind": "Type of proposal",
       "name": "Full name",
-      "email": "E-mail address",
+      "email": "Email address",
       "phone": "Phone",
-      "organization": "Organisation",
+      "city": "City and country",
+      "organization": "Organisation name",
+      "org_type": "Type of organisation",
+      "role": "Your position",
+      "org_website": "Website",
+      "contribution": "What you have in mind",
+      "skills": "Your areas",
+      "availability": "Time available",
+      "mode": "Where",
       "message": "Your message",
-      "cv": "Your CV",
+      "school": "School and field of study",
+      "available_from": "Available from",
       "consent": "Consent"
     },
     "hints": {
       "phone": "Optional, with the country code.",
-      "organization": "Required for a partnership.",
-      "message": "Your project, or your skills and availability: at least 20 characters.",
-      "cover": "Your cover letter: at least 20 characters.",
-      "cv": "PDF or Word, 4 MB at most.",
-      "cv_again": "For security, the file is not kept: choose it again."
+      "phone_required": "With the country code, so we can call you for an interview.",
+      "city": "For example: Bafoussam, Cameroon.",
+      "role": "Optional.",
+      "org_website": "Optional.",
+      "contribution": "Optional, tick all that apply.",
+      "skills": "Tick at least one.",
+      "message_partnership": "What you propose, with whom, where and by when: 20 characters at least.",
+      "message_volunteering": "What you would like to do, and what you have done before: 20 characters at least.",
+      "message": "The background to your proposal: 20 characters at least.",
+      "application_message": "Optional: anything the team should know.",
+      "school": "For example: University of Dschang, BSc in agronomy.",
+      "available_from": "Optional.",
+      "files": "PDF or Word, 4 MB in total for all files.",
+      "files_again": "Files are never kept between two attempts: attach them again."
     },
+    "choose": "Choose",
+    "optional": "optional",
+    "options": {
+      "org_type": {
+        "public": "Public institution",
+        "donor": "Donor or foundation",
+        "company": "Company",
+        "ngo": "NGO or association",
+        "academic": "University or research centre",
+        "other": "Other"
+      },
+      "contribution": {
+        "funding": "Fund a project",
+        "expertise": "Bring expertise",
+        "in_kind": "Donate equipment",
+        "research": "Carry out a study or research",
+        "other": "Another kind of collaboration"
+      },
+      "skills": {
+        "training": "Training and teaching",
+        "finance": "Accounting, finance, microfinance",
+        "digital": "IT and digital",
+        "communication": "Communication and writing",
+        "agriculture": "Farming and environment",
+        "social": "Health and social work",
+        "research": "Research and studies"
+      },
+      "availability": {
+        "hours_month": "A few hours a month",
+        "days_week": "One or two days a week",
+        "mission": "A mission of a few weeks",
+        "months": "Several months, full time"
+      },
+      "mode": {
+        "on_site": "On site, in Cameroon",
+        "remote": "Remotely",
+        "both": "Both"
+      }
+    },
+    "documents": {
+      "cv": {
+        "label": "CV",
+        "hint": "Two pages at most, ideally."
+      },
+      "letter": {
+        "label": "Cover letter",
+        "hint": "Addressed to ADAF, for this opening."
+      },
+      "diploma": {
+        "label": "Copy of your highest degree",
+        "hint": "A scanned copy is enough."
+      },
+      "enrolment": {
+        "label": "Proof of enrolment",
+        "hint": "Or your school's internship agreement."
+      },
+      "proposal": {
+        "label": "Technical proposal",
+        "hint": "Objectives, activities, timeline and expected results."
+      },
+      "profile": {
+        "label": "Organisation profile",
+        "hint": "Brochure, annual report or concept note."
+      },
+      "budget": {
+        "label": "Draft budget",
+        "hint": "A table in PDF or Word."
+      },
+      "legal": {
+        "label": "Organisation's legal documents",
+        "hint": "Statutes and registration certificate, or trade register, in a single file."
+      }
+    },
+    "files_total": "Files attached: {size} of {max}.",
     "errors": {
       "invalid_phone": "Enter a valid phone number, with the country code.",
+      "invalid_url": "Enter a valid web address, for example www.example.org.",
       "invalid_choice": "Choose an option.",
+      "choose_one": "Tick at least one box.",
+      "invalid_date": "Enter a valid date.",
       "consent_required": "Tick this box to send your application.",
-      "file_required": "Attach your CV.",
-      "file_too_large": "This file is larger than 4 MB.",
+      "file_required": "Attach this document.",
+      "file_too_large": "Your files are over 4 MB in total: make this one lighter, for example by saving it as a compressed PDF.",
       "file_type": "Attach a PDF or Word file (.pdf, .doc or .docx)."
     },
     "submit": "Send my proposal",
     "sent_title": "Thank you, your proposal has been sent.",
-    "sent_body": "ADAF's team will reply to the e-mail address you gave.",
+    "sent_body": "The ADAF team will reply to the email address you gave.",
     "send_another": "Send another proposal",
-    "privacy": "ADAF uses this information only to reply to your proposal. It is not published.",
-    "offers_title": "Open jobs and calls",
-    "offers_empty": "No opening is available at the moment. Future jobs and internships, volunteering roles and calls will be published here.",
+    "privacy": "ADAF uses this information and these files only to reply to your proposal. The site keeps no copy.",
+    "offers_title": "Current openings and calls",
+    "offers_empty": "No opening is available at the moment. Upcoming jobs and internships, volunteering roles and calls will be published here.",
+    "offers_empty_action": "Meanwhile, you can offer your help as a volunteer.",
     "offer_kinds": {
       "job": "Job",
       "internship": "Internship",
@@ -278,13 +406,16 @@
     "all_offers": "All openings",
     "closed": "This opening closed on {date}.",
     "apply_title": "Apply",
-    "apply_by_email": "Send your application (CV and cover letter) to",
+    "apply_intro": "Fill in the form and attach the requested documents by {date}.",
+    "apply_documents_title": "Documents to send",
+    "apply_documents_note": "PDF or Word, 4 MB in total.",
+    "apply_by_email": "Send your application, with the requested documents, to",
     "apply_off": "To apply, write to us from the Contact page, giving the title of the opening.",
-    "consent": "I agree that ADAF may use this information to consider my application.",
+    "consent": "I agree that ADAF may use this information and these files to review my application.",
     "apply_submit": "Send my application",
     "apply_sent_title": "Thank you, your application has been sent.",
-    "apply_sent_body": "ADAF's team will consider it and reply by e-mail.",
-    "apply_privacy": "Your application and CV are sent by e-mail to ADAF, for this recruitment only. The site does not keep them.",
+    "apply_sent_body": "The ADAF team will review it and reply by email.",
+    "apply_privacy": "Your application and files are emailed to ADAF, for this recruitment only. The site keeps no copy.",
     "apply_closed": "This opening no longer accepts applications."
   },
   "contact": {

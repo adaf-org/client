@@ -2,9 +2,7 @@ import { ArrowUpRight, Mail, MapPin, Phone, Share2, type LucideIcon } from "luci
 import Image from "next/image"
 import Link from "next/link"
 import type { ReactNode } from "react"
-import { Breadcrumbs } from "@/components/ds/Breadcrumbs"
-import { Container } from "@/components/ds/Container"
-import { NdopBand } from "@/components/ds/NdopBand"
+import { PhotoHeader } from "@/components/ds/PhotoHeader"
 import { Section } from "@/components/ds/Section"
 import { Button } from "@/components/ui/button"
 import { ADAF_OFFICE_POSITION, CONTACT_PHOTO, FORM_PHOTO, socialLinks } from "@/lib/contact-content"
@@ -14,6 +12,7 @@ import { href } from "@/lib/routes"
 import { typeset } from "@/lib/typography"
 import { cn, mapSearchUrl, splitContacts } from "@/lib/utils"
 import type { Footer } from "@/types"
+import { SocialIcon } from "@/components/global/SocialIcon"
 import { ContactForm } from "./ContactForm"
 import { OfficeMap } from "./OfficeMap"
 
@@ -54,33 +53,13 @@ export function Contact({ footer, dict, locale, formEnabled }: Readonly<ContactP
   return (
     <>
       {/* The page opening sits on the photo of Yaoundé. */}
-      <header>
-        <div className="relative isolate overflow-hidden bg-ink">
-          <Image
-            src={CONTACT_PHOTO.src}
-            alt={CONTACT_PHOTO.alt[locale]}
-            fill
-            priority
-            sizes="100vw"
-            className="-z-10 object-cover"
-          />
-          {/* Text straight on the photo, no overlay: a soft shadow keeps it legible. */}
-          <Container className="surface-dark flex min-h-[26rem] flex-col justify-between gap-16 pt-8 pb-12 [text-shadow:0_1px_3px_rgb(0_0_0/0.8),0_2px_24px_rgb(0_0_0/0.6)] md:min-h-[32rem] md:pb-16">
-            <Breadcrumbs
-              tone="inverse"
-              label={dict.a11y.breadcrumb}
-              items={[{ label: dict.navigation.home, href: href(locale, "home") }, { label: dict.navigation.contact }]}
-            />
-            <div className="max-w-2xl">
-              <h1 className="text-4xl leading-[1.08] tracking-[-0.02em] text-white sm:text-5xl lg:text-6xl">
-                {labels.title}
-              </h1>
-              <p className="mt-6 text-lg font-semibold text-white md:text-xl">{typeset(labels.intro)}</p>
-            </div>
-          </Container>
-        </div>
-        <NdopBand tone="heart" className="mt-12 md:mt-16" />
-      </header>
+      <PhotoHeader
+        title={labels.title}
+        intro={typeset(labels.intro)}
+        photo={{ src: CONTACT_PHOTO.src, alt: CONTACT_PHOTO.alt[locale] }}
+        breadcrumbsLabel={dict.a11y.breadcrumb}
+        breadcrumbs={[{ label: dict.navigation.home, href: href(locale, "home") }, { label: dict.navigation.contact }]}
+      />
 
       <Section id="details" title={labels.details_title} hideTitle>
         {/* One card: the ways to reach ADAF on the left, the office map filling the right. */}
@@ -135,7 +114,13 @@ export function Contact({ footer, dict, locale, formEnabled }: Readonly<ContactP
                 <ul className="flex flex-wrap gap-x-5 gap-y-1">
                   {socials.map((social) => (
                     <li key={social.platform}>
-                      <a href={social.url} className={linkClass} target="_blank" rel="noopener noreferrer">
+                      <a
+                        href={social.url}
+                        className={cn(linkClass, "inline-flex items-center gap-2")}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <SocialIcon platform={social.platform} />
                         {social.platform}
                         <span className="sr-only"> ({labels.new_tab})</span>
                       </a>

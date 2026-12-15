@@ -257,3 +257,11 @@
   background-color: var(--brand-deep);
   border-width: 3px;
 }
+
+/* S'engager form (components/get-involved/EngageForm.tsx): each kind's own
+   fields show once that kind is checked, with or without JavaScript. */
+[data-kind-form]:not(:has(input[name="kind"][value="partnership"]:checked)) [data-kind-part="partnership"],
+[data-kind-form]:not(:has(input[name="kind"][value="volunteering"]:checked)) [data-kind-part="volunteering"],
+[data-kind-form]:not(:has(input[name="kind"]:checked)) [data-kind-part="any"] {
+  display: none;
+}

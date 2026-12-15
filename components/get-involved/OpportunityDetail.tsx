@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/ds/PageHeader"
 import { Section } from "@/components/ds/Section"
 import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
-import { formatDay, isOpen, type Opportunity } from "@/lib/opportunities"
+import { documentsFor, formatDay, isOpen, type Opportunity } from "@/lib/opportunities"
 import { href } from "@/lib/routes"
 import { typeset } from "@/lib/typography"
 import { ApplicationForm } from "./ApplicationForm"
@@ -33,6 +33,8 @@ export function OpportunityDetail({
   const labels = dict.engage
   const open = isOpen(opportunity)
   const engageHref = href(locale, "engage")
+  const documents = documentsFor(opportunity)
+  const deadline = formatDay(opportunity.deadline, locale)
 
   return (
     <>
@@ -57,21 +59,39 @@ export function OpportunityDetail({
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-12">
-          <ul className="space-y-2 text-lg lg:col-span-4">
-            <li className="font-semibold text-heart-ink">{labels.offer_kinds[opportunity.kind]}</li>
-            <li>{labels.location.replace("{place}", opportunity.location[locale])}</li>
-            <li className="text-muted-ink">
-              {labels.published.replace("{date}", formatDay(opportunity.publishedOn, locale))}
-            </li>
-            <li className="font-semibold">
-              {labels.deadline.replace("{date}", formatDay(opportunity.deadline, locale))}
-            </li>
-          </ul>
+          <aside className="flex flex-col gap-10 lg:col-span-4">
+            <ul className="space-y-2 text-lg">
+              <li className="font-semibold text-heart-ink">{labels.offer_kinds[opportunity.kind]}</li>
+              <li>{labels.location.replace("{place}", opportunity.location[locale])}</li>
+              <li className="text-muted-ink">
+                {labels.published.replace("{date}", formatDay(opportunity.publishedOn, locale))}
+              </li>
+              <li className="font-semibold">{labels.deadline.replace("{date}", deadline)}</li>
+            </ul>
+
+            {open && (
+              <div className="border-t-[3px] border-heart pt-6">
+                <h2 className="text-xl">{labels.apply_documents_title}</h2>
+                <ul className="mt-4 space-y-3">
+                  {documents.map(({ doc, required }) => (
+                    <li key={doc} className="flex gap-3">
+                      <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rotate-45 bg-heart" />
+                      <span>
+                        {labels.documents[doc].label}
+                        {!required && <span className="text-muted-ink"> ({labels.optional})</span>}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-sm text-muted-ink">{labels.apply_documents_note}</p>
+              </div>
+            )}
+          </aside>
 
           <div className="max-w-[42rem] lg:col-span-8">
             {!open && (
               <p role="status" className="mb-8 rounded-md border-2 border-heart-ink bg-white p-5 font-semibold">
-                {labels.closed.replace("{date}", formatDay(opportunity.deadline, locale))}
+                {labels.closed.replace("{date}", deadline)}
               </p>
             )}
             <div className="space-y-5 text-lg">
@@ -89,12 +109,19 @@ export function OpportunityDetail({
       </Section>
 
       {open && (
-        <Section id="apply" tone="mist" title={labels.apply_title}>
+        <Section
+          id="apply"
+          tone="mist"
+          title={labels.apply_title}
+          intro={opportunity.applyOnline && formEnabled ? typeset(labels.apply_intro.replace("{date}", deadline)) : undefined}
+        >
           {opportunity.applyOnline && formEnabled ? (
             <div className="max-w-3xl">
               <ApplicationForm
                 locale={locale}
                 slug={opportunity.slug}
+                kind={opportunity.kind}
+                documents={documents}
                 labels={labels}
                 common={dict.contact}
                 fallbackEmail={fallbackEmail}

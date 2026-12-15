@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n"
+import type { DocumentRequest } from "@/lib/schemas/files"
 
 type Text = Record<Locale, string>
 
@@ -34,8 +35,42 @@ export interface Opportunity {
   publishedOn: string
   /** Last day to apply, YYYY-MM-DD. */
   deadline: string
-  /** Apply through the site's form (with a CV); otherwise by e-mail. */
+  /** Apply through the site's form, with the documents attached; otherwise by e-mail. */
   applyOnline: boolean
+  /** What to send, when it differs from the usual list for this kind (see DEFAULT_DOCUMENTS). */
+  documents?: DocumentRequest[]
+}
+
+/**
+ * What an application usually includes, per kind of offer. The offer page
+ * lists them and the form asks for them, so both always agree. To confirm
+ * with ADAF (request list: application procedure).
+ */
+export const DEFAULT_DOCUMENTS: Record<OpportunityKind, DocumentRequest[]> = {
+  job: [
+    { doc: "cv", required: true },
+    { doc: "letter", required: true },
+    { doc: "diploma", required: false },
+  ],
+  internship: [
+    { doc: "cv", required: true },
+    { doc: "letter", required: true },
+    { doc: "enrolment", required: false },
+  ],
+  volunteer: [
+    { doc: "cv", required: true },
+    { doc: "letter", required: false },
+  ],
+  call: [
+    { doc: "proposal", required: true },
+    { doc: "profile", required: true },
+    { doc: "budget", required: false },
+    { doc: "legal", required: false },
+  ],
+}
+
+export function documentsFor(opportunity: Pick<Opportunity, "kind" | "documents">): DocumentRequest[] {
+  return opportunity.documents?.length ? opportunity.documents : DEFAULT_DOCUMENTS[opportunity.kind]
 }
 
 export const OPPORTUNITIES: Opportunity[] = []
