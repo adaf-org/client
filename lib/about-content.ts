@@ -21,6 +21,11 @@ export const IDENTITY = {
     fr: "Son but : promouvoir le développement, la solidarité, la dignité humaine, l'éducation, la recherche, l'innovation et le bien-être des populations africaines.",
     en: "Its purpose: to promote development, solidarity, human dignity, education, research, innovation and the well-being of African people.",
   } satisfies Text,
+  /** Under the head office photo (ADAF's own, from the deck). */
+  officeCaption: {
+    fr: "Le siège de l'ADAF, nouvelle route Bastos, à Yaoundé.",
+    en: "ADAF's head office on the Nouvelle route Bastos, Yaoundé.",
+  } satisfies Text,
   facts: [
     {
       label: { fr: "Statut", en: "Status" },
