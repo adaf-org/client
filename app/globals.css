@@ -129,49 +129,6 @@
   }
 }
 
-@keyframes heartbeat {
-  0%,
-  45%,
-  100% {
-    transform: scale(1);
-  }
-  15% {
-    transform: scale(1.25);
-  }
-  30% {
-    transform: scale(1.1);
-  }
-}
-
-/*
- * Faire un don, in the header: on hover or keyboard focus a light sweeps
- * across the button and its heart beats. Reduced motion: both stop (see base).
- */
-@layer components {
-  .donate-cta {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-  }
-  .donate-cta::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
-    transform: translateX(-120%);
-    transition: transform 0.7s ease;
-  }
-  .donate-cta:hover::after,
-  .donate-cta:focus-visible::after {
-    transform: translateX(120%);
-  }
-  .donate-cta:hover .donate-cta-heart,
-  .donate-cta:focus-visible .donate-cta-heart {
-    animation: heartbeat 1.2s ease-in-out infinite;
-  }
-}
-
 @layer utilities {
   .animate-accordion-down {
     animation: accordion-down 0.2s ease-out;

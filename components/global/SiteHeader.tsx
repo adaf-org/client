@@ -1,6 +1,5 @@
 import Image from "next/image"
 import Link from "next/link"
-import { Heart } from "lucide-react"
 import { Container } from "@/components/ds/Container"
 import { Button } from "@/components/ui/button"
 import type { Dictionary } from "@/lib/dictionaries"
@@ -56,17 +55,11 @@ export function SiteHeader({ header, locale, dict }: Readonly<SiteHeaderProps>) 
         {/* The full menu bar needs 1280 px beside the donate button; below that, the menu button. */}
         <HeaderNav items={items} label={dict.a11y.main_navigation} className="hidden xl:block" />
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-2 sm:gap-6">
           {/* Always in view from 640 px; on phones it is the menu's last entry. */}
           {donate && (
-            <Button
-              asChild
-              className="donate-cta hidden rounded-full px-5 shadow-[0_6px_18px_-6px_rgb(193_18_31/0.7)] transition-[background-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-6px_rgb(193_18_31/0.8)] focus-visible:-translate-y-0.5 sm:inline-flex"
-            >
-              <Link href={donate.href}>
-                <Heart aria-hidden="true" className="donate-cta-heart size-4 fill-current" />
-                {donate.label}
-              </Link>
+            <Button asChild className="hidden rounded-full sm:inline-flex">
+              <Link href={donate.href}>{donate.label}</Link>
             </Button>
           )}
           <LanguageLinks locale={locale} labels={{ en: otherLanguage, fr: otherLanguage }} />
