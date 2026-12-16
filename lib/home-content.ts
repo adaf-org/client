@@ -11,6 +11,7 @@ type Text = Record<Locale, string>
 
 /** Photo slots, filled from public/images/home/<slot>.(jpg|webp|png); see lib/home-images.ts. */
 export type HomeImageSlot =
+  | "hero-office"
   | "hero-1"
   | "hero-2"
   | "hero-3"
@@ -28,11 +29,19 @@ export type HomeImageSlot =
 
 /**
  * Hero slideshow, in order: what visitors see first. Institutional photos
- * (leaders at work, a boardroom, a forum) so the site reads as an established
- * foundation; the people ADAF supports come further down. Subjects sit on the
- * right: the hero card covers the left half on wide screens.
+ * (ADAF's own head office first, then leaders at work, a boardroom, a forum)
+ * so the site reads as an established foundation; the people ADAF supports
+ * come further down. Subjects sit on the right: the hero card covers the left
+ * half on wide screens.
  */
-export const HERO_SLIDES: HomeImageSlot[] = ["hero-1", "hero-2", "hero-3"]
+export const HERO_SLIDES: HomeImageSlot[] = ["hero-office", "hero-1", "hero-2", "hero-3"]
+
+/**
+ * CSS object-position for hero slides that need it (centred otherwise). The
+ * full-screen hero crops the head office to its middle floors: keep the
+ * roofline in frame so it reads as a building.
+ */
+export const HERO_FOCUS: Partial<Record<HomeImageSlot, string>> = { "hero-office": "50% 8%" }
 
 /** Photos for the CMS expert insights, by position, until the CMS images are replaced. */
 export const INSIGHT_SLOTS: HomeImageSlot[] = ["insight-1", "insight-2", "insight-3"]

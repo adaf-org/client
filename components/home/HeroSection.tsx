@@ -13,6 +13,8 @@ interface HeroSectionProps {
   motto: string
   /** Slideshow photos (local files, CMS image or stand-in). */
   images: string[]
+  /** object-position by photo URL, for photos that should not be centred. */
+  focus?: Record<string, string>
   slideshowLabels: { region: string; pause: string; play: string; goTo: string }
 }
 
@@ -36,11 +38,12 @@ function Heart({ className }: Readonly<{ className?: string }>) {
  * The CMS description is not shown here (ADAF's choice): title, actions, motto.
  * The card keeps the size it had with the description (min height, larger title).
  */
-export function HeroSection({ hero, motto, images, slideshowLabels }: Readonly<HeroSectionProps>) {
+export function HeroSection({ hero, motto, images, focus, slideshowLabels }: Readonly<HeroSectionProps>) {
   return (
     <section id={HOME_PAGE_IDS.HERO} aria-labelledby="hero-title" className="surface-dark relative isolate bg-brand">
       <HeroSlideshow
         images={images}
+        focus={focus}
         labels={slideshowLabels}
         className="aspect-[4/3] w-full sm:aspect-[16/9] md:absolute md:inset-0 md:-z-10 md:aspect-auto"
       />

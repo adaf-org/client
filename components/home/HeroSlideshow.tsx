@@ -9,6 +9,8 @@ import { useDataSaver } from "@/components/global/useDataSaver"
 
 interface HeroSlideshowProps {
   images: string[]
+  /** object-position by photo URL; photos not listed are centred. */
+  focus?: Record<string, string>
   labels: {
     region: string
     pause: string
@@ -30,7 +32,7 @@ const INTERVAL_MS = 6000
  * A photo is only requested once it is shown, or is next while the show plays;
  * in data-saver mode the show starts paused, so only the first one loads.
  */
-export function HeroSlideshow({ images, labels, className }: Readonly<HeroSlideshowProps>) {
+export function HeroSlideshow({ images, focus, labels, className }: Readonly<HeroSlideshowProps>) {
   const [current, setCurrent] = useState(0)
   const [playing, setPlaying] = useState(true)
   const [held, setHeld] = useState(false)
@@ -77,6 +79,7 @@ export function HeroSlideshow({ images, labels, className }: Readonly<HeroSlides
             fill
             priority={index === 0}
             sizes="100vw"
+            style={focus?.[src] ? { objectPosition: focus[src] } : undefined}
             className={cn(
               "object-cover transition-opacity duration-1000 ease-out motion-reduce:transition-none",
               index === current ? "opacity-100" : "opacity-0",

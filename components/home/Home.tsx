@@ -1,6 +1,6 @@
 import type { Dictionary } from "@/lib/dictionaries"
 import { FOUNDER } from "@/lib/founder"
-import { FIELDS, HERO_SLIDES, INSIGHT_SLOTS } from "@/lib/home-content"
+import { FIELDS, HERO_FOCUS, HERO_SLIDES, INSIGHT_SLOTS } from "@/lib/home-content"
 import { homeImage } from "@/lib/home-images"
 import type { Locale } from "@/lib/i18n"
 import type { HomeData } from "@/types"
@@ -29,6 +29,13 @@ export function Home({ homeData, dict, locale }: Readonly<HomeProps>) {
   const heroImages = HERO_SLIDES.map((slot, index) => homeImage(slot, index === 0 ? homeData.hero?.image?.url : null))
     .filter((src): src is string => Boolean(src))
     .filter((src, index, all) => all.indexOf(src) === index)
+  const heroFocus = Object.fromEntries(
+    HERO_SLIDES.flatMap((slot) => {
+      const src = homeImage(slot)
+      const focus = HERO_FOCUS[slot]
+      return src && focus ? [[src, focus]] : []
+    }),
+  )
   const fieldImages = Object.fromEntries(FIELDS.map((field) => [field.image, homeImage(field.image)]))
 
   return (
@@ -38,6 +45,7 @@ export function Home({ homeData, dict, locale }: Readonly<HomeProps>) {
           hero={homeData.hero}
           motto={labels.motto}
           images={heroImages}
+          focus={heroFocus}
           slideshowLabels={{
             region: labels.slideshow_label,
             pause: labels.slideshow_pause,

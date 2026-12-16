@@ -38,6 +38,8 @@ export interface ImageCredit {
 const MAGNIFIC = "https://www.magnific.com/free-photo/"
 
 export const PHOTO_SOURCES: Partial<Record<HomeImageSlot, ImageCredit>> = {
+  // ADAF's own photo, from its presentation (Aug. 2026), plates blurred; same file as contact/building.jpg.
+  "hero-office": { author: "ADAF", sourceUrl: "Présentation ADAF 31 aout 2026 (ppt/media/image2.jpeg)" },
   "hero-1": { author: "Iwaria Inc. (Unsplash)", sourceUrl: "https://unsplash.com/photos/M7ALc3UuX_g" },
   "hero-2": { author: "Christina @ wocintechchat.com (Unsplash)", sourceUrl: "https://unsplash.com/photos/faEfWCdOKIg" },
   "hero-3": { author: "Ufoma Ojo (Unsplash)", sourceUrl: "https://unsplash.com/photos/MDcaad-_hv0" },
