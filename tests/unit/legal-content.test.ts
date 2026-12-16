@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { locales } from "@/lib/i18n"
-import { LEGAL, LEGAL_KEYS, LEGAL_STATUS, LEGAL_UPDATED_ON, pendingPoints } from "@/lib/legal-content"
+import { LEGAL, LEGAL_KEYS, LEGAL_REVIEW, pendingPoints, publishedLegalKeys } from "@/lib/legal-content"
 import { ROUTES, href } from "@/lib/routes"
 
 describe("legal pages", () => {
@@ -9,6 +9,7 @@ describe("legal pages", () => {
     expect(href("en", "legalNotice")).toBe("/en/legal-notice")
     expect(href("fr", "privacy")).toBe("/fr/confidentialite")
     expect(href("fr", "terms")).toBe("/fr/conditions-utilisation")
+    expect(href("fr", "accessibility")).toBe("/fr/accessibilite")
     for (const key of LEGAL_KEYS) expect(ROUTES[key]).toBeDefined()
   })
 
@@ -24,14 +25,18 @@ describe("legal pages", () => {
     }
   })
 
-  it("lists the points ADAF must complete while the texts are drafts", () => {
-    if (LEGAL_STATUS === "draft") expect(pendingPoints().length).toBeGreaterThan(0)
+  it("cannot mark a document validated with a point left open or no date", () => {
+    for (const key of LEGAL_KEYS) {
+      const { status, updatedOn } = LEGAL_REVIEW[key]
+      if (status !== "validated") continue
+      expect(pendingPoints([key]), key).toEqual([])
+      expect(updatedOn, key).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    }
   })
 
-  it("cannot be marked validated with a point left open or no date", () => {
-    if (LEGAL_STATUS !== "validated") return
-    expect(pendingPoints()).toEqual([])
-    expect(LEGAL_UPDATED_ON).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+  it("publishes only the validated documents", () => {
+    const published = publishedLegalKeys()
+    for (const key of LEGAL_KEYS) expect(published.includes(key), key).toBe(LEGAL_REVIEW[key].status === "validated")
   })
 
   it("names every third party the site sends visitor data to", () => {

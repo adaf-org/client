@@ -5,10 +5,10 @@ import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
 import {
   LEGAL,
-  LEGAL_KEYS,
+  LEGAL_REVIEW,
   LEGAL_UI,
-  LEGAL_UPDATED_ON,
   isLegalDraft,
+  publishedLegalKeys,
   type Block,
   type Inline,
   type LegalKey,
@@ -115,11 +115,12 @@ interface LegalPageProps {
   dict: Dictionary
 }
 
-/** One legal document: header, draft notice, last update, sections, links to the other three. */
+/** One legal document: header, draft notice, last update, sections, links to the other published ones. */
 export function LegalPage({ docKey, locale, dict }: Readonly<LegalPageProps>) {
   const doc = LEGAL[locale][docKey]
   const ui = LEGAL_UI[locale]
-  const draft = isLegalDraft()
+  const draft = isLegalDraft(docKey)
+  const { updatedOn } = LEGAL_REVIEW[docKey]
 
   return (
     <>
@@ -140,8 +141,8 @@ export function LegalPage({ docKey, locale, dict }: Readonly<LegalPageProps>) {
 
         <p className="text-muted-ink">
           {ui.updated}{" "}
-          {LEGAL_UPDATED_ON ? (
-            <time dateTime={LEGAL_UPDATED_ON}>{formatDay(LEGAL_UPDATED_ON, locale)}</time>
+          {updatedOn ? (
+            <time dateTime={updatedOn}>{formatDay(updatedOn, locale)}</time>
           ) : (
             <Pending text={ui.updatedPending} label={ui.pending} />
           )}
@@ -162,7 +163,7 @@ export function LegalPage({ docKey, locale, dict }: Readonly<LegalPageProps>) {
         <nav aria-label={ui.nav} className="mt-16 border-t border-line pt-8">
           <h2 className="text-lg font-semibold">{ui.nav}</h2>
           <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
-            {LEGAL_KEYS.filter((key) => key !== docKey).map((key) => (
+            {publishedLegalKeys().filter((key) => key !== docKey).map((key) => (
               <li key={key}>
                 <Link href={href(locale, key)} className={linkClass}>
                   {LEGAL[locale][key].title}

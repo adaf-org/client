@@ -13,8 +13,8 @@ interface LegalRouteProps {
 }
 
 /**
- * Page, metadata and static params of one legal document, shared by the four
- * app/[locale]/<folder>/page.tsx files. Drafts stay out of search engines.
+ * Page, metadata and static params of one legal document, shared by the
+ * app/[locale]/<folder>/page.tsx files of the legal documents. Drafts stay out of search engines.
  */
 export function legalRoute(docKey: LegalKey) {
   async function Page({ params }: Readonly<LegalRouteProps>) {
@@ -31,7 +31,7 @@ export function legalRoute(docKey: LegalKey) {
       title,
       description,
       alternates: buildLocaleAlternates(locale, `/${ROUTES[docKey].folder}`),
-      ...(isLegalDraft() && { robots: { index: false, follow: true } }),
+      ...(isLegalDraft(docKey) && { robots: { index: false, follow: true } }),
       openGraph: { title, description, type: "website", url: href(locale, docKey), images: [DEFAULT_OG_IMAGE] },
     }
   }

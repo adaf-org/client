@@ -33,6 +33,7 @@ export const ROUTES = {
   privacy: { folder: "privacy", slugs: { en: "privacy", fr: "confidentialite" } },
   terms: { folder: "terms", slugs: { en: "terms-of-use", fr: "conditions-utilisation" } },
   cookies: { folder: "cookies", slugs: { en: "cookies", fr: "cookies" } },
+  accessibility: { folder: "accessibility", slugs: { en: "accessibility", fr: "accessibilite" } },
 } as const satisfies Record<string, RouteDef>
 
 export type RouteKey = keyof typeof ROUTES

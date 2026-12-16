@@ -2,7 +2,8 @@ import type { Locale } from "./i18n"
 import type { RouteKey } from "./routes"
 
 /**
- * Legal notice, privacy policy, terms of use and cookie policy (spec items 26–27).
+ * Legal notice, privacy policy, terms of use and cookie policy (spec items 26–27),
+ * and the accessibility statement (plan, phase 1).
  *
  * Shaped like a future Strapi `legal-page` type: one document per key, a list
  * of sections, each a list of blocks. The text comes from the draft shared with
@@ -11,19 +12,32 @@ import type { RouteKey } from "./routes"
  * applications with files, the OpenStreetMap tiles of the maps, and ADAF's
  * Hostinger mailbox for form messages.
  *
- * While LEGAL_STATUS is "draft", the pages show a draft notice, are kept out of
- * search engines and the sitemap, and every `pending` point is highlighted.
- * Switch to "validated" only once ADAF has answered every pending point and
- * LEGAL_UPDATED_ON is set: a unit test refuses "validated" with a point left.
+ * Each document has its own review state (LEGAL_REVIEW). While a document is a
+ * "draft", its page shows a draft notice, is kept out of search engines, the
+ * sitemap and the footer, and every `pending` point is highlighted. Switch it
+ * to "validated" only once ADAF has approved it and its date is set: a unit
+ * test refuses "validated" with a point left open or no date.
  */
 
-export const LEGAL_STATUS = "validated" as "draft" | "validated"
-
-/** Date the validated texts go online (ISO yyyy-mm-dd); null while draft. */
-export const LEGAL_UPDATED_ON: string | null = "2026-12-15"
-
-export const LEGAL_KEYS = ["legalNotice", "privacy", "terms", "cookies"] as const satisfies readonly RouteKey[]
+export const LEGAL_KEYS = ["legalNotice", "privacy", "terms", "cookies", "accessibility"] as const satisfies readonly RouteKey[]
 export type LegalKey = (typeof LEGAL_KEYS)[number]
+
+export interface LegalReview {
+  status: "draft" | "validated"
+  /** Date the validated text went online (ISO yyyy-mm-dd); null while draft. */
+  updatedOn: string | null
+}
+
+const VALIDATED_15_DEC: LegalReview = { status: "validated", updatedOn: "2026-12-15" }
+
+export const LEGAL_REVIEW: Record<LegalKey, LegalReview> = {
+  legalNotice: VALIDATED_15_DEC,
+  privacy: VALIDATED_15_DEC,
+  terms: VALIDATED_15_DEC,
+  cookies: VALIDATED_15_DEC,
+  // Written on 16 December 2026, not yet seen by ADAF.
+  accessibility: { status: "draft", updatedOn: null },
+}
 
 /** A run of text: plain, a point ADAF must complete or confirm, or a link. */
 export type Inline =
@@ -56,6 +70,7 @@ const EMAIL = "contact@adaf-cm.com"
 const mail: Inline = { href: `mailto:${EMAIL}`, text: EMAIL }
 const PHONE = "(+237) 222 20 07 67"
 const phone: Inline = { href: "tel:+237222200767", text: PHONE }
+const WCAG_URL = "https://www.w3.org/TR/WCAG22/"
 
 const fr: Record<LegalKey, LegalDocument> = {
   legalNotice: {
@@ -472,6 +487,78 @@ const fr: Record<LegalKey, LegalDocument> = {
       },
     ],
   },
+  accessibility: {
+    title: "Accessibilité",
+    description:
+      "Ce que l'ADAF fait pour que son site soit utilisable par tous, ce qui reste à améliorer, et comment signaler une difficulté.",
+    sections: [
+      {
+        heading: "Notre engagement",
+        blocks: [
+          p(
+            "L'ADAF veut que son site soit utilisable par tous, y compris par les personnes en situation de handicap. Le site vise le niveau AA des ",
+            { href: WCAG_URL, text: "Règles pour l'accessibilité des contenus Web (WCAG) 2.2" },
+            ", la référence internationale publiée par le W3C.",
+          ),
+        ],
+      },
+      {
+        heading: "État de conformité",
+        blocks: [
+          p(
+            "Le site est partiellement conforme au niveau AA des WCAG 2.2. Il n'a pas encore fait l'objet d'un audit complet par un organisme extérieur. Cette déclaration sera mise à jour après cet audit.",
+          ),
+        ],
+      },
+      {
+        heading: "Ce qui est fait",
+        blocks: [
+          list(
+            "Chaque page indique sa langue (français ou anglais) et commence par un lien pour aller directement au contenu.",
+            "Les titres, les menus et le fil d'Ariane structurent les pages pour la navigation au clavier et avec un lecteur d'écran.",
+            "L'élément qui a le focus du clavier est toujours signalé visuellement.",
+            "Les formulaires signalent les champs obligatoires, annoncent les erreurs et les relient aux champs concernés.",
+            "Les animations s'arrêtent si vous avez demandé à votre appareil de les réduire.",
+            "Les cartes (bureau de l'ADAF, agences des projets) sont accompagnées de la même information en texte : l'adresse ou la liste des agences.",
+          ),
+        ],
+      },
+      {
+        heading: "Comment le site est vérifié",
+        blocks: [
+          p(
+            "Des tests automatiques passent toutes les pages principales du site, en français et en anglais, à l'outil axe (règles des WCAG 2.0, 2.1 et 2.2, niveaux A et AA). Lors du dernier passage, le 16 décembre 2026, ils n'ont relevé aucune erreur grave ou critique.",
+          ),
+          p(
+            "Ces tests ne détectent qu'une partie des problèmes. Une vérification manuelle complète (lecteurs d'écran, zoom à 200 %, petits écrans) et un audit extérieur sont prévus.",
+          ),
+        ],
+      },
+      {
+        heading: "Limites connues",
+        blocks: [
+          list(
+            "Sur les cartes, les repères ne sont accessibles ni au clavier ni aux lecteurs d'écran. La même information est donnée en texte à côté de la carte.",
+            "En tête de certaines pages, le texte posé sur une photo est renforcé par une ombre, mais son contraste n'a pas été mesuré sur toute la surface de la photo.",
+          ),
+        ],
+      },
+      {
+        heading: "Signaler une difficulté",
+        blocks: [
+          p(
+            "Si vous ne parvenez pas à accéder à un contenu ou à un service du site, écrivez à ",
+            mail,
+            " ou appelez le ",
+            phone,
+            " en indiquant la page concernée et la difficulté rencontrée. L'ADAF vous répondra et vous transmettra l'information sous une autre forme. Vous pouvez aussi passer par la ",
+            { to: "contact", text: "page Contact" },
+            ".",
+          ),
+        ],
+      },
+    ],
+  },
 }
 
 const en: Record<LegalKey, LegalDocument> = {
@@ -881,6 +968,78 @@ const en: Record<LegalKey, LegalDocument> = {
       },
     ],
   },
+  accessibility: {
+    title: "Accessibility",
+    description:
+      "What ADAF does so that everyone can use its website, what still needs work, and how to report a difficulty.",
+    sections: [
+      {
+        heading: "Our commitment",
+        blocks: [
+          p(
+            "ADAF wants everyone to be able to use its website, including people with disabilities. The website aims for level AA of the ",
+            { href: WCAG_URL, text: "Web Content Accessibility Guidelines (WCAG) 2.2" },
+            ", the international reference published by the W3C.",
+          ),
+        ],
+      },
+      {
+        heading: "Compliance status",
+        blocks: [
+          p(
+            "The website partially conforms to WCAG 2.2 level AA. It has not yet been fully audited by an external body. This statement will be updated after that audit.",
+          ),
+        ],
+      },
+      {
+        heading: "What is in place",
+        blocks: [
+          list(
+            "Every page states its language (French or English) and starts with a link that skips straight to the content.",
+            "Headings, menus and breadcrumbs structure the pages for keyboard and screen-reader navigation.",
+            "The element that has keyboard focus is always visibly marked.",
+            "Forms mark required fields, announce errors and tie them to the fields concerned.",
+            "Animations stop if you have asked your device to reduce motion.",
+            "The maps (ADAF's office, project agencies) come with the same information as text: the address or the list of agencies.",
+          ),
+        ],
+      },
+      {
+        heading: "How the website is checked",
+        blocks: [
+          p(
+            "Automated tests run every main page of the website, in French and English, through the axe tool (WCAG 2.0, 2.1 and 2.2 rules, levels A and AA). At the last run, on 16 December 2026, they found no serious or critical error.",
+          ),
+          p(
+            "These tests only catch some problems. A full manual check (screen readers, 200% zoom, small screens) and an external audit are planned.",
+          ),
+        ],
+      },
+      {
+        heading: "Known limitations",
+        blocks: [
+          list(
+            "On the maps, the markers cannot be reached by keyboard or screen reader. The same information is given as text beside the map.",
+            "At the top of some pages, text set on a photo is reinforced by a shadow, but its contrast has not been measured over the whole photo.",
+          ),
+        ],
+      },
+      {
+        heading: "Report a difficulty",
+        blocks: [
+          p(
+            "If you cannot access content or a service on the website, write to ",
+            mail,
+            " or call ",
+            phone,
+            ", stating the page and the difficulty. ADAF will reply and provide the information in another form. You can also use the ",
+            { to: "contact", text: "Contact page" },
+            ".",
+          ),
+        ],
+      },
+    ],
+  },
 }
 
 export const LEGAL: Record<Locale, Record<LegalKey, LegalDocument>> = { fr, en }
@@ -919,14 +1078,14 @@ export const LEGAL_UI: Record<
   },
 }
 
-/** Every point still waiting for ADAF, across all documents and languages. */
-export function pendingPoints(): string[] {
+/** Every point still waiting for ADAF in the given documents (all by default), in both languages. */
+export function pendingPoints(keys: readonly LegalKey[] = LEGAL_KEYS): string[] {
   const found: string[] = []
   const visit = (parts: Inline[]) => {
     for (const part of parts) if (typeof part === "object" && "pending" in part) found.push(part.pending)
   }
   for (const docs of Object.values(LEGAL))
-    for (const doc of Object.values(docs))
+    for (const doc of keys.map((key) => docs[key]))
       for (const section of doc.sections)
         for (const block of section.blocks) {
           if ("p" in block) visit(block.p)
@@ -936,4 +1095,7 @@ export function pendingPoints(): string[] {
   return found
 }
 
-export const isLegalDraft = () => LEGAL_STATUS === "draft"
+export const isLegalDraft = (key: LegalKey) => LEGAL_REVIEW[key].status === "draft"
+
+/** The documents shown in the footer, the sitemap and the legal pages' own links. */
+export const publishedLegalKeys = () => LEGAL_KEYS.filter((key) => !isLegalDraft(key))

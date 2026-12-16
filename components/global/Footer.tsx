@@ -5,7 +5,7 @@ import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
 import { GLOBAL_IDS } from "@/lib/contants"
 import { PRIMARY_NAV } from "@/lib/navigation"
-import { LEGAL, LEGAL_KEYS } from "@/lib/legal-content"
+import { LEGAL, publishedLegalKeys } from "@/lib/legal-content"
 import { ROUTES, href } from "@/lib/routes"
 import { socialLinks } from "@/lib/contact-content"
 import { cn, splitContacts } from "@/lib/utils"
@@ -32,7 +32,7 @@ function FooterHeading({ children }: Readonly<{ children: React.ReactNode }>) {
 export function Footer({ footer, dict, locale }: Readonly<FooterProps>) {
   const socials = socialLinks(footer.social_links)
   // The legal pages live in code (lib/legal-content.ts); the CMS quick_links still point to "#".
-  const legalLinks = LEGAL_KEYS.map((key) => ({ label: LEGAL[locale][key].title, href: `/${ROUTES[key].folder}` }))
+  const legalLinks = publishedLegalKeys().map((key) => ({ label: LEGAL[locale][key].title, href: `/${ROUTES[key].folder}` }))
   const phones = splitContacts(footer.contact_phone)
   const emails = splitContacts(footer.contact_email)
   const siteLinks = PRIMARY_NAV.map((key) => ({
