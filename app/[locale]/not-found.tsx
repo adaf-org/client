@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { TypographyH1, TypographyP } from "@/components/ui/typography"
-import { LocalizedLink } from "@/components/global"
+import { LocalizedLink } from "@/components/global/LocalizedLink"
 import { getErrorMessages } from "@/lib/error-messages"
 import { getLocaleFromPathname } from "@/lib/utils"
 

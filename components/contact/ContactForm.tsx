@@ -15,7 +15,7 @@ import {
   LOCALE_FIELD,
   STARTED_AT_FIELD,
   type ContactField,
-} from "@/lib/schemas/contact"
+} from "@/lib/schemas/contact-fields"
 
 interface ContactFormProps {
   locale: Locale

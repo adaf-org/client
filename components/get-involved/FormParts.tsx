@@ -5,8 +5,8 @@ import { FormField, fieldControlClass } from "@/components/ds/FormField"
 import { Button } from "@/components/ui/button"
 import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
-import { HONEYPOT_FIELD, LOCALE_FIELD, STARTED_AT_FIELD } from "@/lib/schemas/contact"
-import type { FormErrorCode } from "@/lib/schemas/engage"
+import { HONEYPOT_FIELD, LOCALE_FIELD, STARTED_AT_FIELD } from "@/lib/schemas/contact-fields"
+import type { FormErrorCode } from "@/lib/schemas/engage-fields"
 import {
   FILE_ACCEPT,
   FILES_MAX_BYTES,

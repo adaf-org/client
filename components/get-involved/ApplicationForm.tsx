@@ -13,8 +13,8 @@ import {
   OPPORTUNITY_FIELD,
   applicationFields,
   type ApplicationField,
-} from "@/lib/schemas/application"
-import { ENGAGE_LIMITS } from "@/lib/schemas/engage"
+} from "@/lib/schemas/application-fields"
+import { ENGAGE_LIMITS } from "@/lib/schemas/engage-fields"
 import { DOCUMENT_KEYS, type DocumentKey, type DocumentRequest } from "@/lib/schemas/files"
 import {
   ErrorSummary,
