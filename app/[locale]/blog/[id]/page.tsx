@@ -3,10 +3,12 @@ import { notFound } from "next/navigation"
 import { BlogDetail } from "@/components/blog"
 import { getBlogPostBySlug, getAllBlogPostSlugs, getBlogData } from "@/actions"
 import { getDictionary } from "@/lib/dictionaries"
+import { DEFAULT_OG_IMAGE } from "@/lib/contants"
 import { clientEnv } from "@/lib/env"
 import { orNotFound } from "@/lib/api.client"
 import { isLocale, locales, toLocale } from "@/lib/i18n"
 import { href } from "@/lib/routes"
+import { jsonLdScript, organizationId } from "@/lib/structured-data"
 import { buildLocaleAlternates } from "@/lib/utils"
 
 interface BlogDetailPageProps {
@@ -106,8 +108,9 @@ export default async function BlogDetailPage({ params }: Readonly<BlogDetailPage
       inLanguage: locale,
       publisher: {
         "@type": "Organization",
-        name: "ADAF Foundation",
-        logo: "https://res.cloudinary.com/daw6bzj8m/image/upload/v1755099530/Adaf_logo_19c3319273.png",
+        "@id": organizationId(clientEnv.CLIENT_URL),
+        name: "ADAF – Appropriate Development for Africa Foundation",
+        logo: DEFAULT_OG_IMAGE.url,
       },
     }
 
@@ -115,7 +118,7 @@ export default async function BlogDetailPage({ params }: Readonly<BlogDetailPage
       <>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }}
         />
         <BlogDetail
           post={post}

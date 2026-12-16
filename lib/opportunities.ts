@@ -1,5 +1,6 @@
 import type { Locale } from "@/lib/i18n"
 import type { DocumentRequest } from "@/lib/schemas/files"
+import { organizationId } from "@/lib/structured-data"
 
 type Text = Record<Locale, string>
 
@@ -130,7 +131,8 @@ export function jobPostingJsonLd(
     url: pageUrl,
     hiringOrganization: {
       "@type": "Organization",
-      name: "ADAF - Appropriate Development for Africa Foundation",
+      "@id": organizationId(siteUrl),
+      name: "ADAF – Appropriate Development for Africa Foundation",
       sameAs: siteUrl,
     },
     jobLocation: {

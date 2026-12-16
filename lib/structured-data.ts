@@ -1,0 +1,65 @@
+import { localeInfo, type Locale } from "@/lib/i18n"
+
+/**
+ * Structured data (schema.org JSON-LD) shared by every page: ADAF as an NGO
+ * and the website it publishes, linked by @id so search engines read them as
+ * one organisation. Page-level data (articles, job offers, breadcrumbs) refers
+ * to the organisation through ORGANIZATION_ID.
+ */
+
+const DESCRIPTION: Record<Locale, string> = {
+  fr: "Association à but non lucratif fondée au Cameroun en 1992, l'ADAF œuvre pour un développement endogène porté par les populations, notamment par la microfinance (réseaux MC² et MUFFA).",
+  en: "A non-profit association founded in Cameroon in 1992, ADAF works for home-grown development driven by local people, notably through microfinance (the MC² and MUFFA networks).",
+}
+
+export const organizationId = (siteUrl: string) => `${siteUrl}/#organization`
+
+interface SiteJsonLdInput {
+  siteUrl: string
+  locale: Locale
+  logo: string
+  phones: string[]
+  emails: string[]
+  /** Social profile URLs. */
+  sameAs: string[]
+}
+
+export function siteJsonLd({ siteUrl, locale, logo, phones, emails, sameAs }: SiteJsonLdInput) {
+  const organization = {
+    "@type": "NGO",
+    "@id": organizationId(siteUrl),
+    name: "ADAF – Appropriate Development for Africa Foundation",
+    legalName: "Appropriate Development for Africa Foundation",
+    alternateName: "ADAF",
+    url: siteUrl,
+    logo,
+    foundingDate: "1992",
+    founder: { "@type": "Person", name: "Kammogne Fokam", honorificPrefix: "Dr" },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Nouvelle route Bastos, en face de la Banque mondiale",
+      postOfficeBoxNumber: "11646",
+      addressLocality: "Yaoundé",
+      addressCountry: "CM",
+    },
+    description: DESCRIPTION[locale],
+    ...(phones.length > 0 && { telephone: phones }),
+    ...(emails.length > 0 && { email: emails }),
+    ...(sameAs.length > 0 && { sameAs }),
+  }
+
+  const website = {
+    "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
+    url: `${siteUrl}/${locale}`,
+    name: "ADAF",
+    inLanguage: localeInfo[locale].hreflang,
+    publisher: { "@id": organization["@id"] },
+  }
+
+  const graph: [typeof organization, typeof website] = [organization, website]
+  return { "@context": "https://schema.org", "@graph": graph }
+}
+
+/** JSON for a <script type="application/ld+json">, safe against "</script>" in the data. */
+export const jsonLdScript = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c")

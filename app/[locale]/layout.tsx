@@ -16,6 +16,7 @@ import { orNotFound } from "@/lib/api.client"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { atkinson, atkinsonItalic } from "@/lib/fonts"
 import { DATA_SAVER_SCRIPT } from "@/lib/data-saver"
+import { jsonLdScript, siteJsonLd } from "@/lib/structured-data"
 
 const defaultUrl = clientEnv.CLIENT_URL
 
@@ -100,37 +101,14 @@ export default async function RootLayout({ children, params }: Readonly<RootLayo
   // last good page (and a first render falls through to global-error.tsx).
   const [globalData, dict] = await Promise.all([orNotFound(getGlobalPageData(locale)), getDictionary(locale)])
 
-  const phones = splitContacts(globalData.footer.contact_phone)
-  const emails = splitContacts(globalData.footer.contact_email)
-  const sameAs = socialLinks(globalData.footer.social_links).map((social) => social.url)
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "NGO",
-    name: "ADAF - Appropriate Development for Africa Foundation",
-    legalName: "Appropriate Development for Africa Foundation",
-    alternateName: "ADAF",
-    url: defaultUrl,
+  const jsonLd = siteJsonLd({
+    siteUrl: defaultUrl,
+    locale,
     logo: DEFAULT_OG_IMAGE.url,
-    foundingDate: "1992",
-    founder: {
-      "@type": "Person",
-      name: "Kammogne Fokam",
-      honorificPrefix: "Dr",
-    },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Nouvelle route Bastos, en face de la Banque Mondiale",
-      postOfficeBoxNumber: "11646",
-      addressLocality: "Yaoundé",
-      addressCountry: "CM",
-    },
-    description:
-      "ADAF is a non-profit organization dedicated to microfinance and sustainable development, empowering African communities through training, financial access, and support for local entrepreneurship.",
-    ...(phones.length > 0 && { telephone: phones }),
-    ...(emails.length > 0 && { email: emails }),
-    ...(sameAs.length > 0 && { sameAs }),
-  }
+    phones: splitContacts(globalData.footer.contact_phone),
+    emails: splitContacts(globalData.footer.contact_email),
+    sameAs: socialLinks(globalData.footer.social_links).map((social) => social.url),
+  })
 
   return (
     <html lang={locale} className={`${atkinson.variable} ${atkinsonItalic.variable}`} suppressHydrationWarning>
@@ -139,7 +117,7 @@ export default async function RootLayout({ children, params }: Readonly<RootLayo
         <script dangerouslySetInnerHTML={{ __html: DATA_SAVER_SCRIPT }} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }}
         />
       </head>
       <body>
