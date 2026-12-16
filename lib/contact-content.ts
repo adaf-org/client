@@ -44,6 +44,20 @@ export const CONTACT_PHOTO: { src: string; alt: Record<Locale, string>; sourceUr
   sourceUrl: "https://unsplash.com/photos/xppHOgQBNwU",
 }
 
+/**
+ * ADAF's head office, above the map: taken from ADAF's own presentation
+ * (August 2026), number plates blurred. `focus` keeps the façade in frame
+ * when the photo is cropped wide.
+ */
+export const BUILDING_PHOTO: { src: string; alt: Record<Locale, string>; focus: string } = {
+  src: "/images/contact/building.jpg",
+  alt: {
+    fr: "Le siège de l'ADAF à Yaoundé : un immeuble de quatre étages à façade grise et vitrée",
+    en: "ADAF's head office in Yaoundé: a four-storey building with a grey and glass front",
+  },
+  focus: "50% 25%",
+}
+
 /** Beside the contact form (decorative): a young woman writing at her laptop. Unsplash. */
 export const FORM_PHOTO = {
   src: "/images/contact/write.jpg",

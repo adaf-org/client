@@ -5,7 +5,7 @@ import type { ReactNode } from "react"
 import { PhotoHeader } from "@/components/ds/PhotoHeader"
 import { Section } from "@/components/ds/Section"
 import { Button } from "@/components/ui/button"
-import { ADAF_OFFICE_POSITION, CONTACT_PHOTO, FORM_PHOTO, socialLinks } from "@/lib/contact-content"
+import { ADAF_OFFICE_POSITION, BUILDING_PHOTO, CONTACT_PHOTO, FORM_PHOTO, socialLinks } from "@/lib/contact-content"
 import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
 import { href } from "@/lib/routes"
@@ -62,7 +62,7 @@ export function Contact({ footer, dict, locale, formEnabled }: Readonly<ContactP
       />
 
       <Section id="details" title={labels.details_title} hideTitle>
-        {/* One card: the ways to reach ADAF on the left, the office map filling the right. */}
+        {/* One card: the ways to reach ADAF on the left, the office photo and map filling the right. */}
         <div className="overflow-hidden rounded-xl bg-white shadow-[0_1px_2px_rgb(0_0_0/0.04),0_12px_40px_-12px_rgb(109_13_20/0.18)] ring-1 ring-line lg:grid lg:grid-cols-12">
           <div className="divide-y divide-line p-7 sm:p-10 lg:col-span-5 lg:p-12">
             {phones.length > 0 && (
@@ -132,14 +132,27 @@ export function Contact({ footer, dict, locale, formEnabled }: Readonly<ContactP
           </div>
 
           {address && (
-            <div className="relative isolate z-0 h-80 border-t border-line sm:h-96 lg:col-span-7 lg:h-auto lg:min-h-[30rem] lg:border-t-0 lg:border-l">
-              <div className="absolute inset-0">
-                <OfficeMap
-                  address={address}
-                  position={ADAF_OFFICE_POSITION}
-                  label={labels.office}
-                  regionLabel={labels.map_label}
+            <div className="border-t border-line lg:col-span-7 lg:flex lg:flex-col lg:border-t-0 lg:border-l">
+              {/* The building first, so visitors know what to look for, then where it is. */}
+              <figure className="relative aspect-[3/2] lg:aspect-auto lg:h-96">
+                <Image
+                  src={BUILDING_PHOTO.src}
+                  alt={BUILDING_PHOTO.alt[locale]}
+                  fill
+                  sizes="(min-width: 1024px) 55vw, 100vw"
+                  className="object-cover"
+                  style={{ objectPosition: BUILDING_PHOTO.focus }}
                 />
+              </figure>
+              <div className="relative isolate z-0 h-80 border-t border-line sm:h-96 lg:h-auto lg:min-h-[22rem] lg:flex-1">
+                <div className="absolute inset-0">
+                  <OfficeMap
+                    address={address}
+                    position={ADAF_OFFICE_POSITION}
+                    label={labels.office}
+                    regionLabel={labels.map_label}
+                  />
+                </div>
               </div>
             </div>
           )}
