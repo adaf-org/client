@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef } from "react"
 import { sendContactMessage, type ContactFormState } from "@/actions/contact"
 import { FormField, fieldControlClass } from "@/components/ds/FormField"
+import { PrivacyNote } from "@/components/ds/PrivacyNote"
 import { Button } from "@/components/ui/button"
 import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
@@ -196,7 +197,7 @@ export function ContactForm({ locale, labels, fallbackEmail, pageHref }: Readonl
       <input type="hidden" name={LOCALE_FIELD} value={locale} />
       <input ref={startedAtRef} type="hidden" name={STARTED_AT_FIELD} defaultValue="" />
 
-      <p className="text-sm text-muted-ink">{labels.privacy}</p>
+      <PrivacyNote locale={locale} text={labels.privacy} linkLabel={labels.privacy_link} />
 
       <div>
         <Button type="submit" size="lg" disabled={pending} aria-disabled={pending}>

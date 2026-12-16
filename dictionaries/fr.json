@@ -387,7 +387,8 @@
     "sent_title": "Merci, votre proposition a bien été envoyée.",
     "sent_body": "L'équipe de l'ADAF vous répondra à l'adresse e-mail indiquée.",
     "send_another": "Envoyer une autre proposition",
-    "privacy": "L'ADAF utilise ces informations et ces fichiers uniquement pour répondre à votre proposition. Le site n'en garde pas de copie.",
+    "privacy": "L'ADAF utilise ces informations et ces fichiers uniquement pour répondre à votre proposition, et les conserve 3 ans après le dernier échange (2 ans pour le bénévolat). Le site n'en garde pas de copie.",
+    "privacy_link": "Vos données et vos droits",
     "offers_title": "Offres et appels en cours",
     "offers_empty": "Aucune offre n'est ouverte pour le moment. Les prochaines offres d'emploi et de stage, missions bénévoles et appels seront publiés ici.",
     "offers_empty_action": "En attendant, vous pouvez proposer votre aide comme bénévole.",
@@ -413,7 +414,7 @@
     "apply_submit": "Envoyer ma candidature",
     "apply_sent_title": "Merci, votre candidature a bien été envoyée.",
     "apply_sent_body": "L'équipe de l'ADAF l'étudiera et vous répondra par e-mail.",
-    "apply_privacy": "Votre candidature et vos fichiers sont transmis par e-mail à l'ADAF, pour ce recrutement uniquement. Le site n'en garde pas de copie.",
+    "apply_privacy": "Votre candidature et vos fichiers sont transmis par e-mail à l'ADAF, pour ce recrutement uniquement. L'ADAF les conserve 2 ans après la fin du recrutement, sauf si vous êtes retenu(e). Le site n'en garde pas de copie.",
     "apply_closed": "Cette offre n'accepte plus de candidatures."
   },
   "contact": {
@@ -471,7 +472,8 @@
     "sent_title": "Merci, votre message a bien été envoyé.",
     "sent_body": "L'équipe de l'ADAF vous répondra à l'adresse e-mail indiquée.",
     "send_another": "Écrire un autre message",
-    "privacy": "L'ADAF utilise ces informations uniquement pour répondre à votre message. Elles ne sont pas publiées.",
+    "privacy": "L'ADAF utilise ces informations uniquement pour répondre à votre message, et les conserve 3 ans après le dernier échange. Elles ne sont pas publiées.",
+    "privacy_link": "Vos données et vos droits",
     "honeypot": "Ne pas remplir ce champ"
   }
 }

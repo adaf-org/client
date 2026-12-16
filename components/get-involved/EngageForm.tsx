@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useState } from "react"
 import { sendEngageForm, type EngageFormState } from "@/actions/engage"
 import { FormField, fieldControlClass } from "@/components/ds/FormField"
+import { PrivacyNote } from "@/components/ds/PrivacyNote"
 import { Button } from "@/components/ui/button"
 import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
@@ -438,7 +439,7 @@ export function EngageForm({ locale, labels, common, fallbackEmail, pageHref }: 
       <HiddenFields locale={locale} common={common} />
 
       <div className="flex flex-col gap-5 border-t border-line pt-8">
-        <p className="max-w-[42rem] text-sm text-muted-ink">{labels.privacy}</p>
+        <PrivacyNote locale={locale} text={labels.privacy} linkLabel={labels.privacy_link} className="max-w-[42rem]" />
         <div>
           <Button type="submit" size="lg" disabled={pending} aria-disabled={pending}>
             {pending ? common.sending : labels.submit}

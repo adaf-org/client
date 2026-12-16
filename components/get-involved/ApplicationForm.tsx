@@ -3,6 +3,7 @@
 import { useActionState } from "react"
 import { sendApplication, type ApplicationFormState } from "@/actions/engage"
 import { FormField, fieldControlClass } from "@/components/ds/FormField"
+import { PrivacyNote } from "@/components/ds/PrivacyNote"
 import { Button } from "@/components/ui/button"
 import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
@@ -297,7 +298,7 @@ export function ApplicationForm({
         <input type="hidden" name={OPPORTUNITY_FIELD} value={slug} />
         <HiddenFields locale={locale} common={common} />
 
-        <p className="max-w-[42rem] text-sm text-muted-ink">{labels.apply_privacy}</p>
+        <PrivacyNote locale={locale} text={labels.apply_privacy} linkLabel={labels.privacy_link} className="max-w-[42rem]" />
         <div>
           <Button type="submit" size="lg" disabled={pending} aria-disabled={pending}>
             {pending ? common.sending : labels.apply_submit}

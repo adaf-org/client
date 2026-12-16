@@ -387,7 +387,8 @@
     "sent_title": "Thank you, your proposal has been sent.",
     "sent_body": "The ADAF team will reply to the email address you gave.",
     "send_another": "Send another proposal",
-    "privacy": "ADAF uses this information and these files only to reply to your proposal. The site keeps no copy.",
+    "privacy": "ADAF uses this information and these files only to reply to your proposal, and keeps them for 3 years after the last exchange (2 years for volunteering). The site keeps no copy.",
+    "privacy_link": "Your data and your rights",
     "offers_title": "Current openings and calls",
     "offers_empty": "No opening is available at the moment. Upcoming jobs and internships, volunteering roles and calls will be published here.",
     "offers_empty_action": "Meanwhile, you can offer your help as a volunteer.",
@@ -413,7 +414,7 @@
     "apply_submit": "Send my application",
     "apply_sent_title": "Thank you, your application has been sent.",
     "apply_sent_body": "The ADAF team will review it and reply by email.",
-    "apply_privacy": "Your application and files are emailed to ADAF, for this recruitment only. The site keeps no copy.",
+    "apply_privacy": "Your application and files are emailed to ADAF, for this recruitment only. ADAF keeps them for 2 years after the recruitment ends, unless you are selected. The site keeps no copy.",
     "apply_closed": "This opening no longer accepts applications."
   },
   "contact": {
@@ -471,7 +472,8 @@
     "sent_title": "Thank you, your message has been sent.",
     "sent_body": "The ADAF team will reply to the e-mail address you gave.",
     "send_another": "Write another message",
-    "privacy": "ADAF uses this information only to reply to your message. It is never published.",
+    "privacy": "ADAF uses this information only to reply to your message, and keeps it for 3 years after the last exchange. It is never published.",
+    "privacy_link": "Your data and your rights",
     "honeypot": "Leave this field empty"
   }
 }
