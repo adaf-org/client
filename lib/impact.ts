@@ -34,10 +34,10 @@ const UNSPLASH = "https://unsplash.com/photos/"
 export const IMPACT_HEADER_PHOTO: ImpactPhoto = {
   src: "/images/impact/header.jpg",
   alt: {
-    fr: "Une salle de conférence, les participants assis à des tables rondes",
-    en: "A conference hall, with participants seated at round tables",
+    fr: "Une réunion de travail dans une salle de réunion lumineuse, autour d'une grande table",
+    en: "A working meeting around a large table in a bright meeting room",
   },
-  sourceUrl: `${UNSPLASH}dxyyr_UzH6Q`,
+  sourceUrl: `${UNSPLASH}rg1y72eKw6o`,
 }
 
 /** One photo per programme row, none shown elsewhere on the site. */
