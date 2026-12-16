@@ -3,9 +3,9 @@
  * single type "client-donate" (editable by the Super Admin only).
  *
  * DONATE stays empty until ADAF sends its bank and Mobile Money details
- * (NEEDS C20). Until then the page exists in development only, filled with
- * made-up details (DONATE_PREVIEW) and kept out of search engines; in
- * production it answers 404 and no menu, footer, sitemap or structured data
+ * (NEEDS C20). Until then the page exists only in development or with
+ * DONATE_PREVIEW=1, filled with made-up details (DONATE_PREVIEW) and kept out
+ * of search engines; on the hosted site it answers 404 and no menu, footer, sitemap or structured data
  * mentions it.
  *
  * These are payment details: a typo sends a donor's money elsewhere. Whoever
@@ -117,13 +117,21 @@ export function isDonateOpen(content: DonateContent = DONATE): boolean {
 }
 
 /**
+ * Whether to show the made-up details: in development, or in a local
+ * production build run with DONATE_PREVIEW=1 (for showing the page through a
+ * tunnel). Never set DONATE_PREVIEW on the hosted site.
+ */
+const previewAllowed = () => process.env.NODE_ENV === "development" || process.env.DONATE_PREVIEW === "1"
+
+/**
  * What the donate page shows: the live details once open, the made-up ones
- * (flagged as a preview) in development, nothing otherwise (404).
+ * (flagged as a preview, kept out of search engines) when previewAllowed(),
+ * nothing otherwise (404).
  */
 export function donatePageContent(
   content: DonateContent = DONATE,
-  development = process.env.NODE_ENV === "development",
+  preview = previewAllowed(),
 ): { content: DonateContent; preview: boolean } | null {
   if (isDonateOpen(content)) return { content, preview: false }
-  return development ? { content: DONATE_PREVIEW, preview: true } : null
+  return preview ? { content: DONATE_PREVIEW, preview: true } : null
 }

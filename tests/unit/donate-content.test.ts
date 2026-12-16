@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import {
   compact,
   DONATE,
@@ -54,5 +54,19 @@ describe("donate content", () => {
     expect(donatePageContent(DONATE, true)).toEqual({ content: DONATE_PREVIEW, preview: true })
     expect(donatePageContent(open, false)).toEqual({ content: open, preview: false })
     expect(donatePageContent(open, true)).toEqual({ content: open, preview: false })
+  })
+
+  it("turns the preview on in a production build only with DONATE_PREVIEW=1", () => {
+    vi.stubEnv("NODE_ENV", "production")
+    try {
+      vi.stubEnv("DONATE_PREVIEW", "")
+      expect(donatePageContent()).toBeNull()
+      vi.stubEnv("DONATE_PREVIEW", "true")
+      expect(donatePageContent()).toBeNull()
+      vi.stubEnv("DONATE_PREVIEW", "1")
+      expect(donatePageContent()).toEqual({ content: DONATE_PREVIEW, preview: true })
+    } finally {
+      vi.unstubAllEnvs()
+    }
   })
 })
