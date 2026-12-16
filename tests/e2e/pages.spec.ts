@@ -1,8 +1,10 @@
 import { expect, test } from "@playwright/test"
+import { isDonateOpen } from "../../lib/donate-content"
 import { locales } from "../../lib/i18n"
 import { href, routeRedirects, ROUTES, type RouteKey } from "../../lib/routes"
 
-const pages = Object.keys(ROUTES) as RouteKey[]
+// Faire un don is a 404 in production until ADAF's payment details are in (see the test below).
+const pages = (Object.keys(ROUTES) as RouteKey[]).filter((key) => key !== "donate" || isDonateOpen())
 
 for (const locale of locales) {
   for (const key of pages) {
@@ -34,6 +36,22 @@ test("old URLs redirect permanently to the localized ones", async ({ request }) 
     const response = await request.get(source, { maxRedirects: 0 })
     expect([301, 308], source).toContain(response.status())
     expect(new URL(response.headers()["location"] ?? "", "http://x").pathname, source).toBe(destination)
+  }
+})
+
+test("Faire un don stays hidden until ADAF's payment details are in", async ({ page }) => {
+  test.skip(isDonateOpen(), "the page is public")
+  for (const locale of locales) {
+    const response = await page.goto(href(locale, "donate"))
+    // The dev server shows a preview with made-up details, kept out of search engines;
+    // a production build answers 404.
+    if (response?.status() === 200) {
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/)
+      continue
+    }
+    expect(response?.status()).toBe(404)
+    await page.goto(href(locale, "home"))
+    await expect(page.locator(`a[href="${href(locale, "donate")}"]`)).toHaveCount(0)
   }
 })
 

@@ -475,5 +475,48 @@
     "privacy": "L'ADAF utilise ces informations uniquement pour répondre à votre message, et les conserve 3 ans après le dernier échange. Elles ne sont pas publiées.",
     "privacy_link": "Vos données et vos droits",
     "honeypot": "Ne pas remplir ce champ"
+  },
+  "donate": {
+    "meta_title": "Faire un don",
+    "meta_description": "Soutenir l'ADAF par virement bancaire ou par Mobile Money (Orange Money, MTN Mobile Money) : les coordonnées à utiliser et les précautions à prendre.",
+    "title": "Faire un don",
+    "intro": "Votre don aide l'ADAF à mener ses projets au Cameroun, aux côtés des populations qui portent leur propre développement. Voici comment nous soutenir.",
+    "methods_title": "Comment donner",
+    "methods_intro": "Utilisez uniquement les coordonnées de cette page.",
+    "verified": "Coordonnées vérifiées par l'ADAF le {date}.",
+    "bank_title": "Virement bancaire",
+    "bank_intro": "Depuis le Cameroun avec le RIB, depuis l'étranger avec l'IBAN et le code BIC.",
+    "mobile_intro": "Depuis votre téléphone, en quelques secondes.",
+    "holder_check": "Avant de valider, vérifiez que votre téléphone affiche bien ce nom : {name}.",
+    "operators": {
+      "orange_money": "Orange Money",
+      "mtn_momo": "MTN Mobile Money"
+    },
+    "fields": {
+      "holder": "Titulaire du compte",
+      "bank": "Banque",
+      "rib": "RIB",
+      "iban": "IBAN",
+      "bic": "Code BIC (SWIFT)",
+      "number": "Numéro",
+      "merchant_code": "Code marchand",
+      "account_name": "Nom du compte"
+    },
+    "copy": "Copier : {field}",
+    "copied": "Copié : {field}",
+    "after_title": "Après votre don",
+    "receipt_title": "Recevoir un reçu",
+    "notify_title": "Nous prévenir",
+    "receipt": "Pour recevoir un reçu, écrivez-nous à {email} en indiquant la date, le montant et le moyen utilisé.",
+    "notify": "Pour nous prévenir de votre don ou pour toute question, écrivez-nous à {email}.",
+    "safety_title": "Restez prudent",
+    "safety": [
+      "Ne communiquez jamais votre code secret Mobile Money, ni à l'ADAF ni à personne.",
+      "Si quelqu'un vous demande d'envoyer un don à d'autres coordonnées que celles de cette page, ne le faites pas et prévenez-nous."
+    ],
+    "safety_call": "En cas de doute, appelez-nous au {phone} avant d'envoyer de l'argent.",
+    "other_title": "D'autres façons d'aider",
+    "other": "Vous préférez donner du matériel, une expertise ou de votre temps ?",
+    "other_action": "S'engager avec l'ADAF"
   }
 }

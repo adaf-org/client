@@ -17,6 +17,8 @@ import { SpeedInsights } from "@vercel/speed-insights/next"
 import { atkinson, atkinsonItalic } from "@/lib/fonts"
 import { DATA_SAVER_SCRIPT } from "@/lib/data-saver"
 import { jsonLdScript, siteJsonLd } from "@/lib/structured-data"
+import { isDonateOpen } from "@/lib/donate-content"
+import { href } from "@/lib/routes"
 
 const defaultUrl = clientEnv.CLIENT_URL
 
@@ -108,6 +110,7 @@ export default async function RootLayout({ children, params }: Readonly<RootLayo
     phones: splitContacts(globalData.footer.contact_phone),
     emails: splitContacts(globalData.footer.contact_email),
     sameAs: socialLinks(globalData.footer.social_links).map((social) => social.url),
+    donateUrl: isDonateOpen() ? `${defaultUrl}${href(locale, "donate")}` : undefined,
   })
 
   return (

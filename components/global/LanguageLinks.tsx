@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { Globe } from "lucide-react"
 import { usePathname } from "next/navigation"
 import { localeInfo, locales, type Locale } from "@/lib/i18n"
 import { localizePath } from "@/lib/routes"
@@ -31,11 +32,10 @@ export function LanguageLinks({ locale, labels, className }: Readonly<LanguageLi
               hrefLang={localeInfo[other].hreflang}
               lang={other}
               aria-label={labels[other]?.full}
-              className="inline-flex min-h-11 items-center rounded-md border border-line px-3 text-sm font-semibold text-ink no-underline transition-colors hover:border-heart-ink hover:text-heart-ink"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-heart-ink/10 px-4 text-sm font-semibold text-heart-ink no-underline transition-colors hover:bg-heart-ink hover:text-white"
             >
-              {/* On tablets the menu bar needs the room: the language code only (the aria-label keeps the full name). */}
-              <span className="md:max-lg:hidden">{labels[other]?.short ?? localeInfo[other].nativeName}</span>
-              <span className="hidden uppercase md:max-lg:inline">{other}</span>
+              <Globe aria-hidden="true" className="size-4 shrink-0" />
+              {labels[other]?.short ?? localeInfo[other].nativeName}
             </Link>
           </li>
         ))}

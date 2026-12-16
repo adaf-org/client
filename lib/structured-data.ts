@@ -22,9 +22,11 @@ interface SiteJsonLdInput {
   emails: string[]
   /** Social profile URLs. */
   sameAs: string[]
+  /** The Faire un don page, once it is public. */
+  donateUrl?: string
 }
 
-export function siteJsonLd({ siteUrl, locale, logo, phones, emails, sameAs }: SiteJsonLdInput) {
+export function siteJsonLd({ siteUrl, locale, logo, phones, emails, sameAs, donateUrl }: SiteJsonLdInput) {
   const organization = {
     "@type": "NGO",
     "@id": organizationId(siteUrl),
@@ -46,6 +48,9 @@ export function siteJsonLd({ siteUrl, locale, logo, phones, emails, sameAs }: Si
     ...(phones.length > 0 && { telephone: phones }),
     ...(emails.length > 0 && { email: emails }),
     ...(sameAs.length > 0 && { sameAs }),
+    ...(donateUrl && {
+      potentialAction: { "@type": "DonateAction", target: donateUrl, recipient: { "@id": organizationId(siteUrl) } },
+    }),
   }
 
   const website = {

@@ -5,6 +5,7 @@ import { getAllBlogPostSlugs } from '@/actions/blog'
 import { clientEnv } from '@/lib/env'
 import { ROUTES_PAGES } from '@/lib/contants'
 import { locales } from '@/lib/i18n'
+import { DONATE, isDonateOpen } from '@/lib/donate-content'
 import { LEGAL_REVIEW, publishedLegalKeys } from '@/lib/legal-content'
 import { openOpportunities } from '@/lib/opportunities'
 import { PROJECTS } from '@/lib/projects'
@@ -54,6 +55,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   )
 
+  // Faire un don: only once ADAF's payment details are in (404 until then).
+  const donateEntries = isDonateOpen()
+    ? locales.map((locale) => ({
+        url: `${base}${href(locale, 'donate')}`,
+        lastModified: new Date(`${DONATE.lastVerifiedAt}T00:00:00Z`),
+        changeFrequency: 'monthly' as const,
+        priority: 0.8,
+      }))
+    : []
+
   const blogPostEntries = (
     await Promise.all(
       locales.map(async (locale) => {
@@ -68,5 +79,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     )
   ).flat()
 
-  return [...staticPages, ...projectEntries, ...opportunityEntries, ...legalEntries, ...blogPostEntries]
+  return [
+    ...staticPages,
+    ...donateEntries,
+    ...projectEntries,
+    ...opportunityEntries,
+    ...legalEntries,
+    ...blogPostEntries,
+  ]
 }

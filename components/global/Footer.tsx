@@ -4,6 +4,7 @@ import { NdopBand } from "@/components/ds/NdopBand"
 import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
 import { GLOBAL_IDS } from "@/lib/contants"
+import { donatePageContent } from "@/lib/donate-content"
 import { PRIMARY_NAV } from "@/lib/navigation"
 import { LEGAL, publishedLegalKeys } from "@/lib/legal-content"
 import { ROUTES, href } from "@/lib/routes"
@@ -35,7 +36,8 @@ export function Footer({ footer, dict, locale }: Readonly<FooterProps>) {
   const legalLinks = publishedLegalKeys().map((key) => ({ label: LEGAL[locale][key].title, href: `/${ROUTES[key].folder}` }))
   const phones = splitContacts(footer.contact_phone)
   const emails = splitContacts(footer.contact_email)
-  const siteLinks = PRIMARY_NAV.map((key) => ({
+  // Faire un don appears once its page exists (lib/donate-content.ts).
+  const siteLinks = [...PRIMARY_NAV, ...(donatePageContent() ? (["donate"] as const) : [])].map((key) => ({
     key,
     href: href(locale, key),
     label: dict.navigation[key],

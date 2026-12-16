@@ -1,9 +1,11 @@
 import { expect, test } from "@playwright/test"
+import { isDonateOpen } from "../../lib/donate-content"
 import { locales } from "../../lib/i18n"
 import { isLegalDraft, LEGAL_KEYS, type LegalKey } from "../../lib/legal-content"
 import { href, ROUTES, type RouteKey } from "../../lib/routes"
 
-const pages = Object.keys(ROUTES) as RouteKey[]
+// Faire un don is a 404 in production until ADAF's payment details are in.
+const pages = (Object.keys(ROUTES) as RouteKey[]).filter((key) => key !== "donate" || isDonateOpen())
 
 /** Legal drafts show their open points on purpose ("[date de mise en ligne]"). */
 const isDraft = (key: RouteKey) => (LEGAL_KEYS as readonly string[]).includes(key) && isLegalDraft(key as LegalKey)

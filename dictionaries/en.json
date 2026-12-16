@@ -475,5 +475,48 @@
     "privacy": "ADAF uses this information only to reply to your message, and keeps it for 3 years after the last exchange. It is never published.",
     "privacy_link": "Your data and your rights",
     "honeypot": "Leave this field empty"
+  },
+  "donate": {
+    "meta_title": "Donate",
+    "meta_description": "Support ADAF by bank transfer or Mobile Money (Orange Money, MTN Mobile Money): the details to use and how to give safely.",
+    "title": "Donate",
+    "intro": "Your gift helps ADAF carry out its projects in Cameroon, alongside the people who lead their own development. Here is how to support us.",
+    "methods_title": "How to give",
+    "methods_intro": "Only use the details on this page.",
+    "verified": "Details checked by ADAF on {date}.",
+    "bank_title": "Bank transfer",
+    "bank_intro": "From Cameroon with the RIB, from abroad with the IBAN and BIC code.",
+    "mobile_intro": "From your phone, in a few seconds.",
+    "holder_check": "Before you confirm, check that your phone shows this name: {name}.",
+    "operators": {
+      "orange_money": "Orange Money",
+      "mtn_momo": "MTN Mobile Money"
+    },
+    "fields": {
+      "holder": "Account holder",
+      "bank": "Bank",
+      "rib": "RIB (bank details)",
+      "iban": "IBAN",
+      "bic": "BIC (SWIFT) code",
+      "number": "Number",
+      "merchant_code": "Merchant code",
+      "account_name": "Account name"
+    },
+    "copy": "Copy: {field}",
+    "copied": "Copied: {field}",
+    "after_title": "After your gift",
+    "receipt_title": "Get a receipt",
+    "notify_title": "Let us know",
+    "receipt": "To receive a receipt, write to us at {email} with the date, the amount and how you gave.",
+    "notify": "To let us know about your gift, or for any question, write to us at {email}.",
+    "safety_title": "Give safely",
+    "safety": [
+      "Never share your Mobile Money PIN, with ADAF or anyone else.",
+      "If someone asks you to send a gift to details other than those on this page, do not do it, and let us know."
+    ],
+    "safety_call": "If in doubt, call us on {phone} before you send any money.",
+    "other_title": "Other ways to help",
+    "other": "Would you rather give equipment, expertise or your time?",
+    "other_action": "Get involved with ADAF"
   }
 }

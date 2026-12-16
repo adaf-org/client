@@ -28,6 +28,16 @@ describe("site structured data", () => {
     expect(fr.telephone).toEqual(input.phones)
   })
 
+  it("offers donating only once the Faire un don page is public", () => {
+    expect(siteJsonLd({ ...input, locale: "fr" })["@graph"][0]).not.toHaveProperty("potentialAction")
+    const ngo = siteJsonLd({ ...input, locale: "fr", donateUrl: "https://www.example.test/fr/faire-un-don" })["@graph"][0]
+    expect(ngo.potentialAction).toEqual({
+      "@type": "DonateAction",
+      target: "https://www.example.test/fr/faire-un-don",
+      recipient: { "@id": organizationId(input.siteUrl) },
+    })
+  })
+
   it("cannot close its script tag early", () => {
     expect(jsonLdScript({ name: "</script><script>alert(1)</script>" })).not.toContain("</script>")
   })
