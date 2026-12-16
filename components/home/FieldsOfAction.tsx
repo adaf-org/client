@@ -77,10 +77,12 @@ export function FieldsOfAction({
   images,
 }: Readonly<FieldsOfActionProps>) {
   return (
+    // overflow-x-clip: tiles slide in from the right (LiveTiles' Tile); until they do,
+    // they must not widen the page and let phones scroll sideways.
     <section
       id={HOME_PAGE_IDS.FOCUS_AREA}
       aria-labelledby="fields-title"
-      className="scroll-mt-20 bg-mist py-16 md:py-24"
+      className="scroll-mt-20 overflow-x-clip bg-mist py-16 md:py-24"
     >
       <Container>
         <div className="grid gap-6 md:grid-cols-12 md:items-end md:gap-12">
