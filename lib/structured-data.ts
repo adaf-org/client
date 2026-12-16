@@ -7,7 +7,8 @@ import { localeInfo, type Locale } from "@/lib/i18n"
  * to the organisation through ORGANIZATION_ID.
  */
 
-const DESCRIPTION: Record<Locale, string> = {
+/** ADAF in one sentence: the structured data's description and the site's default meta description. */
+export const SITE_DESCRIPTION: Record<Locale, string> = {
   fr: "Association à but non lucratif fondée au Cameroun en 1992, l'ADAF œuvre pour un développement endogène porté par les populations, notamment par la microfinance (réseaux MC² et MUFFA).",
   en: "A non-profit association founded in Cameroon in 1992, ADAF works for home-grown development driven by local people, notably through microfinance (the MC² and MUFFA networks).",
 }
@@ -44,7 +45,7 @@ export function siteJsonLd({ siteUrl, locale, logo, phones, emails, sameAs, dona
       addressLocality: "Yaoundé",
       addressCountry: "CM",
     },
-    description: DESCRIPTION[locale],
+    description: SITE_DESCRIPTION[locale],
     ...(phones.length > 0 && { telephone: phones }),
     ...(emails.length > 0 && { email: emails }),
     ...(sameAs.length > 0 && { sameAs }),

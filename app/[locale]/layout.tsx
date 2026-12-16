@@ -8,7 +8,7 @@ import { notFound } from "next/navigation"
 import "../globals.css"
 import { clientEnv } from "@/lib/env"
 import { getDictionary } from "@/lib/dictionaries"
-import { defaultLocale, isLocale, localeInfo, locales, localeStaticParams } from "@/lib/i18n"
+import { defaultLocale, isLocale, localeInfo, locales, localeStaticParams, toLocale } from "@/lib/i18n"
 import { DEFAULT_OG_IMAGE, SITE_NAME } from "@/lib/contants"
 import { splitContacts } from "@/lib/utils"
 import { socialLinks } from "@/lib/contact-content"
@@ -16,73 +16,58 @@ import { orNotFound } from "@/lib/api.client"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { atkinson, atkinsonItalic } from "@/lib/fonts"
 import { DATA_SAVER_SCRIPT } from "@/lib/data-saver"
-import { jsonLdScript, siteJsonLd } from "@/lib/structured-data"
+import { jsonLdScript, SITE_DESCRIPTION, siteJsonLd } from "@/lib/structured-data"
 import { isDonateOpen } from "@/lib/donate-content"
 import { href } from "@/lib/routes"
 
 const defaultUrl = clientEnv.CLIENT_URL
 
-export const metadata: Metadata = {
-  alternates: {
-    languages: {
-      ...Object.fromEntries(locales.map((l) => [localeInfo[l].hreflang, `/${l}`])),
-      "x-default": `/${defaultLocale}`,
+const SITE_TITLE = "ADAF – Appropriate Development for Africa Foundation"
+
+/**
+ * Defaults for every page of a language (pages set their own title,
+ * description and preview). ADAF is the site's author and publisher.
+ */
+export async function generateMetadata({ params }: Pick<RootLayoutProps, "params">): Promise<Metadata> {
+  const { locale } = await params
+  const description = SITE_DESCRIPTION[toLocale(locale)]
+
+  return {
+    alternates: {
+      languages: {
+        ...Object.fromEntries(locales.map((l) => [localeInfo[l].hreflang, `/${l}`])),
+        "x-default": `/${defaultLocale}`,
+      },
     },
-  },
-  metadataBase: new URL(defaultUrl),
-  title: {
-    default: "ADAF - Appropriate Development for Africa Foundation",
-    template: `%s | ADAF`,
-  },
-  description:
-    "Empowering African communities through sustainable development, inclusive finance, and grassroots innovation.",
-  keywords: [
-    "ADAF",
-    "microfinance",
-    "sustainable development",
-    "Africa",
-    "community empowerment",
-    "non-profit",
-    "financial inclusion",
-    "rural development",
-    "women empowerment",
-    "MUFFA",
-    "MC²",
-    "Cameroon",
-  ],
-  authors: [
-    {
-      name: "Vincent Youmssi",
-      url: "https://linkedin.com/in/mrvin100",
+    metadataBase: new URL(defaultUrl),
+    title: {
+      default: SITE_TITLE,
+      template: `%s | ${SITE_NAME}`,
     },
-    {
-      name: "Kengni Esther Provisaline",
-      url: "https://www.linkedin.com/in/esther-provisaline-kengne-8b54a729b/",
+    description,
+    applicationName: SITE_NAME,
+    authors: [{ name: SITE_TITLE, url: defaultUrl }],
+    creator: SITE_TITLE,
+    publisher: SITE_TITLE,
+    robots: { index: true, follow: true },
+    verification: {
+      google: process.env.GOOGLE_SITE_VERIFICATION,
     },
-  ],
-  creator: "Mr. Évariste Takam",
-  publisher: "ADAF Foundation",
-  robots: { index: true, follow: true },
-  verification: {
-    google: process.env.GOOGLE_SITE_VERIFICATION,
-  },
-  openGraph: {
-    type: "website",
-    url: defaultUrl,
-    title: "ADAF - Appropriate Development for Africa Foundation",
-    description:
-      "Empowering African communities through sustainable development, inclusive finance, and grassroots innovation.",
-    images: [DEFAULT_OG_IMAGE],
-    siteName: SITE_NAME,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "ADAF - Appropriate Development for Africa Foundation",
-    description:
-      "Empowering African communities through sustainable development, inclusive finance, and grassroots innovation.",
-    images: [DEFAULT_OG_IMAGE.url],
-    creator: "@mrvin100",
-  },
+    openGraph: {
+      type: "website",
+      url: defaultUrl,
+      title: SITE_TITLE,
+      description,
+      images: [DEFAULT_OG_IMAGE],
+      siteName: SITE_NAME,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: SITE_TITLE,
+      description,
+      images: [DEFAULT_OG_IMAGE.url],
+    },
+  }
 }
 
 interface RootLayoutProps {
