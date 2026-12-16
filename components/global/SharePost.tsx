@@ -3,27 +3,26 @@
 import { useState } from "react"
 import { Share2, Check } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
+import { cn } from "@/lib/utils"
 
 interface SharePostProps {
   className?: string
+  /** The button's accessible name. */
   title?: string
+  /** Said and shown once the link is copied. */
   successMessage?: string
+  /** Hint shown on hover (native title, no tooltip library). */
   tooltipText?: string
   url?: string
 }
 
-export function SharePost({ 
-  className = "",
+/** Copies the article's address; a live region announces the copy. */
+export function SharePost({
+  className,
   title = "Share",
   successMessage = "Copied!",
   tooltipText = "Copy link to clipboard",
-  url
+  url,
 }: Readonly<SharePostProps>) {
   const [copied, setCopied] = useState(false)
 
@@ -32,37 +31,31 @@ export function SharePost({
     try {
       await navigator.clipboard.writeText(shareUrl)
       setCopied(true)
-      setTimeout(() => {
-        setCopied(false)
-      }, 2000)
+      setTimeout(() => setCopied(false), 2000)
     } catch (err) {
-      console.error('Failed to copy: ', err)
+      console.error("Failed to copy: ", err)
     }
   }
 
   return (
-    <TooltipProvider>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Button
-            variant="ghost"
-            size="sm"
-            className={`h-8 w-8 p-0 hover:bg-accent ${className}`}
-            onClick={copyToClipboard}
-            aria-label={copied ? successMessage : title}
-          >
-            {copied ? (
-              <Check className="h-4 w-4 text-background" />
-            ) : (
-              <Share2 className="h-4 w-4" />
-            )}
-            <span className="sr-only">{copied ? successMessage : title}</span>
-          </Button>
-        </TooltipTrigger>
-        <TooltipContent>
-          <p>{copied ? successMessage : tooltipText}</p>
-        </TooltipContent>
-      </Tooltip>
-    </TooltipProvider>
+    <span className="inline-flex items-center gap-2">
+      <Button
+        variant="ghost"
+        size="sm"
+        className={cn("h-8 w-8 p-0", className)}
+        onClick={copyToClipboard}
+        aria-label={title}
+        title={tooltipText}
+      >
+        {copied ? (
+          <Check aria-hidden="true" className="size-4 text-heart-ink" />
+        ) : (
+          <Share2 aria-hidden="true" className="size-4" />
+        )}
+      </Button>
+      <span role="status" className="text-sm text-muted-ink">
+        {copied ? successMessage : ""}
+      </span>
+    </span>
   )
 }

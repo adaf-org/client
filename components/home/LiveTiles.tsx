@@ -1,10 +1,19 @@
 "use client"
 
 import Image from "next/image"
-import { motion, useInView, useReducedMotion } from "motion/react"
 import { useDataSaver } from "@/components/global/useDataSaver"
 import { Pause, Play } from "lucide-react"
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react"
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type ReactNode,
+  type RefObject,
+} from "react"
 import { cn } from "@/lib/utils"
 
 /**
@@ -13,10 +22,40 @@ import { cn } from "@/lib/utils"
  * (next photo, next line of text) at its own pace, so the wall never moves all
  * at once. A pause button stops them (WCAG 2.2.2); "reduce motion" keeps every
  * tile on its first face; tiles off screen do not cycle.
+ *
+ * CSS transitions only (no animation library): about 35 KB of JavaScript less.
  */
 
 /** Windows 8's own "fast out, slow in" feel for tile faces. */
-const FACE_EASE = [0.1, 0.9, 0.2, 1] as const
+const FACE_EASE = "cubic-bezier(0.1, 0.9, 0.2, 1)"
+
+const REDUCE_MOTION = "(prefers-reduced-motion: reduce)"
+
+/** The visitor's "reduce motion" setting; false while rendering on the server. */
+function useReducedMotion() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const query = window.matchMedia(REDUCE_MOTION)
+      query.addEventListener("change", onChange)
+      return () => query.removeEventListener("change", onChange)
+    },
+    () => window.matchMedia(REDUCE_MOTION).matches,
+    () => false,
+  )
+}
+
+/** Whether the element is on screen (within the given root margin). */
+function useInView(ref: RefObject<HTMLElement | null>, rootMargin: string) {
+  const [inView, setInView] = useState(false)
+  useEffect(() => {
+    const element = ref.current
+    if (!element) return
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { rootMargin })
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [ref, rootMargin])
+  return inView
+}
 
 const LiveTilesContext = createContext({ paused: false, still: false })
 
@@ -28,7 +67,7 @@ export function LiveTilesProvider({
   const [paused, setPaused] = useState(false)
   // Data saver stops the tiles too: each turn would load another photo.
   const saver = useDataSaver()
-  const still = (useReducedMotion() ?? false) || saver
+  const still = useReducedMotion() || saver
 
   return (
     <LiveTilesContext.Provider value={{ paused, still }}>
@@ -53,7 +92,7 @@ export function LiveTilesProvider({
 /** Index of the face to show, advancing every `interval` ms after `delay`, while the tile is on screen and not paused. */
 function useCycle(count: number, interval: number, delay: number) {
   const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { margin: "-10% 0px" })
+  const inView = useInView(ref, "-10% 0px")
   const { paused, still } = useContext(LiveTilesContext)
   const [face, setFace] = useState({ current: 0, previous: -1 })
   const running = inView && !paused && !still && count > 1
@@ -75,11 +114,26 @@ function useCycle(count: number, interval: number, delay: number) {
   return { ref, ...face, still }
 }
 
-/** Where a face sits: in view, gone up (the one just replaced), or waiting below. */
-function facePosition(index: number, current: number, previous: number) {
-  if (index === current) return { y: "0%", opacity: 1 }
-  if (index === previous) return { y: "-100%", opacity: 1 }
-  return { y: "100%", opacity: 0 }
+/**
+ * Where a face sits: in view, gone up (the one just replaced), or waiting
+ * below. `seconds` is how long the move takes; the face coming in appears at
+ * once on photos (`instantIn`) so it covers the one leaving.
+ */
+function faceStyle(
+  index: number,
+  current: number,
+  previous: number,
+  { seconds, still, instantIn = false }: { seconds: number; still: boolean; instantIn?: boolean },
+): CSSProperties {
+  const y = index === current ? "0%" : index === previous ? "-100%" : "100%"
+  const opacity = index === current || index === previous ? 1 : 0
+  const ms = Math.round(seconds * 1000)
+  const opacityMs = instantIn && index === current ? 0 : ms
+  return {
+    transform: `translateY(${y})`,
+    opacity,
+    transition: still ? "none" : `transform ${ms}ms ${FACE_EASE}, opacity ${opacityMs}ms ${FACE_EASE}`,
+  }
 }
 
 /** Photo tile: slides the next photo up over the last. Decorative (alt ""), like the text beside it says. */
@@ -95,19 +149,19 @@ export function LivePhoto({
   return (
     <div ref={ref} className="absolute inset-0 overflow-hidden">
       {photos.map((src, index) => (
-        <motion.div
+        <div
           key={src}
           className="absolute inset-0"
-          initial={false}
-          animate={facePosition(index, current, previous)}
-          transition={{ duration: still ? 0 : 0.9, ease: FACE_EASE, opacity: { duration: index === current ? 0 : 0.9 } }}
-          style={{ zIndex: index === current ? 2 : index === previous ? 1 : 0 }}
+          style={{
+            ...faceStyle(index, current, previous, { seconds: 0.9, still, instantIn: true }),
+            zIndex: index === current ? 2 : index === previous ? 1 : 0,
+          }}
         >
           {/* Only the photos in play are requested: shown, leaving, or next. */}
           {(index === current || index === previous || (!still && index === (current + 1) % photos.length)) && (
             <Image src={src} alt="" fill sizes={sizes} className={cn("object-cover", index === 0 && focus)} />
           )}
-        </motion.div>
+        </div>
       ))}
     </div>
   )
@@ -132,40 +186,70 @@ export function LiveText({
       <div className="sr-only">{srText}</div>
       <div aria-hidden="true" className="grid overflow-hidden">
         {faces.map((face, index) => (
-          <motion.div
+          <div
             key={index}
             className="col-start-1 row-start-1"
-            initial={false}
-            animate={facePosition(index, current, previous)}
-            transition={{ duration: still ? 0 : 0.75, ease: FACE_EASE }}
+            style={faceStyle(index, current, previous, { seconds: 0.75, still })}
           >
             {face}
-          </motion.div>
+          </div>
         ))}
       </div>
     </div>
   )
 }
 
-/** A grid tile that flies in from the right, turning slightly, the first time it comes into view. */
+const TILE_HIDDEN: CSSProperties = { opacity: 0, transform: "perspective(1200px) translateX(80px) rotateY(-12deg)" }
+const TILE_SHOWN: CSSProperties = { opacity: 1, transform: "perspective(1200px) translateX(0) rotateY(0deg)" }
+
+/**
+ * A grid tile that flies in from the right, turning slightly, the first time
+ * it comes into view. It is only hidden once the script runs and finds it
+ * below the screen, so without JavaScript every tile shows.
+ */
 export function Tile({
   order,
   className,
   children,
 }: Readonly<{ order: number; className?: string; children: ReactNode }>) {
+  const ref = useRef<HTMLDivElement>(null)
   const saver = useDataSaver()
-  const still = (useReducedMotion() ?? false) || saver
+  const still = useReducedMotion() || saver
+  // "waiting": off screen, hidden until it arrives; "in": flown in (or never hidden).
+  const [state, setState] = useState<"idle" | "waiting" | "in">("idle")
+
+  useEffect(() => {
+    const element = ref.current
+    if (still || !element) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setState((s) => (s === "waiting" ? "in" : s))
+          observer.disconnect()
+        } else {
+          setState((s) => (s === "idle" ? "waiting" : s))
+        }
+      },
+      { rootMargin: "-15% 0px" },
+    )
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [still])
+
+  // Hiding is instant (no fade-out below the screen); only the flight in is animated.
+  const style: CSSProperties | undefined =
+    state === "idle" || still
+      ? undefined
+      : state === "waiting"
+        ? TILE_HIDDEN
+        : {
+            ...TILE_SHOWN,
+            transition: `opacity 700ms ${FACE_EASE} ${order * 60}ms, transform 700ms ${FACE_EASE} ${order * 60}ms`,
+          }
 
   return (
-    <motion.div
-      className={className}
-      initial={still ? false : { opacity: 0, x: 80, rotateY: -12 }}
-      whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
-      viewport={{ once: true, margin: "-15% 0px" }}
-      transition={{ duration: 0.7, ease: FACE_EASE, delay: order * 0.06 }}
-      style={{ transformPerspective: 1200 }}
-    >
+    <div ref={ref} className={className} style={style}>
       {children}
-    </motion.div>
+    </div>
   )
 }
