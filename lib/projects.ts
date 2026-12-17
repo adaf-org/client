@@ -146,7 +146,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "mc2",
     name: "MC²",
-    fullName: { fr: "Mutuelles Communautaires de Croissance", en: "Community Growth Mutuals" },
+    fullName: { fr: "Grenier de la communauté", en: "Community Granary" },
     domain: MICROFINANCE,
     status: "completed",
     period: { fr: "1992 – 2019", en: "1992 – 2019" },

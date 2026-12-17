@@ -49,7 +49,7 @@ export const NETWORK_DETAILS: Record<string, NetworkDetails> = {
     },
     projectSlug: "mc2",
     logo: "/images/logos/mc2.png",
-    fullName: { fr: "Mutuelles Communautaires de Croissance", en: "Community Growth Mutuals" },
+    fullName: { fr: "Grenier de la communauté", en: "Community Granary" },
     figures: [
       { ...mc2Count, label: { fr: "MC² dans les 10 régions (fin 2019)", en: "MC² in all 10 regions (end of 2019)" } },
       { ...mc2People, label: { fr: "personnes touchées (fin 2019)", en: "people reached (end of 2019)" } },
