@@ -34,10 +34,10 @@ const UNSPLASH = "https://unsplash.com/photos/"
 export const IMPACT_HEADER_PHOTO: ImpactPhoto = {
   src: "/images/impact/header.jpg",
   alt: {
-    fr: "Une réunion de travail dans une salle de réunion lumineuse, autour d'une grande table",
-    en: "A working meeting around a large table in a bright meeting room",
+    fr: "Un groupe de femmes en pagnes colorés, réunies devant un abri au toit de tôle",
+    en: "A group of women in colourful wrappers, gathered in front of a tin-roofed shelter",
   },
-  sourceUrl: `${UNSPLASH}rg1y72eKw6o`,
+  sourceUrl: `${UNSPLASH}SPS796v4KmM`,
 }
 
 /** One photo per programme row, none shown elsewhere on the site. */
@@ -45,26 +45,26 @@ export const IMPACT_PHOTOS: Partial<Record<string, ImpactPhoto>> = {
   muffa: {
     src: "/images/impact/muffa.jpg",
     alt: {
-      fr: "Au marché, une commerçante montre un paiement sur son téléphone à une cliente",
-      en: "At the market, a trader shows a customer a payment on her phone",
+      fr: "Des femmes assises côte à côte sur un banc, de dos, pendant une réunion en plein air",
+      en: "Women sitting side by side on a bench, seen from behind, at an outdoor meeting",
     },
-    sourceUrl: "https://www.magnific.com/free-photo/shallow-focus-african-female-seller-showing-content-phone-customer-market_14191815.htm",
+    sourceUrl: `${UNSPLASH}STAQR34QLeI`,
   },
   mc2: {
     src: "/images/impact/mc2.jpg",
     alt: {
-      fr: "Au marché, un commerçant souriant effectue une opération sur son téléphone",
-      en: "At the market, a smiling trader makes a transaction on his phone",
+      fr: "Une agricultrice souriante récolte des feuilles de légumes dans son champ",
+      en: "A smiling farmer harvests leafy vegetables in her field",
     },
-    sourceUrl: "https://www.magnific.com/free-photo/medium-shot-smiley-man-with-smartphone_11241150.htm",
+    sourceUrl: `${UNSPLASH}HzdCcbUDCbo`,
   },
   mitfund: {
     src: "/images/impact/mitfund.jpg",
     alt: {
-      fr: "Une cliente règle par carte sur un terminal de paiement que lui tend un conseiller",
-      en: "A client pays by card on a payment terminal held out by an adviser",
+      fr: "Une commerçante range des pièces de pagne sur son étal",
+      en: "A trader arranges lengths of wax-print fabric on her stall",
     },
-    sourceUrl: "https://www.magnific.com/free-photo/guest-does-nfc-payment-pos_136129652.htm",
+    sourceUrl: `${UNSPLASH}tvTFMDwH-cQ`,
   },
 }
 

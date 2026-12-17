@@ -25,23 +25,23 @@ export const NO_CTA_ROUTES = ["contact", "engage", "donate"] as const satisfies 
 export const CTA_PHOTOS: Record<Exclude<RouteKey, "engage" | "donate" | LegalKey>, CtaPhoto> = {
   home: {
     src: "/images/cta/home.jpg",
-    author: "Eye for Ebony (Unsplash)",
-    sourceUrl: "https://unsplash.com/photos/aZzXKGcyWqk",
+    author: "Magnific",
+    sourceUrl: `${MAGNIFIC}medium-shot-farmers-nature_19673430.htm`,
   },
   about: {
     src: "/images/cta/about.jpg",
-    author: "Magnific",
-    sourceUrl: `${MAGNIFIC}african-woman-teaching-children-class_13106491.htm`,
+    author: "Unsplash",
+    sourceUrl: "https://unsplash.com/photos/m0DUL38R49Y",
   },
   projects: {
     src: "/images/cta/projects.jpg",
-    author: "Olawale Munna (Unsplash)",
-    sourceUrl: "https://unsplash.com/photos/_ObjhzjnMmc",
+    author: "Unsplash",
+    sourceUrl: "https://unsplash.com/photos/DTUFoTIhzgU",
   },
   impact: {
     src: "/images/home/insight-3.jpg",
-    author: "Magnific",
-    sourceUrl: `${MAGNIFIC}medium-shot-students-with-notebook_13360567.htm`,
+    author: "wirestock",
+    sourceUrl: `${MAGNIFIC}african-farmer-taking-notes-farm_30222027.htm`,
   },
   partners: {
     src: "/images/cta/partners.jpg",
@@ -50,13 +50,13 @@ export const CTA_PHOTOS: Record<Exclude<RouteKey, "engage" | "donate" | LegalKey
   },
   news: {
     src: "/images/cta/news.jpg",
-    author: "Christina @ wocintechchat.com (Unsplash)",
-    sourceUrl: "https://unsplash.com/photos/FqVyXS4T6PI",
+    author: "Unsplash",
+    sourceUrl: "https://unsplash.com/photos/_TPjI57-uMk",
   },
   contact: {
     src: "/images/home/hero-2.jpg",
-    author: "Christina @ wocintechchat.com (Unsplash)",
-    sourceUrl: "https://unsplash.com/photos/faEfWCdOKIg",
+    author: "wirestock",
+    sourceUrl: `${MAGNIFIC}local-market-scene-with-happy-traders_16538591.htm`,
   },
 }
 

@@ -5,19 +5,6 @@ import { MUFFA } from "@/lib/muffa"
 type Text = Record<Locale, string>
 
 /**
- * Photo under the Partners page title, in place of the CMS one (a close-up of
- * village children): young people laughing together. Ufoma Ojo, Unsplash (free licence).
- */
-export const PARTNERS_HEADER_PHOTO: { src: string; alt: Text; sourceUrl: string } = {
-  src: "/images/partners/header.jpg",
-  alt: {
-    fr: "Un groupe de jeunes femmes et d'hommes rient ensemble devant un bâtiment moderne",
-    en: "A group of young women and men laughing together outside a modern building",
-  },
-  sourceUrl: "https://unsplash.com/photos/qcv6ueSHzk0",
-}
-
-/**
  * Details shown with each network on the Partners page, beyond what the CMS
  * holds today (name, logo, description). Shaped like a future Strapi
  * component on the partner product, keyed by the CMS tab label.

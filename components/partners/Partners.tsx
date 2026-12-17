@@ -10,13 +10,7 @@ import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
 import { PARTNERS_PAGE_IDS } from "@/lib/contants"
 import { figureSuffix } from "@/lib/home-content"
-import {
-  PARTNERS_HEADER_PHOTO,
-  isListedPartner,
-  networkDetails,
-  partnerProfile,
-  type PartnerGroup,
-} from "@/lib/partners-content"
+import { isListedPartner, networkDetails, partnerProfile, type PartnerGroup } from "@/lib/partners-content"
 import { projectBySlug } from "@/lib/projects"
 import { href } from "@/lib/routes"
 import { typeset } from "@/lib/typography"
@@ -57,7 +51,7 @@ export function Partners({ partnersData, dict, locale }: Readonly<PartnersProps>
       <PageHeader
         title={typeset(hero?.title) || dict.navigation.partners}
         intro={typeset(hero?.description)}
-        image={{ url: PARTNERS_HEADER_PHOTO.src, alt: PARTNERS_HEADER_PHOTO.alt[locale] }}
+        image={hero?.image}
         breadcrumbsLabel={dict.a11y.breadcrumb}
         breadcrumbs={[{ label: dict.navigation.home, href: href(locale, "home") }, { label: dict.navigation.partners }]}
       />

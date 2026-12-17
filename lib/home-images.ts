@@ -40,26 +40,27 @@ const MAGNIFIC = "https://www.magnific.com/free-photo/"
 export const PHOTO_SOURCES: Partial<Record<HomeImageSlot, ImageCredit>> = {
   // ADAF's own photo, from its presentation (Aug. 2026), plates blurred; same file as contact/building.jpg.
   "hero-office": { author: "ADAF", sourceUrl: "Présentation ADAF 31 aout 2026 (ppt/media/image2.jpeg)" },
-  "hero-1": { author: "Iwaria Inc. (Unsplash)", sourceUrl: "https://unsplash.com/photos/M7ALc3UuX_g" },
-  "hero-2": { author: "Christina @ wocintechchat.com (Unsplash)", sourceUrl: "https://unsplash.com/photos/faEfWCdOKIg" },
-  "hero-3": { author: "Ufoma Ojo (Unsplash)", sourceUrl: "https://unsplash.com/photos/MDcaad-_hv0" },
-  "insight-1": { author: "Magnific", sourceUrl: `${MAGNIFIC}close-up-colleagues-discussing_15479695.htm` },
+  "hero-1": { author: "Magnific", sourceUrl: `${MAGNIFIC}countryside-workers-together-field_11290768.htm` },
+  "hero-2": { author: "wirestock", sourceUrl: `${MAGNIFIC}local-market-scene-with-happy-traders_16538591.htm` },
+  "hero-3": { author: "Magnific", sourceUrl: `${MAGNIFIC}countryside-people-pushing-wheelbarrow_11290705.htm` },
+  "hero-4": { author: "Magnific", sourceUrl: `${MAGNIFIC}happy-people-working-as-team_13658941.htm` },
+  "insight-1": { author: "Magnific", sourceUrl: `${MAGNIFIC}countryside-people-out-field-together_11290707.htm` },
   "insight-2": {
     author: "ASphotofamily",
     sourceUrl: `${MAGNIFIC}young-african-dressmaker-woman-sews-clothes-sewing-machine-tailor-office-black-seamstress-women_26152741.htm`,
   },
-  "insight-3": { author: "Magnific", sourceUrl: `${MAGNIFIC}medium-shot-students-with-notebook_13360567.htm` },
-  "mosaic-1": { author: "Magnific", sourceUrl: `${MAGNIFIC}medium-shot-smiley-woman-market_11621480.htm` },
-  "mosaic-2": { author: "Blessing Olarewaju (Unsplash)", sourceUrl: "https://unsplash.com/photos/_PZ6HHGyB_o" },
-  "field-microfinance": { author: "Vitaly Gariev (Unsplash)", sourceUrl: "https://unsplash.com/photos/HDp1gq6FsRI" },
-  "field-agriculture": { author: "Desmond Charles Mushi (Unsplash)", sourceUrl: "https://unsplash.com/photos/PM_gR1RAm9c" },
+  "insight-3": { author: "wirestock", sourceUrl: `${MAGNIFIC}african-farmer-taking-notes-farm_30222027.htm` },
+  "mosaic-1": { author: "Magnific", sourceUrl: `${MAGNIFIC}countryside-woman-working-field_11290712.htm` },
+  "mosaic-2": { author: "Magnific", sourceUrl: `${MAGNIFIC}close-up-smiley-woman-making-food_11241194.htm` },
+  "field-microfinance": { author: "Magnific", sourceUrl: `${MAGNIFIC}medium-shot-women-market_11241140.htm` },
+  "field-agriculture": { author: "Magnific", sourceUrl: `${MAGNIFIC}countryside-worker-holding-basket-with-peanuts_11290700.htm` },
   "field-education": { author: "Magnific", sourceUrl: `${MAGNIFIC}medium-shot-people-measuring-wood_13658943.htm` },
-  "field-social": { author: "Nem Malosi (Unsplash)", sourceUrl: "https://unsplash.com/photos/eeENbZucSK0" },
+  "field-social": { author: "Magnific", sourceUrl: `${MAGNIFIC}group-african-kids-paying-attention-class_13106444.htm` },
   "field-research": {
     author: "pressfoto",
     sourceUrl: `${MAGNIFIC}side-view-businesswoman-showing-analytical-charts-her-male-coworker_5839622.htm`,
   },
-  "flagship-muffa": { author: "Christina @ wocintechchat.com (Unsplash)", sourceUrl: "https://unsplash.com/photos/4PU-OC8sW98" },
+  "flagship-muffa": { author: "wirestock", sourceUrl: `${MAGNIFIC}women-shopping-fruit-market_16538429.htm` },
 }
 
 function localFile(slot: HomeImageSlot): string | null {

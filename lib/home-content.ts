@@ -15,6 +15,7 @@ export type HomeImageSlot =
   | "hero-1"
   | "hero-2"
   | "hero-3"
+  | "hero-4"
   | "mosaic-1"
   | "mosaic-2"
   | "field-microfinance"
@@ -29,12 +30,12 @@ export type HomeImageSlot =
 
 /**
  * Hero slideshow, in order: what visitors see first. Institutional photos
- * (ADAF's own head office first, then leaders at work, a boardroom, a forum)
- * so the site reads as an established foundation; the people ADAF supports
- * come further down. Subjects sit on the right: the hero card covers the left
+ * ADAF's own head office first, then the people it works with: farmers in
+ * their field, traders at a fruit market, a team at work in the fields,
+ * young people working wood. Subjects sit on the right: the hero card covers the left
  * half on wide screens.
  */
-export const HERO_SLIDES: HomeImageSlot[] = ["hero-office", "hero-1", "hero-2", "hero-3"]
+export const HERO_SLIDES: HomeImageSlot[] = ["hero-office", "hero-1", "hero-2", "hero-3", "hero-4"]
 
 /**
  * CSS object-position for hero slides that need it (centred otherwise). The
@@ -148,8 +149,11 @@ export const FIELDS: Field[] = [
       fr: "Organisation des producteurs en coopératives, assistance technique aux projets agricoles et appui à la recherche agricole.",
       en: "Organising farmers into cooperatives, technical support for farming projects and backing for agricultural research.",
     },
-    // A researcher at work in a lab: Hush Naidoo Jade Photography, https://unsplash.com/photos/SZJoYW4eLHE
-    morePhotos: ["/images/home/agriculture-research.jpg"],
+    morePhotos: [
+      "/images/about/why-1.jpg",
+      "/images/projects/mc2-3.jpg",
+      "/images/projects/mc2-4.jpg",
+    ],
     facts: {
       fr: [
         "Plus d'une dizaine de coopératives de producteurs",

@@ -117,21 +117,13 @@ export const PROJECTS: Project[] = [
     photos: [
       {
         src: "/images/projects/muffa-1.jpg",
-        // She stands left of centre: keep her in the tall partner card.
-        focus: "25% 30%",
-        alt: {
-          fr: "Une jeune femme souriante règle un achat avec son téléphone et sa carte bancaire",
-          en: "A smiling young woman pays with her phone and bank card",
-        },
-        sourceUrl: "https://www.magnific.com/free-photo/african-female-happily-shopping-online-using-laptop-smartphone-while-holding-her-credit-card_13902135.htm",
+        alt: { fr: "Une commerçante à son étal de tomates", en: "A trader at her tomato stall" },
+        sourceUrl: `${UNSPLASH}zlZnNIS7eDk`,
       },
       {
         src: "/images/projects/muffa-2.jpg",
-        alt: {
-          fr: "Deux femmes travaillent ensemble sur leurs ordinateurs portables",
-          en: "Two women working together on their laptops",
-        },
-        sourceUrl: `${UNSPLASH}bD3DiLuuOPM`,
+        alt: { fr: "Des femmes au marché", en: "Women at the market" },
+        sourceUrl: `${UNSPLASH}Sn04BHfa2AY`,
       },
       {
         src: "/images/projects/muffa-3.jpg",
@@ -143,11 +135,8 @@ export const PROJECTS: Project[] = [
       },
       {
         src: "/images/projects/muffa-4.jpg",
-        alt: {
-          fr: "Une couturière sourit à sa machine à coudre, dans son atelier",
-          en: "A seamstress smiling at her sewing machine, in her workshop",
-        },
-        sourceUrl: `${UNSPLASH}RXcYC-z6NY4`,
+        alt: { fr: "Une couturière à sa machine à coudre", en: "A seamstress at her sewing machine" },
+        sourceUrl: `${UNSPLASH}2gXFPxAvrIw`,
       },
     ],
     services: { financial: MUFFA.financialServices, nonFinancial: MUFFA.nonFinancialServices },
@@ -229,19 +218,13 @@ export const PROJECTS: Project[] = [
     photos: [
       {
         src: "/images/projects/mc2-1.jpg",
-        alt: {
-          fr: "Un conseiller reçoit une cliente à son bureau",
-          en: "An adviser meets a client at his desk",
-        },
-        sourceUrl: "https://www.magnific.com/free-photo/business-executives-interacting-with-each-other_8405418.htm",
+        alt: { fr: "Une paysanne au travail dans son champ", en: "A farmer at work in her field" },
+        sourceUrl: `${UNSPLASH}QYcSeY7vuZM`,
       },
       {
         src: "/images/projects/mc2-2.jpg",
-        alt: {
-          fr: "Une poignée de main entre un conseiller et un client après la signature d'un contrat",
-          en: "An adviser and a client shake hands after signing an agreement",
-        },
-        sourceUrl: "https://www.magnific.com/free-photo/banker-advisor-shaking-hands-with-his-senior-client-after-signing-pension-plan_258661791.htm",
+        alt: { fr: "Un agriculteur dans son champ", en: "A farmer in his field" },
+        sourceUrl: `${UNSPLASH}1AoGjqdyDLU`,
       },
       {
         src: "/images/projects/mc2-3.jpg",
@@ -294,11 +277,8 @@ export const PROJECTS: Project[] = [
       },
       {
         src: "/images/projects/mitfund-2.jpg",
-        alt: {
-          fr: "Une jeune entrepreneure à son bureau, téléphone en main",
-          en: "A young entrepreneur at her desk, phone in hand",
-        },
-        sourceUrl: `${UNSPLASH}KoPq2yXjhAs`,
+        alt: { fr: "Une artisane tresse un panier", en: "A craftswoman weaving a basket" },
+        sourceUrl: `${UNSPLASH}M-MzUrjQjtY`,
       },
       {
         src: "/images/projects/mitfund-3.jpg",
