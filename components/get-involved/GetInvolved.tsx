@@ -71,12 +71,13 @@ export function GetInvolved({ dict, locale, opportunities, formEnabled, fallback
         breadcrumbsLabel={dict.a11y.breadcrumb}
         breadcrumbs={[{ label: dict.navigation.home, href: href(locale, "home") }, { label: dict.navigation.engage }]}
       >
-        {/* Straight to each way's next step, from the top of the page. */}
+        {/* Straight to each way's next step, from the top of the page. Phones: one
+            full-width button per row, all the same size. */}
         <nav aria-label={labels.ways_title} className="mt-8 [text-shadow:none]">
-          <ul className="flex flex-wrap gap-3">
+          <ul className="grid gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
             {ways.map(({ key, target }) => (
               <li key={key}>
-                <Button asChild variant="ghost" className="bg-white text-heart-ink hover:bg-mist">
+                <Button asChild variant="ghost" className="w-full bg-white text-heart-ink hover:bg-mist sm:w-auto">
                   <Go target={target}>{labels.ways[key].action}</Go>
                 </Button>
               </li>
@@ -86,14 +87,14 @@ export function GetInvolved({ dict, locale, opportunities, formEnabled, fallback
       </PhotoHeader>
 
       <Section id="ways" title={labels.ways_title}>
-        <ul className="grid gap-8 lg:grid-cols-3">
+        <ul className="grid gap-6 sm:gap-8 lg:grid-cols-3">
           {ways.map(({ key, target }) => (
             <li
               key={key}
               className="group overflow-hidden rounded-xl bg-white shadow-[0_1px_2px_rgb(0_0_0/0.04),0_12px_40px_-12px_rgb(109_13_20/0.18)] ring-1 ring-line md:grid md:grid-cols-5 lg:flex lg:flex-col"
             >
               {/* Decorative: the title says what the card is. Left out in data-saver mode. */}
-              <div className="relative aspect-[3/2] overflow-hidden md:col-span-2 md:aspect-auto lg:aspect-[3/2] saver:hidden">
+              <div className="relative aspect-[16/9] overflow-hidden sm:aspect-[3/2] md:col-span-2 md:aspect-auto lg:aspect-[3/2] saver:hidden">
                 <Image
                   src={WAY_PHOTOS[key].src}
                   alt=""
@@ -102,7 +103,7 @@ export function GetInvolved({ dict, locale, opportunities, formEnabled, fallback
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
               </div>
-              <div className="flex flex-col p-7 sm:p-8 md:col-span-3 lg:flex-1">
+              <div className="flex flex-col p-5 sm:p-8 md:col-span-3 lg:flex-1">
                 <h3 className="text-2xl">{labels.ways[key].title}</h3>
                 <p className="mt-3 text-lg">{typeset(labels.ways[key].body)}</p>
                 {key === "work" && (
@@ -121,7 +122,7 @@ export function GetInvolved({ dict, locale, opportunities, formEnabled, fallback
                     ))}
                   </ul>
                 </div>
-                <Button asChild variant="outline" className="mt-8 self-start">
+                <Button asChild variant="outline" className="mt-8 w-full sm:w-auto sm:self-start">
                   <Go target={target}>{labels.ways[key].action}</Go>
                 </Button>
               </div>
@@ -161,7 +162,7 @@ export function GetInvolved({ dict, locale, opportunities, formEnabled, fallback
 
       <Section id="offers" title={labels.offers_title}>
         {opportunities.length === 0 ? (
-          <div className="max-w-2xl border-l-4 border-heart pl-6 text-lg md:pl-10">
+          <div className="max-w-2xl border-l-4 border-heart pl-5 text-lg md:pl-10">
             <p>{typeset(labels.offers_empty)}</p>
             <p className="mt-4">
               <Go target={writeTarget("volunteering")} className={linkClass}>

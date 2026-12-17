@@ -441,7 +441,7 @@ export function EngageForm({ locale, labels, common, fallbackEmail, pageHref }: 
       <div className="flex flex-col gap-5 border-t border-line pt-8">
         <PrivacyNote locale={locale} text={labels.privacy} linkLabel={labels.privacy_link} className="max-w-[42rem]" />
         <div>
-          <Button type="submit" size="lg" disabled={pending} aria-disabled={pending}>
+          <Button type="submit" size="lg" disabled={pending} aria-disabled={pending} className="w-full sm:w-auto">
             {pending ? common.sending : labels.submit}
           </Button>
         </div>
