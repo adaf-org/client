@@ -67,7 +67,11 @@ export function GetInvolved({ dict, locale, opportunities, formEnabled, fallback
       <PhotoHeader
         title={labels.title}
         intro={typeset(labels.intro)}
-        photo={{ src: ENGAGE_HEADER_PHOTO.src, alt: ENGAGE_HEADER_PHOTO.alt[locale] }}
+        photo={{
+          src: ENGAGE_HEADER_PHOTO.src,
+          alt: ENGAGE_HEADER_PHOTO.alt[locale],
+          position: ENGAGE_HEADER_PHOTO.position,
+        }}
         breadcrumbsLabel={dict.a11y.breadcrumb}
         breadcrumbs={[{ label: dict.navigation.home, href: href(locale, "home") }, { label: dict.navigation.engage }]}
       >
