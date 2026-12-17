@@ -197,8 +197,8 @@ export const FIELDS: Field[] = [
     image: "field-social",
     title: { fr: "Action sociale", en: "Social action" },
     text: {
-      fr: "Actions sociales en éducation et culture : équipement d'écoles en tables-bancs, foyers communautaires, promotion des activités féminines.",
-      en: "Social work in education and culture: desks and benches for schools, community centres and support for women's activities.",
+      fr: "Actions sociales en éducation, santé et culture : dotation d'écoles en tables-bancs et autres équipements didactiques, de pavillons d'hôpitaux en équipements médicaux, foyers communautaires, promotion des activités féminines.",
+      en: "Social work in education, health and culture: desks, benches and other teaching equipment for schools, medical equipment for hospital wards, community centres and support for women's activities.",
     },
     morePhotos: [
       "/images/about/why-3.jpg",
@@ -206,13 +206,13 @@ export const FIELDS: Field[] = [
     ],
     facts: {
       fr: [
-        "Tables-bancs pour les écoles de Njombe, Fongo-Tongo et Foto",
-        "Pavillons d'hôpital à Baham et Bafoussam",
+        "Tables-bancs et équipements didactiques pour les écoles de Njombe, Fongo-Tongo et Foto",
+        "Équipements médicaux pour des pavillons d'hôpital à Baham et Bafoussam",
         "Plus de 40 immeubles sièges de MC² construits",
       ],
       en: [
-        "Desks and benches for schools in Njombe, Fongo-Tongo and Foto",
-        "Hospital wards in Baham and Bafoussam",
+        "Desks, benches and teaching equipment for schools in Njombe, Fongo-Tongo and Foto",
+        "Medical equipment for hospital wards in Baham and Bafoussam",
         "Over 40 MC² head office buildings built",
       ],
     },
