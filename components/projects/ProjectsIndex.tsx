@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/ds/PageHeader"
 import { Section } from "@/components/ds/Section"
 import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
-import { PROJECTS, projectName, type Project } from "@/lib/projects"
+import { PROJECTS, PROJECTS_HEADER_PHOTO, projectName, type Project } from "@/lib/projects"
 import { href } from "@/lib/routes"
 import { typeset } from "@/lib/typography"
 
@@ -24,6 +24,7 @@ export function ProjectsIndex({ dict, locale }: Readonly<{ dict: Dictionary; loc
         intro={typeset(dict.projects.intro)}
         breadcrumbsLabel={dict.a11y.breadcrumb}
         breadcrumbs={[{ label: dict.navigation.home, href: href(locale, "home") }, { label: dict.navigation.projects }]}
+        image={{ url: PROJECTS_HEADER_PHOTO.src, alt: PROJECTS_HEADER_PHOTO.alt[locale] }}
       />
 
       <Section title={dict.projects.all_projects} hideTitle>

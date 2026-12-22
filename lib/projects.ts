@@ -66,12 +66,21 @@ export interface Project {
 }
 
 const UNSPLASH = "https://unsplash.com/photos/"
-const MAGNIFIC = "https://www.magnific.com/free-photo/"
 /** Photos taken from ADAF's printed magazine. */
 const MAGAZINE_22 = "ADAF, Le Défi du Pauvre n° 22 (September 2015)"
 const MAGAZINE_28 = "ADAF, Le Défi du Pauvre n° 28 (August 2017)"
 const MAGAZINE_29 = "ADAF, Le Défi du Pauvre n° 29 (October 2017)"
 const MAGAZINE_31 = "ADAF, Le Défi du Pauvre n° 31 (July 2018)"
+/** Photo under the title of the Nos projets page, shown nowhere else. */
+export const PROJECTS_HEADER_PHOTO: ProjectPhoto = {
+  src: "/images/projects/header.jpg",
+  alt: {
+    fr: "Un marché en plein air animé, avec ses étals de légumes sous de grands parasols",
+    en: "A busy open-air market, with vegetable stalls under large umbrellas",
+  },
+  sourceUrl: `${UNSPLASH}-OAYEZu641U`,
+}
+
 const MICROFINANCE: Text = { fr: "Microfinance", en: "Microfinance" }
 
 export const PROJECTS: Project[] = [
@@ -376,10 +385,9 @@ export const PROJECTS: Project[] = [
     },
     photos: [
       {
-        src: "/images/home/insight-3.jpg",
-        alt: { fr: "Une agricultrice prend des notes dans une rizière", en: "A farmer taking notes in a rice field" },
-        sourceUrl: `${MAGNIFIC}african-farmer-taking-notes-farm_30222027.htm`,
-        focus: "50% 30%",
+        src: "/images/projects/pad-mc2-muffa-field.jpg",
+        alt: { fr: "Un agriculteur sème dans un champ fraîchement labouré", en: "A farmer sowing in a freshly ploughed field" },
+        sourceUrl: `${UNSPLASH}uPbatdSi7YQ`,
       },
       {
         src: "/images/projects/pad-mc2-muffa-1.jpg",
@@ -506,9 +514,9 @@ export const PROJECTS: Project[] = [
     },
     photos: [
       {
-        src: "/images/home/hero-3.jpg",
-        alt: { fr: "Des paysans poussent une brouette dans un champ", en: "Farmers pushing a wheelbarrow in a field" },
-        sourceUrl: `${MAGNIFIC}countryside-people-pushing-wheelbarrow_11290705.htm`,
+        src: "/images/projects/febo-field.jpg",
+        alt: { fr: "Une agricultrice tient une gerbe de céréales dans son champ", en: "A farmer holding a sheaf of grain in her field" },
+        sourceUrl: `${UNSPLASH}o6AbkTZtyOw`,
       },
       {
         src: "/images/projects/febo-1.jpg",
@@ -592,9 +600,9 @@ export const PROJECTS: Project[] = [
     },
     photos: [
       {
-        src: "/images/home/hero-1.jpg",
-        alt: { fr: "Une agricultrice et un agriculteur dans un champ de maïs", en: "Two farmers in a maize field" },
-        sourceUrl: `${MAGNIFIC}countryside-workers-together-field_11290768.htm`,
+        src: "/images/projects/agropole-adenso-field.jpg",
+        alt: { fr: "Un agriculteur laboure son champ avec une paire de bœufs", en: "A farmer ploughing his field with a pair of oxen" },
+        sourceUrl: `${UNSPLASH}_aIFmHZhvOo`,
       },
       {
         src: "/images/projects/agropole-adenso-1.jpg",
@@ -678,9 +686,9 @@ export const PROJECTS: Project[] = [
     },
     photos: [
       {
-        src: "/images/about/why-2.jpg",
-        alt: { fr: "Un groupe d'adultes étudie ensemble autour d'une table", en: "A group of adults studying together at a table" },
-        sourceUrl: `${MAGNIFIC}study-group-african-people_20147960.htm`,
+        src: "/images/projects/formation-agents-class.jpg",
+        alt: { fr: "Des apprenants attentifs pendant une séance de formation", en: "Trainees listening closely during a training session" },
+        sourceUrl: `${UNSPLASH}MDcaad-_hv0`,
       },
       {
         src: "/images/projects/formation-agents-1.jpg",

@@ -39,9 +39,9 @@ export const CTA_PHOTOS: Record<Exclude<RouteKey, "engage" | "donate" | LegalKey
     sourceUrl: "https://unsplash.com/photos/DTUFoTIhzgU",
   },
   impact: {
-    src: "/images/home/insight-3.jpg",
-    author: "wirestock",
-    sourceUrl: `${MAGNIFIC}african-farmer-taking-notes-farm_30222027.htm`,
+    src: "/images/cta/impact.jpg",
+    author: "Unsplash",
+    sourceUrl: "https://unsplash.com/photos/rpcCF2Asrx8",
   },
   partners: {
     src: "/images/cta/partners.jpg",

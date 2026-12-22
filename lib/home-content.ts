@@ -108,7 +108,10 @@ export interface Field {
   image: HomeImageSlot
   title: Text
   text: Text
-  /** More photos for the live tile, after the slot photo (public/images). */
+  /**
+   * More photos for the live tile, after the slot photo: its own, in
+   * public/images/home/fields/, none shown on another page (Unsplash licence).
+   */
   morePhotos: string[]
   /** Short lines the live text tile cycles through (ADAF deck, slides 9–15). */
   facts: Record<Locale, string[]>
@@ -124,9 +127,9 @@ export const FIELDS: Field[] = [
       en: "Setting up and supporting MC² rural development mutuals and MUFFA: training, accounting and IT support, control, audit and finding partners.",
     },
     morePhotos: [
-      "/images/projects/muffa-2.jpg",
-      "/images/projects/muffa-4.jpg",
-      "/images/projects/mitfund-2.jpg",
+      "/images/home/fields/microfinance-1.jpg", // Unsplash ME416b6sp2I
+      "/images/home/fields/microfinance-2.jpg", // Unsplash iVuCh933dHw
+      "/images/home/fields/microfinance-3.jpg", // Unsplash tE9Qsv_eV2o
     ],
     facts: {
       fr: [
@@ -150,9 +153,9 @@ export const FIELDS: Field[] = [
       en: "Organising farmers into cooperatives, technical support for farming projects and backing for agricultural research.",
     },
     morePhotos: [
-      "/images/about/why-1.jpg",
-      "/images/projects/mc2-3.jpg",
-      "/images/projects/mc2-4.jpg",
+      "/images/home/fields/agriculture-1.jpg", // Unsplash rmxtNwz4NI4
+      "/images/home/fields/agriculture-2.jpg", // Unsplash xEBm0nYmktE
+      "/images/home/fields/agriculture-3.jpg", // Unsplash CNmwdjO06oo
     ],
     facts: {
       fr: [
@@ -176,8 +179,8 @@ export const FIELDS: Field[] = [
       en: "Training MC² and MUFFA staff; training and research in engineering, management and development with the PKFokam Institute of Excellence; training young people in woodwork and technical trades.",
     },
     morePhotos: [
-      "/images/about/why-2.jpg",
-      "/images/projects/mitfund-3.jpg",
+      "/images/home/fields/education-1.jpg", // Unsplash IgUR1iX0mqM
+      "/images/home/fields/education-2.jpg", // Unsplash uXm0GN-7v7M
     ],
     facts: {
       fr: [
@@ -203,8 +206,8 @@ export const FIELDS: Field[] = [
       en: "Social work in education, health and culture: desks, benches and other teaching equipment for schools, medical equipment for hospital wards, community centres and support for women's activities.",
     },
     morePhotos: [
-      "/images/about/why-3.jpg",
-      "/images/about/why-4.jpg",
+      "/images/home/fields/social-1.jpg", // Unsplash jEEYZsaxbH4
+      "/images/home/fields/social-2.jpg", // Unsplash YcWywyu4L68
     ],
     facts: {
       fr: [
@@ -228,8 +231,8 @@ export const FIELDS: Field[] = [
       en: "Studies on microfinance, micro-insurance and development; feasibility and impact studies, satisfaction surveys of MC² and MUFFA members, yearly ratings of the MC², business plans and financial product design.",
     },
     morePhotos: [
-      "/images/about/why-5.jpg",
-      "/images/projects/mc2-2.jpg",
+      "/images/home/fields/research-1.jpg", // Unsplash U7zb_4mTVPQ
+      "/images/home/fields/research-2.jpg", // Unsplash CFHsasTZQsY
     ],
     facts: {
       fr: [
