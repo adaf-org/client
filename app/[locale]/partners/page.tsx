@@ -33,12 +33,12 @@ export async function generateMetadata({ params }: PartnersPageProps) {
 
   const titles = {
     en: "Our Partners - ADAF Collaborations",
-    fr: "Nos Partenaires - Collaborations ADAF",
+    fr: "Nos partenaires",
   }
 
   const descriptions = {
     en: "Discover ADAF's strategic partnerships and collaborations that help us empower African communities through innovative solutions.",
-    fr: "Découvrez les partenariats stratégiques et collaborations d'ADAF qui nous aident à autonomiser les communautés africaines grâce à des solutions innovantes.",
+    fr: "Les réseaux que l'ADAF accompagne, MUFFA et MC², et ses partenaires financiers, universitaires et de recherche.",
   }
 
   const title = titles[locale as keyof typeof titles] ?? titles.en

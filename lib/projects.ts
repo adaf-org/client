@@ -79,11 +79,11 @@ export const PROJECTS: Project[] = [
     },
     description: [
       {
-        fr: "La MUFFA-Cameroun est un réseau d'établissements de microfinance de 1re catégorie qui offre des services financiers aux femmes à faible revenu et à celles du secteur informel, dans les villes et les zones périurbaines. Née en 1998 à Yaoundé à l'initiative du WINC (Women Investment Club), elle est gérée par les femmes, selon le principe « une femme, une voix ».",
+        fr: "La MUFFA-Cameroun est un réseau d'établissements de microfinance de 1re catégorie qui offre des services financiers aux femmes à faible revenu et à celles du secteur informel, dans les villes et les zones périurbaines. Née en 1998 à Yaoundé à l'initiative du WINC (Women Investment Club), elle est gérée par des femmes, selon le principe « une femme, une voix ».",
         en: "MUFFA-Cameroun is a network of category 1 microfinance institutions that offers financial services to women on low incomes and in the informal sector, in towns and suburbs. Founded in 1998 in Yaoundé on the initiative of the WINC (Women Investment Club), it is run by women, on the principle of “one woman, one vote”.",
       },
       {
-        fr: "Il se compose aujourd'hui d'un organe central, MUFFA-Cameroun, et de 15 unités de base à Yaoundé, Douala, Bafoussam, Buea et Kyé-Ossi.",
+        fr: "Elle se compose aujourd'hui d'un organe central, MUFFA-Cameroun, et de 15 unités de base à Yaoundé, Douala, Bafoussam, Buea et Kyé-Ossi.",
         en: "Today it is made up of a central body, MUFFA-Cameroun, and 15 local units in Yaoundé, Douala, Bafoussam, Buea and Kyé-Ossi.",
       },
     ],

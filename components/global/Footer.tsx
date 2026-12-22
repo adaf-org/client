@@ -96,7 +96,7 @@ export function Footer({ footer, dict, locale }: Readonly<FooterProps>) {
             </ul>
             {footer.contact_address && (
               <address className="mt-4 not-italic">
-                <span className="sr-only">{dict.footer.address}: </span>
+                <span className="sr-only">{dict.footer.address}{locale === "fr" ? "\u00a0: " : ": "}</span>
                 {footer.contact_address}
               </address>
             )}

@@ -172,7 +172,7 @@ export const FIELDS: Field[] = [
     image: "field-education",
     title: { fr: "Technologie et éducation", en: "Technology and education" },
     text: {
-      fr: "Formation et recherche en ingénierie, management et développement avec le PKFokam Institute of Excellence, et formation des jeunes aux métiers du bois et aux techniques.",
+      fr: "Formation et recherche en ingénierie, management et développement avec le PKFokam Institute of Excellence, et formation des jeunes aux métiers du bois et aux métiers techniques.",
       en: "Training and research in engineering, management and development with the PKFokam Institute of Excellence, and training young people in woodwork and technical trades.",
     },
     morePhotos: [
@@ -183,7 +183,7 @@ export const FIELDS: Field[] = [
       fr: [
         "PKFokam Institute of Excellence",
         "Ingénierie, management et développement",
-        "Métiers du bois et techniques",
+        "Métiers du bois et métiers techniques",
       ],
       en: [
         "PKFokam Institute of Excellence",
@@ -197,7 +197,7 @@ export const FIELDS: Field[] = [
     image: "field-social",
     title: { fr: "Action sociale", en: "Social action" },
     text: {
-      fr: "Actions sociales en éducation, santé et culture : dotation d'écoles en tables-bancs et autres équipements didactiques, de pavillons d'hôpitaux en équipements médicaux, foyers communautaires, promotion des activités féminines.",
+      fr: "Actions sociales dans l'éducation, la santé et la culture : tables-bancs et équipements didactiques pour les écoles, équipements médicaux pour des pavillons d'hôpitaux, foyers communautaires et promotion des activités féminines.",
       en: "Social work in education, health and culture: desks, benches and other teaching equipment for schools, medical equipment for hospital wards, community centres and support for women's activities.",
     },
     morePhotos: [
@@ -251,7 +251,7 @@ export const FLAGSHIP = {
   } satisfies Text,
   /** From MUFFA's 2025 calendar (lib/muffa.ts), plus ADAF's role. */
   text: {
-    fr: "La MUFFA est un réseau d'établissements de microfinance créé et géré par des femmes, selon le principe « une femme, une voix ». Il offre aux femmes à faible revenu épargne, crédit, micro-assurance et transfert d'argent, avec un accompagnement : éducation financière, conseil et suivi.",
+    fr: "La MUFFA est un réseau d'établissements de microfinance créé et géré par des femmes, selon le principe « une femme, une voix ». Il offre aux femmes à faible revenu l'épargne, le crédit, la micro-assurance et le transfert d'argent, ainsi qu'un accompagnement : éducation financière, conseil et suivi.",
     en: "MUFFA is a network of microfinance institutions created and managed by women, on the principle of “one woman, one vote”. It offers women on low incomes savings, credit, micro-insurance and money transfer, with support: financial education, advice and follow-up.",
   } satisfies Text,
   role: {

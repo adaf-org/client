@@ -29,12 +29,12 @@ export async function generateMetadata({ params }: HomePageProps) {
 
   const titles = {
     en: "ADAF - Empowering African Communities",
-    fr: "ADAF - Autonomiser les Communautés Africaines",
+    fr: "ADAF - Un développement à visage humain, porté par les populations",
   }
 
   const descriptions = {
     en: "Advancing African Development through Empowerment & Action. ADAF empowers communities across Africa through inclusive finance, training, and development.",
-    fr: "Faire progresser le développement africain par l'autonomisation et l'action. ADAF autonomise les communautés à travers l'Afrique grâce à la finance inclusive, la formation et le développement.",
+    fr: "Depuis 1992, l'ADAF aide les populations du Cameroun à bâtir elles-mêmes leur développement : microfinance de proximité, coopératives agricoles, formation et recherche.",
   }
 
   const title = titles[locale as keyof typeof titles] ?? titles.en

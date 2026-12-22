@@ -3,6 +3,7 @@
  */
 
 import { notFound } from "next/navigation"
+import { reviseCmsCopy } from "./cms-copy"
 import { env } from "./env.server"
 
 /** The CMS answered with an error status (or could not be reached). */
@@ -134,7 +135,9 @@ class ApiClient {
       )
     }
 
-    const data = await response.json()
+    const json = await response.json()
+    // Reworked French in place of the CMS texts that read as translations (lib/cms-copy.ts).
+    const data = method === 'GET' ? reviseCmsCopy(json) : json
 
     return {
       data,

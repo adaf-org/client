@@ -1,12 +1,12 @@
 {
   "footer": {
-    "contact_us": "Nous Contacter",
-    "quick_links": "Liens Rapides",
-    "follow_us": "Suivez-Nous",
+    "contact_us": "Nous contacter",
+    "quick_links": "Liens rapides",
+    "follow_us": "Suivez-nous",
     "newsletter": {
-      "title": "Restez Informé",
-      "description": "Abonnez-vous à notre newsletter pour les dernières mises à jour",
-      "placeholder": "Entrez votre email",
+      "title": "Restez informé",
+      "description": "Abonnez-vous à notre lettre d'information pour suivre nos actualités",
+      "placeholder": "Votre adresse e-mail",
       "button": "S'abonner"
     },
     "copyright": "Tous droits réservés.",
@@ -31,11 +31,11 @@
   "menu": {
     "home": "Accueil",
     "about": "À propos",
-    "projects": "Nos Projets",
-    "impact": "Notre Impact",
-    "partners": "Nos Partenaires",
+    "projects": "Nos projets",
+    "impact": "Notre impact",
+    "partners": "Nos partenaires",
     "news": "Actualités",
-    "contact": "Nous Contacter",
+    "contact": "Nous contacter",
     "engage": "S'engager"
   },
   "menu_groups": {
@@ -43,10 +43,10 @@
     "work": "Nos actions"
   },
   "common": {
-    "read_more": "Lire Plus",
-    "learn_more": "En Savoir Plus",
+    "read_more": "Lire la suite",
+    "learn_more": "En savoir plus",
     "get_started": "Commencer",
-    "contact_us": "Nous Contacter",
+    "contact_us": "Nous contacter",
     "loading": "Chargement...",
     "error": "Une erreur s'est produite",
     "try_again": "Réessayer",
@@ -59,13 +59,13 @@
     "team": "Équipe"
   },
   "blog": {
-    "read_article": "Lire l'Article",
+    "read_article": "Lire l'article",
     "published_on": "Publié le",
     "by_author": "Par",
     "categories": "Catégories",
     "tags": "Étiquettes",
     "share": "Partager",
-    "related_posts": "Articles Connexes"
+    "related_posts": "Articles similaires"
   },
   "a11y": {
     "skip_to_content": "Aller au contenu",
@@ -224,13 +224,13 @@
           "le temps que vous pouvez donner",
           "votre CV, si vous le souhaitez"
         ],
-        "action": "Proposer votre aide"
+        "action": "Proposer mon aide"
       },
       "work": {
         "title": "Travailler avec nous",
         "body": "Offres d'emploi et de stage, missions bénévoles, appels à candidatures ou à propositions : chaque offre a sa page et sa date limite.",
         "prepare": [
-          "un numéro de téléphone où vous joindre",
+          "un numéro de téléphone où l'on peut vous joindre",
           "les pièces listées sur l'offre, en général un CV et une lettre de motivation"
         ],
         "action": "Voir les offres",
@@ -240,7 +240,7 @@
       }
     },
     "form_title": "Écrivez-nous",
-    "form_intro": "Votre message arrive à l'équipe de l'ADAF à Yaoundé, qui vous répond par e-mail.",
+    "form_intro": "Votre message est transmis à l'équipe de l'ADAF à Yaoundé, qui vous répondra par e-mail.",
     "form_off": "Pour nous faire part de votre proposition, écrivez-nous depuis la page Contact.",
     "form_off_link": "Aller à la page Contact",
     "kind_legend": "Vous souhaitez",
@@ -275,7 +275,7 @@
       "contribution": "Ce que vous envisagez",
       "skills": "Vos domaines",
       "availability": "Temps disponible",
-      "mode": "Où",
+      "mode": "Lieu",
       "message": "Votre message",
       "school": "Établissement et filière",
       "available_from": "Disponible à partir du",
@@ -288,14 +288,14 @@
       "role": "Facultatif.",
       "org_website": "Facultatif.",
       "contribution": "Facultatif, plusieurs choix possibles.",
-      "skills": "Une case au moins.",
+      "skills": "Cochez au moins une case.",
       "message_partnership": "Ce que vous proposez, avec qui, où et à quelle échéance : 20 caractères au minimum.",
       "message_volunteering": "Ce que vous aimeriez faire, et ce que vous avez déjà fait : 20 caractères au minimum.",
       "message": "Le contexte de votre proposition : 20 caractères au minimum.",
       "application_message": "Facultatif : une précision pour l'équipe.",
       "school": "Par exemple : Université de Dschang, licence en agronomie.",
       "available_from": "Facultatif.",
-      "files": "PDF ou Word, 4 Mo au total pour l'ensemble des fichiers.",
+      "files": "PDF ou Word, 4 Mo au maximum pour l'ensemble des fichiers.",
       "files_again": "Les fichiers ne sont jamais gardés entre deux envois : joignez-les à nouveau."
     },
     "choose": "Choisissez",
@@ -407,7 +407,7 @@
     "apply_title": "Postuler",
     "apply_intro": "Remplissez le formulaire et joignez les pièces demandées, avant le {date}.",
     "apply_documents_title": "Pièces à fournir",
-    "apply_documents_note": "En PDF ou en Word, 4 Mo au total.",
+    "apply_documents_note": "En PDF ou en Word, 4 Mo au maximum pour l'ensemble.",
     "apply_by_email": "Envoyez votre candidature, avec les pièces demandées, à",
     "apply_off": "Pour postuler, écrivez-nous depuis la page Contact en indiquant l'intitulé de l'offre.",
     "consent": "J'accepte que l'ADAF utilise ces informations et ces fichiers pour étudier ma candidature.",

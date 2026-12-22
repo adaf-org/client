@@ -92,6 +92,8 @@ export const PARTNER_PROFILES: Record<string, PartnerProfile> = {
   },
   "saar assurance": {
     group: "financial",
+    // The CMS name, "Saar Assurance", is not the company's ("SAAR Assurances" on its own site).
+    name: { fr: "SAAR Assurances", en: "SAAR Assurances" },
     kind: { fr: "Assurance", en: "Insurance" },
     // Its own site (saar-assurances.com/fr/group, read 15 Dec 2026).
     description: {
@@ -102,6 +104,8 @@ export const PARTNER_PROFILES: Record<string, PartnerProfile> = {
   },
   "pkfokam institute of excellence": {
     group: "academic",
+    // The CMS writes it "Pkfokam Institute Of Excellence".
+    name: { fr: "PKFokam Institute of Excellence", en: "PKFokam Institute of Excellence" },
     kind: { fr: "Enseignement supérieur", en: "Higher education" },
     // ADAF deck, slide 9 (Technologie et Éducation).
     description: {
@@ -125,6 +129,8 @@ export const PARTNER_PROFILES: Record<string, PartnerProfile> = {
   },
   "henan university of science & technology": {
     group: "academic",
+    // The CMS writes it "Henan University Of Science & Technology".
+    name: { fr: "Henan University of Science and Technology", en: "Henan University of Science and Technology" },
     kind: { fr: "Université, Chine", en: "University, China" },
     // Its own profile (haust.edu.cn/xxgk/kdjj.htm, read 15 Dec 2026): founded 1952, strong in engineering, 50,600+ students.
     description: {

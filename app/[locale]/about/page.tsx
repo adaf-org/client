@@ -33,12 +33,12 @@ export async function generateMetadata({ params }: AboutPageProps) {
 
   const titles = {
     en: "About ADAF - Our Mission & Vision",
-    fr: "À propos d'ADAF - Notre Mission et Vision",
+    fr: "À propos de l'ADAF : mission et vision",
   }
 
   const descriptions = {
     en: "Learn about ADAF's mission to empower African communities through sustainable development, inclusive finance, and grassroots innovation.",
-    fr: "Découvrez la mission d'ADAF d'autonomiser les communautés africaines grâce au développement durable, à la finance inclusive et à l'innovation communautaire.",
+    fr: "L'ADAF, association à but non lucratif basée à Yaoundé et fondée en 1992 : sa mission, sa vision, son histoire et ses organes de gestion.",
   }
 
   const title = titles[locale as keyof typeof titles] ?? titles.en
