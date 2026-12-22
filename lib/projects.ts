@@ -88,7 +88,7 @@ export const PROJECTS: Project[] = [
       },
     ],
     adafRole: {
-      fr: "L'ADAF apporte son assistance technique au réseau : formation, assistance comptable et informatique, contrôle, audit, élaboration des procédures et recherche de partenaires, sous le parrainage d'Afriland First Bank. Depuis 2019, la promotion et le développement des MUFFA sont au cœur de son action.",
+      fr: "ADAF apporte son assistance technique au réseau : formation, assistance comptable et informatique, contrôle, audit, élaboration des procédures et recherche de partenaires, sous le parrainage d'Afriland First Bank. Depuis 2019, la promotion et le développement des MUFFA sont au cœur de son action.",
       en: "ADAF provides the network with technical assistance: training, accounting and IT support, control, audit, drafting procedures and finding partners, with the sponsorship of Afriland First Bank. Since 2019, promoting and developing MUFFA has been at the heart of its work.",
     },
     partners: ["WINC (Women Investment Club)", "Afriland First Bank"],
@@ -161,12 +161,12 @@ export const PROJECTS: Project[] = [
         en: "MC² are rural development mutuals, created and run by the people of the area where they are set up. The first opened in 1992. At the end of 2019, 125 MC² were operating in all 10 regions of Cameroon and reached nearly 3 million people.",
       },
       {
-        fr: "Avec le concours des MC², l'ADAF a aidé les paysans à s'organiser en coopératives de producteurs, et elle a construit les immeubles sièges de plus d'une quarantaine d'entre elles.",
+        fr: "Avec le concours des MC², ADAF a aidé les paysans à s'organiser en coopératives de producteurs, et elle a construit les immeubles sièges de plus d'une quarantaine d'entre elles.",
         en: "With the MC², ADAF helped farmers organise into producer cooperatives, and it built the head-office buildings of more than forty of them.",
       },
     ],
     adafRole: {
-      fr: "L'ADAF a apporté aux MC² son assistance technique, sous le parrainage d'Afriland First Bank : formation, assistance comptable et informatique, contrôle, audit et élaboration des procédures. Elle a arrêté leur suivi en 2019, à la suite d'une directive de la COBAC, pour se consacrer au réseau MUFFA.",
+      fr: "ADAF a apporté aux MC² son assistance technique, sous le parrainage d'Afriland First Bank : formation, assistance comptable et informatique, contrôle, audit et élaboration des procédures. Elle a arrêté leur suivi en 2019, à la suite d'une directive de la COBAC, pour se consacrer au réseau MUFFA.",
       en: "ADAF gave the MC² technical assistance, with the sponsorship of Afriland First Bank: training, accounting and IT support, control, audit and drafting procedures. It stopped following them in 2019, after a COBAC directive, to focus on the MUFFA network.",
     },
     partners: ["Afriland First Bank"],
@@ -212,7 +212,7 @@ export const PROJECTS: Project[] = [
       },
     ],
     figuresSource: {
-      fr: "Source : ADAF. Chiffres du réseau à fin 2019, quand l'ADAF a arrêté le suivi des MC².",
+      fr: "Source : ADAF. Chiffres du réseau à fin 2019, quand ADAF a arrêté le suivi des MC².",
       en: "Source: ADAF. Network figures at end 2019, when ADAF stopped following the MC².",
     },
     photos: [
@@ -245,12 +245,12 @@ export const PROJECTS: Project[] = [
     domain: MICROFINANCE,
     area: { fr: "Cameroun", en: "Cameroon" },
     summary: {
-      fr: "Un fonds de capital-risque pour les microprojets et les institutions de microfinance, créé par l'ADAF et ses partenaires.",
+      fr: "Un fonds de capital-risque pour les microprojets et les institutions de microfinance, créé par ADAF et ses partenaires.",
       en: "A venture capital fund for micro-projects and microfinance institutions, created by ADAF and its partners.",
     },
     description: [
       {
-        fr: "Le Microtrust Fund (MITFUND) est un fonds de capital-risque destiné aux microprojets et aux institutions de microfinance, créé par l'ADAF et ses partenaires. Grâce à ce fonds, plus de 500 microentreprises ont été accompagnées, pour un financement de plus de 1,5 milliard FCFA.",
+        fr: "Le Microtrust Fund (MITFUND) est un fonds de capital-risque destiné aux microprojets et aux institutions de microfinance, créé par ADAF et ses partenaires. Grâce à ce fonds, plus de 500 microentreprises ont été accompagnées, pour un financement de plus de 1,5 milliard FCFA.",
         en: "The Microtrust Fund (MITFUND) is a venture capital fund for micro-projects and microfinance institutions, created by ADAF and its partners. Through this fund, more than 500 micro-enterprises have been supported, with over 1.5 billion FCFA in financing.",
       },
     ],

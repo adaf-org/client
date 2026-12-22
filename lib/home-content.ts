@@ -65,7 +65,7 @@ export function figureSuffix(figure: KeyFigure, locale: Locale): string {
 }
 
 export const MISSION: Text = {
-  fr: "Depuis 1992, l'ADAF aide les populations rurales du Cameroun à se développer par elles-mêmes : microfinance de proximité, coopératives agricoles, éducation et promotion de la femme.",
+  fr: "Depuis 1992, ADAF aide les populations rurales du Cameroun à se développer par elles-mêmes : microfinance de proximité, coopératives agricoles, éducation et promotion de la femme.",
   en: "Since 1992, ADAF has helped rural communities in Cameroon develop by their own means: local microfinance, farming cooperatives, education and the advancement of women.",
 }
 
@@ -73,7 +73,7 @@ export const KEY_FIGURES: KeyFigure[] = [
   {
     value: 1992,
     isYear: true,
-    label: { fr: "création de l'ADAF, autorisée au Cameroun depuis 1994", en: "ADAF founded, authorised in Cameroon since 1994" },
+    label: { fr: "création d'ADAF, autorisée au Cameroun depuis 1994", en: "ADAF founded, authorised in Cameroon since 1994" },
   },
   {
     value: 125,
@@ -99,7 +99,7 @@ export const KEY_FIGURES: KeyFigure[] = [
 ]
 
 export const FIGURES_SOURCE: Text = {
-  fr: "Source : ADAF. Les chiffres MC² s'arrêtent fin 2019, date à laquelle l'ADAF a cessé le suivi de ce réseau.",
+  fr: "Source : ADAF. Les chiffres MC² s'arrêtent fin 2019, date à laquelle ADAF a cessé le suivi de ce réseau.",
   en: "Source: ADAF. MC² figures stop at the end of 2019, when ADAF stopped following that network.",
 }
 
@@ -255,7 +255,7 @@ export const FLAGSHIP = {
     en: "MUFFA is a network of microfinance institutions created and managed by women, on the principle of “one woman, one vote”. It offers women on low incomes savings, credit, micro-insurance and money transfer, with support: financial education, advice and follow-up.",
   } satisfies Text,
   role: {
-    fr: "L'ADAF accompagne la création, la gestion et le contrôle de ses établissements.",
+    fr: "ADAF accompagne la création, la gestion et le contrôle de ses établissements.",
     en: "ADAF supports the creation, management and control of its institutions.",
   } satisfies Text,
   figures: [

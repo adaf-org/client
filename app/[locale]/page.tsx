@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: HomePageProps) {
 
   const descriptions = {
     en: "Advancing African Development through Empowerment & Action. ADAF empowers communities across Africa through inclusive finance, training, and development.",
-    fr: "Depuis 1992, l'ADAF aide les populations du Cameroun à bâtir elles-mêmes leur développement : microfinance de proximité, coopératives agricoles, formation et recherche.",
+    fr: "Depuis 1992, ADAF aide les populations du Cameroun à bâtir elles-mêmes leur développement : microfinance de proximité, coopératives agricoles, formation et recherche.",
   }
 
   const title = titles[locale as keyof typeof titles] ?? titles.en

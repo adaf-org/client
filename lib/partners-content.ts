@@ -31,7 +31,7 @@ export const NETWORK_DETAILS: Record<string, NetworkDetails> = {
   MUFFA: {
     // The CMS text, corrected: MUFFA is a network of microfinance institutions (ADAF, Dec 2026).
     description: {
-      fr: "Réseau d'établissements de microfinance de 1re catégorie créé en 1998 à l'initiative du Women Investment Club (WINC), la MUFFA-Cameroun est gérée par des femmes et sert les femmes à faibles revenus et du secteur informel. Avec l'assistance technique de l'ADAF et le parrainage d'Afriland First Bank, ses 15 unités dans 5 régions touchent 148 176 personnes.",
+      fr: "Réseau d'établissements de microfinance de 1re catégorie créé en 1998 à l'initiative du Women Investment Club (WINC), la MUFFA-Cameroun est gérée par des femmes et sert les femmes à faibles revenus et du secteur informel. Avec l'assistance technique d'ADAF et le parrainage d'Afriland First Bank, ses 15 unités dans 5 régions touchent 148 176 personnes.",
       en: "A network of first-category microfinance institutions founded in 1998 on the initiative of the Women Investment Club (WINC), MUFFA-Cameroon is run by women and serves low-income women and those in the informal sector. With technical assistance from ADAF and sponsorship from Afriland First Bank, its 15 units in 5 regions reach 148,176 people.",
     },
     figures: FLAGSHIP.figures,
@@ -44,7 +44,7 @@ export const NETWORK_DETAILS: Record<string, NetworkDetails> = {
   MC2: {
     // The CMS text, corrected: the MC² are rural development mutuals, not microbanks (ADAF, Dec 2026).
     description: {
-      fr: "Mutuelles de développement rural créées et gérées par les populations locales, les MC² ont été développées avec l'assistance technique de l'ADAF et le parrainage d'Afriland First Bank. Fin 2019, le réseau comptait 125 MC² dans les 10 régions du Cameroun et touchait près de 3 millions de personnes.",
+      fr: "Mutuelles de développement rural créées et gérées par les populations locales, les MC² ont été développées avec l'assistance technique d'ADAF et le parrainage d'Afriland First Bank. Fin 2019, le réseau comptait 125 MC² dans les 10 régions du Cameroun et touchait près de 3 millions de personnes.",
       en: "Rural development mutuals created and run by local communities, the MC² were developed with technical assistance from ADAF and sponsorship from Afriland First Bank. By the end of 2019, the network had 125 MC² across Cameroon's 10 regions, reaching nearly 3 million people.",
     },
     projectSlug: "mc2",
@@ -85,7 +85,7 @@ export const PARTNER_PROFILES: Record<string, PartnerProfile> = {
     kind: { fr: "Banque", en: "Bank" },
     // ADAF deck, slides 11: sponsor of the MC² and MUFFA networks.
     description: {
-      fr: "Parraine les réseaux MC² et MUFFA, que l'ADAF accompagne sur le plan technique.",
+      fr: "Parraine les réseaux MC² et MUFFA, qu'ADAF accompagne sur le plan technique.",
       en: "Sponsors the MC² and MUFFA networks, to which ADAF provides technical assistance.",
     },
     website: "https://www.afrilandfirstbank.com",
@@ -122,7 +122,7 @@ export const PARTNER_PROFILES: Record<string, PartnerProfile> = {
     // ADAF (15 Dec 2026): a partner in education and research. Its own site (site.univ-yaounde2.org)
     // calls it the "Technopole des Sciences Sociales et de l'Innovation Technologique", in Soa.
     description: {
-      fr: "Basée à Soa, près de Yaoundé, cette technopole des sciences sociales et de l'innovation technologique est partenaire de l'ADAF pour l'enseignement et la recherche.",
+      fr: "Basée à Soa, près de Yaoundé, cette technopole des sciences sociales et de l'innovation technologique est partenaire d'ADAF pour l'enseignement et la recherche.",
       en: "Based in Soa, near Yaoundé, this hub for the social sciences and technological innovation is ADAF's partner in education and research.",
     },
     website: "https://site.univ-yaounde2.org",

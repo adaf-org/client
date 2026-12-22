@@ -42,7 +42,7 @@ export const FOUNDER: {
   bio: {
     fr:
       "Né en 1948 à Baham, dans l'Ouest du Cameroun, K. Fokam est docteur en sciences de gestion de l'université de Bordeaux. " +
-      "Banquier et entrepreneur, il fonde en 1986 la banque qui deviendra Afriland First Bank, puis crée l'ADAF en 1992 et conçoit " +
+      "Banquier et entrepreneur, il fonde en 1986 la banque qui deviendra Afriland First Bank, puis crée ADAF en 1992 et conçoit " +
       "le modèle MC² (Grenier de la communauté), dont la première unité voit le jour la même année. " +
       "Il a également fondé le PKFokam Institute of Excellence, consacré à la formation des jeunes talents africains.",
     en:

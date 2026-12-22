@@ -13,7 +13,7 @@ type Text = Record<Locale, string>
 export const IDENTITY = {
   /** Deck, slide 3. */
   definition: {
-    fr: "L'ADAF (Appropriate Development for Africa Foundation) est une association à but non lucratif, au service de la microfinance et du développement durable.",
+    fr: "ADAF (Appropriate Development for Africa Foundation) est une association à but non lucratif, au service de la microfinance et du développement durable.",
     en: "ADAF (Appropriate Development for Africa Foundation) is a not-for-profit association working for microfinance and sustainable development.",
   } satisfies Text,
   /** Deck, slide 6. */
@@ -23,7 +23,7 @@ export const IDENTITY = {
   } satisfies Text,
   /** Under the head office photo (ADAF's own, from the deck). */
   officeCaption: {
-    fr: "Le siège de l'ADAF, nouvelle route Bastos, à Yaoundé.",
+    fr: "Le siège d'ADAF, nouvelle route Bastos, à Yaoundé.",
     en: "ADAF's head office on the Nouvelle route Bastos, Yaoundé.",
   } satisfies Text,
   facts: [
@@ -53,14 +53,14 @@ export const MILESTONES: Milestone[] = [
   {
     year: 1992,
     text: {
-      fr: "Création de l'ADAF. La première MC² ouvre ses portes : une mutuelle de développement rural créée et gérée par la population, avec l'assistance technique de l'ADAF.",
+      fr: "Création d'ADAF. La première MC² ouvre ses portes : une mutuelle de développement rural créée et gérée par la population, avec l'assistance technique d'ADAF.",
       en: "ADAF is founded. The first MC² opens: a rural development mutual created and run by local people, with ADAF's technical support.",
     },
   },
   {
     year: 1994,
     text: {
-      fr: "Le ministère de l'Administration territoriale autorise l'ADAF à exercer au Cameroun.",
+      fr: "Le ministère de l'Administration territoriale autorise ADAF à exercer au Cameroun.",
       en: "The Ministry of Territorial Administration authorises ADAF to operate in Cameroon.",
     },
   },
@@ -74,7 +74,7 @@ export const MILESTONES: Milestone[] = [
   {
     year: 2019,
     text: {
-      fr: "Le réseau MC² compte 125 mutuelles de développement rural dans les 10 régions et touche près de 3 millions de personnes. Sur directive de la COBAC, l'ADAF en arrête le suivi et se consacre au réseau MUFFA.",
+      fr: "Le réseau MC² compte 125 mutuelles de développement rural dans les 10 régions et touche près de 3 millions de personnes. Sur directive de la COBAC, ADAF en arrête le suivi et se consacre au réseau MUFFA.",
       en: "The MC² network has 125 rural development mutuals in all 10 regions and reaches nearly 3 million people. Following a COBAC directive, ADAF stops monitoring it and focuses on the MUFFA network.",
     },
   },

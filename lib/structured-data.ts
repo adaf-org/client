@@ -9,7 +9,7 @@ import { localeInfo, type Locale } from "@/lib/i18n"
 
 /** ADAF in one sentence: the structured data's description and the site's default meta description. */
 export const SITE_DESCRIPTION: Record<Locale, string> = {
-  fr: "Association à but non lucratif fondée au Cameroun en 1992, l'ADAF œuvre pour un développement endogène porté par les populations, notamment par la microfinance (réseaux MC² et MUFFA).",
+  fr: "Association à but non lucratif fondée au Cameroun en 1992, ADAF œuvre pour un développement endogène porté par les populations, notamment par la microfinance (réseaux MC² et MUFFA).",
   en: "A non-profit association founded in Cameroon in 1992, ADAF works for home-grown development driven by local people, notably through microfinance (the MC² and MUFFA networks).",
 }
 

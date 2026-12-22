@@ -28,13 +28,15 @@ export interface LegalReview {
   updatedOn: string | null
 }
 
-const VALIDATED_15_DEC: LegalReview = { status: "validated", updatedOn: "2026-12-15" }
+// Validated by ADAF on 15 December 2026; reworded on 22 December to write "ADAF" without
+// the article ("l'ADAF" → "ADAF"), as ADAF does, approved for the site on that day.
+const VALIDATED_22_DEC: LegalReview = { status: "validated", updatedOn: "2026-12-22" }
 
 export const LEGAL_REVIEW: Record<LegalKey, LegalReview> = {
-  legalNotice: VALIDATED_15_DEC,
-  privacy: VALIDATED_15_DEC,
-  terms: VALIDATED_15_DEC,
-  cookies: VALIDATED_15_DEC,
+  legalNotice: VALIDATED_22_DEC,
+  privacy: VALIDATED_22_DEC,
+  terms: VALIDATED_22_DEC,
+  cookies: VALIDATED_22_DEC,
   // Written on 16 December 2026, not yet seen by ADAF.
   accessibility: { status: "draft", updatedOn: null },
 }
@@ -75,7 +77,7 @@ const WCAG_URL = "https://www.w3.org/TR/WCAG22/"
 const fr: Record<LegalKey, LegalDocument> = {
   legalNotice: {
     title: "Mentions légales",
-    description: "Qui édite et héberge le site de l'ADAF, et les règles de réutilisation de ses contenus.",
+    description: "Qui édite et héberge le site d'ADAF, et les règles de réutilisation de ses contenus.",
     sections: [
       {
         heading: "Éditeur du site",
@@ -105,19 +107,19 @@ const fr: Record<LegalKey, LegalDocument> = {
         blocks: [
           p("Le site est hébergé par Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis (vercel.com)."),
           p(
-            "Les contenus éditoriaux sont gérés au moyen d'un logiciel de gestion de contenu installé sur un serveur loué auprès de Hostinger (hostinger.com), qui fournit aussi la messagerie de l'ADAF. Les images sont stockées et diffusées par Cloudinary (cloudinary.com).",
+            "Les contenus éditoriaux sont gérés au moyen d'un logiciel de gestion de contenu installé sur un serveur loué auprès de Hostinger (hostinger.com), qui fournit aussi la messagerie d'ADAF. Les images sont stockées et diffusées par Cloudinary (cloudinary.com).",
           ),
         ],
       },
       {
         heading: "Conception et réalisation",
-        blocks: [p("Le site est conçu et développé en interne par l'ADAF.")],
+        blocks: [p("Le site est conçu et développé en interne par ADAF.")],
       },
       {
         heading: "Propriété intellectuelle",
         blocks: [
           p(
-            "Les textes, logos, photographies, graphismes et documents publiés sur ce site sont la propriété de l'ADAF ou de ses partenaires, ou sont utilisés avec l'autorisation de leurs auteurs. Toute reproduction, représentation ou diffusion, totale ou partielle, sans l'autorisation écrite préalable de l'ADAF est interdite, sauf courte citation mentionnant la source.",
+            "Les textes, logos, photographies, graphismes et documents publiés sur ce site sont la propriété d'ADAF ou de ses partenaires, ou sont utilisés avec l'autorisation de leurs auteurs. Toute reproduction, représentation ou diffusion, totale ou partielle, sans l'autorisation écrite préalable d'ADAF est interdite, sauf courte citation mentionnant la source.",
           ),
           p("Les logos des partenaires appartiennent à leurs titulaires respectifs et ne sont reproduits qu'avec leur accord."),
           p(
@@ -131,7 +133,7 @@ const fr: Record<LegalKey, LegalDocument> = {
         heading: "Liens vers d'autres sites",
         blocks: [
           p(
-            "Le site peut contenir des liens vers des sites tiers (partenaires, réseaux sociaux). L'ADAF n'exerce aucun contrôle sur ces sites et n'est pas responsable de leur contenu ni de leurs pratiques en matière de données personnelles.",
+            "Le site peut contenir des liens vers des sites tiers (partenaires, réseaux sociaux). ADAF n'exerce aucun contrôle sur ces sites et n'est pas responsable de leur contenu ni de leurs pratiques en matière de données personnelles.",
           ),
         ],
       },
@@ -139,7 +141,7 @@ const fr: Record<LegalKey, LegalDocument> = {
         heading: "Responsabilité",
         blocks: [
           p(
-            "L'ADAF s'efforce de publier des informations exactes et à jour, mais ne peut garantir l'absence d'erreur ou d'omission. Les chiffres présentés sont datés et sourcés. Pour signaler une erreur, écrivez à ",
+            "ADAF s'efforce de publier des informations exactes et à jour, mais ne peut garantir l'absence d'erreur ou d'omission. Les chiffres présentés sont datés et sourcés. Pour signaler une erreur, écrivez à ",
             mail,
             ".",
           ),
@@ -170,13 +172,13 @@ const fr: Record<LegalKey, LegalDocument> = {
 
   privacy: {
     title: "Politique de confidentialité",
-    description: "Quelles données personnelles le site de l'ADAF traite, pourquoi, combien de temps, et comment exercer vos droits.",
+    description: "Quelles données personnelles le site d'ADAF traite, pourquoi, combien de temps, et comment exercer vos droits.",
     sections: [
       {
         heading: "Objet",
         blocks: [
           p(
-            "L'ADAF attache une grande importance à la protection de la vie privée des personnes qui visitent son site. Cette politique explique quelles données personnelles le site traite, pourquoi, pendant combien de temps, et comment exercer vos droits. Elle s'applique dans le respect de la loi n° 2024/017 du 23 décembre 2024 relative à la protection des données à caractère personnel au Cameroun et de la loi n° 2010/012 du 21 décembre 2010 relative à la cybersécurité et la cybercriminalité au Cameroun.",
+            "ADAF attache une grande importance à la protection de la vie privée des personnes qui visitent son site. Cette politique explique quelles données personnelles le site traite, pourquoi, pendant combien de temps, et comment exercer vos droits. Elle s'applique dans le respect de la loi n° 2024/017 du 23 décembre 2024 relative à la protection des données à caractère personnel au Cameroun et de la loi n° 2010/012 du 21 décembre 2010 relative à la cybersécurité et la cybercriminalité au Cameroun.",
           ),
         ],
       },
@@ -194,7 +196,7 @@ const fr: Record<LegalKey, LegalDocument> = {
         heading: "Données traitées",
         blocks: [
           p(
-            "Le site ne demande la création d'aucun compte et ne traite aucun paiement. Les messages et les fichiers envoyés par ses formulaires sont transmis par e-mail à la messagerie de l'ADAF : le site lui-même n'en garde aucune copie et ne les publie pas. Il traite uniquement les données suivantes :",
+            "Le site ne demande la création d'aucun compte et ne traite aucun paiement. Les messages et les fichiers envoyés par ses formulaires sont transmis par e-mail à la messagerie d'ADAF : le site lui-même n'en garde aucune copie et ne les publie pas. Il traite uniquement les données suivantes :",
           ),
           {
             table: {
@@ -232,7 +234,7 @@ const fr: Record<LegalKey, LegalDocument> = {
                   cell("Vous affichez une carte (page Contact, pages projets)"),
                   cell("Adresse IP, transmise par votre navigateur aux serveurs d'OpenStreetMap pour charger les fonds de carte"),
                   cell("Afficher la carte"),
-                  cell("Selon la politique de la Fondation OpenStreetMap ; l'ADAF ne reçoit pas ces données"),
+                  cell("Selon la politique de la Fondation OpenStreetMap ; ADAF ne reçoit pas ces données"),
                 ],
                 [
                   cell("Vous consultez le site"),
@@ -262,7 +264,7 @@ const fr: Record<LegalKey, LegalDocument> = {
           list(
             "Formulaire de contact et propositions (partenariat, bénévolat) : votre demande, exprimée en envoyant le message. Ne communiquez que les informations nécessaires à votre demande.",
             "Candidatures : votre consentement, donné en cochant la case prévue avant l'envoi, et les démarches préalables à un éventuel contrat. Vous pouvez retirer votre candidature à tout moment.",
-            "Cartes, mesure de performance et journaux techniques : l'intérêt légitime de l'ADAF à présenter ses implantations et à faire fonctionner un site rapide et sûr.",
+            "Cartes, mesure de performance et journaux techniques : l'intérêt légitime d'ADAF à présenter ses implantations et à faire fonctionner un site rapide et sûr.",
           ),
         ],
       },
@@ -270,11 +272,11 @@ const fr: Record<LegalKey, LegalDocument> = {
         heading: "Destinataires",
         blocks: [
           p(
-            "Vos données sont destinées aux seules personnes de l'ADAF chargées de traiter votre demande ou votre candidature. Elles ne sont ni vendues, ni louées, ni cédées à des fins commerciales. Les prestataires techniques suivants y ont accès pour le compte de l'ADAF, dans la limite de leur mission :",
+            "Vos données sont destinées aux seules personnes d'ADAF chargées de traiter votre demande ou votre candidature. Elles ne sont ni vendues, ni louées, ni cédées à des fins commerciales. Les prestataires techniques suivants y ont accès pour le compte d'ADAF, dans la limite de leur mission :",
           ),
           list(
             "Vercel Inc. (États-Unis) : hébergement du site, traitement des formulaires au moment de l'envoi, mesure de performance ;",
-            "Hostinger (hostinger.com) : messagerie de l'ADAF, qui reçoit et conserve les messages des formulaires et leurs pièces jointes ;",
+            "Hostinger (hostinger.com) : messagerie d'ADAF, qui reçoit et conserve les messages des formulaires et leurs pièces jointes ;",
             "Cloudinary (États-Unis) : diffusion des images du site ;",
             "Fondation OpenStreetMap (Royaume-Uni) : fonds de carte, qui reçoit l'adresse IP des personnes qui affichent une carte.",
           ),
@@ -284,7 +286,7 @@ const fr: Record<LegalKey, LegalDocument> = {
         heading: "Transferts hors du Cameroun",
         blocks: [
           p(
-            "Ces prestataires peuvent traiter des données hors du Cameroun, notamment aux États-Unis, au Royaume-Uni et dans l'Union européenne. L'ADAF veille à ce que ces transferts soient encadrés conformément à la loi n° 2024/017 et à ce que les prestataires offrent des garanties de sécurité appropriées.",
+            "Ces prestataires peuvent traiter des données hors du Cameroun, notamment aux États-Unis, au Royaume-Uni et dans l'Union européenne. ADAF veille à ce que ces transferts soient encadrés conformément à la loi n° 2024/017 et à ce que les prestataires offrent des garanties de sécurité appropriées.",
           ),
         ],
       },
@@ -292,7 +294,7 @@ const fr: Record<LegalKey, LegalDocument> = {
         heading: "Sécurité",
         blocks: [
           p(
-            "Le site est accessible uniquement en connexion chiffrée (HTTPS). L'accès aux messages reçus et aux outils d'administration est réservé aux personnes habilitées. Aucun système n'étant infaillible, l'ADAF s'engage à vous informer et à informer l'autorité compétente en cas d'incident affectant vos données, dans les conditions prévues par la loi.",
+            "Le site est accessible uniquement en connexion chiffrée (HTTPS). L'accès aux messages reçus et aux outils d'administration est réservé aux personnes habilitées. Aucun système n'étant infaillible, ADAF s'engage à vous informer et à informer l'autorité compétente en cas d'incident affectant vos données, dans les conditions prévues par la loi.",
           ),
         ],
       },
@@ -332,13 +334,13 @@ const fr: Record<LegalKey, LegalDocument> = {
 
   terms: {
     title: "Conditions d'utilisation",
-    description: "Les règles d'utilisation du site de l'ADAF et de ses formulaires.",
+    description: "Les règles d'utilisation du site d'ADAF et de ses formulaires.",
     sections: [
       {
         heading: "Objet",
         blocks: [
           p(
-            "Les présentes conditions définissent les règles d'utilisation du site www.adaf-cm.com, édité par l'ADAF. En naviguant sur le site, vous acceptez ces conditions.",
+            "Les présentes conditions définissent les règles d'utilisation du site www.adaf-cm.com, édité par ADAF. En naviguant sur le site, vous acceptez ces conditions.",
           ),
         ],
       },
@@ -346,7 +348,7 @@ const fr: Record<LegalKey, LegalDocument> = {
         heading: "Accès au site",
         blocks: [
           p(
-            "Le site est accessible gratuitement, sans inscription. L'ADAF s'efforce de le maintenir accessible en permanence, mais peut en interrompre l'accès pour maintenance, mise à jour ou en cas de difficulté technique, sans que sa responsabilité puisse être engagée.",
+            "Le site est accessible gratuitement, sans inscription. ADAF s'efforce de le maintenir accessible en permanence, mais peut en interrompre l'accès pour maintenance, mise à jour ou en cas de difficulté technique, sans que sa responsabilité puisse être engagée.",
           ),
         ],
       },
@@ -354,7 +356,7 @@ const fr: Record<LegalKey, LegalDocument> = {
         heading: "Contenus",
         blocks: [
           p(
-            "Les informations publiées sur le site sont fournies à titre d'information générale sur l'ADAF, ses projets et ses partenaires. Elles ne constituent ni une offre ni un engagement contractuel, sauf mention contraire. Les chiffres sont datés et peuvent évoluer.",
+            "Les informations publiées sur le site sont fournies à titre d'information générale sur ADAF, ses projets et ses partenaires. Elles ne constituent ni une offre ni un engagement contractuel, sauf mention contraire. Les chiffres sont datés et peuvent évoluer.",
           ),
         ],
       },
@@ -370,7 +372,7 @@ const fr: Record<LegalKey, LegalDocument> = {
             "de données personnelles concernant d'autres personnes sans leur accord ;",
             "de fichiers qui ne sont pas les vôtres ou qui contiennent un programme malveillant.",
           ),
-          p("L'ADAF se réserve le droit de ne pas donner suite aux messages qui ne respectent pas ces règles."),
+          p("ADAF se réserve le droit de ne pas donner suite aux messages qui ne respectent pas ces règles."),
         ],
       },
       {
@@ -395,7 +397,7 @@ const fr: Record<LegalKey, LegalDocument> = {
         heading: "Liens",
         blocks: [
           p(
-            "Vous pouvez créer un lien vers la page d'accueil ou toute page du site, à condition que ce lien ne laisse pas croire à un partenariat qui n'existe pas et ne présente pas l'ADAF de façon trompeuse. L'ADAF n'est pas responsable des sites tiers vers lesquels le site renvoie.",
+            "Vous pouvez créer un lien vers la page d'accueil ou toute page du site, à condition que ce lien ne laisse pas croire à un partenariat qui n'existe pas et ne présente pas ADAF de façon trompeuse. ADAF n'est pas responsable des sites tiers vers lesquels le site renvoie.",
           ),
         ],
       },
@@ -403,7 +405,7 @@ const fr: Record<LegalKey, LegalDocument> = {
         heading: "Responsabilité",
         blocks: [
           p(
-            "L'ADAF ne saurait être tenue responsable des dommages résultant d'une utilisation du site non conforme aux présentes conditions, ni d'une interruption ou d'un dysfonctionnement indépendant de sa volonté.",
+            "ADAF ne saurait être tenue responsable des dommages résultant d'une utilisation du site non conforme aux présentes conditions, ni d'une interruption ou d'un dysfonctionnement indépendant de sa volonté.",
           ),
         ],
       },
@@ -421,7 +423,7 @@ const fr: Record<LegalKey, LegalDocument> = {
         heading: "Modification et droit applicable",
         blocks: [
           p(
-            "L'ADAF peut modifier ces conditions à tout moment ; la version applicable est celle publiée sur le site. Les présentes conditions sont soumises au droit camerounais. À défaut de règlement amiable, tout litige relèvera des juridictions compétentes de Yaoundé.",
+            "ADAF peut modifier ces conditions à tout moment ; la version applicable est celle publiée sur le site. Les présentes conditions sont soumises au droit camerounais. À défaut de règlement amiable, tout litige relèvera des juridictions compétentes de Yaoundé.",
           ),
         ],
       },
@@ -434,7 +436,7 @@ const fr: Record<LegalKey, LegalDocument> = {
 
   cookies: {
     title: "Politique relative aux cookies",
-    description: "Pourquoi le site de l'ADAF ne dépose aucun cookie, et comment gérer ceux des sites tiers.",
+    description: "Pourquoi le site d'ADAF ne dépose aucun cookie, et comment gérer ceux des sites tiers.",
     sections: [
       {
         heading: "Qu'est-ce qu'un cookie ?",
@@ -445,10 +447,10 @@ const fr: Record<LegalKey, LegalDocument> = {
         ],
       },
       {
-        heading: "Les cookies sur le site de l'ADAF",
+        heading: "Les cookies sur le site d'ADAF",
         blocks: [
           p(
-            "Le site de l'ADAF ne dépose aucun cookie. Il n'utilise ni cookie de mesure d'audience, ni cookie publicitaire, ni cookie de réseau social. C'est pourquoi aucun bandeau de consentement ne s'affiche.",
+            "Le site d'ADAF ne dépose aucun cookie. Il n'utilise ni cookie de mesure d'audience, ni cookie publicitaire, ni cookie de réseau social. C'est pourquoi aucun bandeau de consentement ne s'affiche.",
           ),
           list(
             "Le choix de la langue (français ou anglais) passe par l'adresse de la page (/fr ou /en) et par la langue de votre navigateur, sans cookie.",
@@ -465,7 +467,7 @@ const fr: Record<LegalKey, LegalDocument> = {
         heading: "Sites tiers",
         blocks: [
           p(
-            "Lorsque vous suivez un lien vers un site tiers (réseaux sociaux, sites de partenaires), ce site peut déposer ses propres cookies, selon sa propre politique. L'ADAF n'a pas de contrôle sur ces cookies.",
+            "Lorsque vous suivez un lien vers un site tiers (réseaux sociaux, sites de partenaires), ce site peut déposer ses propres cookies, selon sa propre politique. ADAF n'a pas de contrôle sur ces cookies.",
           ),
         ],
       },
@@ -473,7 +475,7 @@ const fr: Record<LegalKey, LegalDocument> = {
         heading: "Évolution",
         blocks: [
           p(
-            "Si l'ADAF ajoute à l'avenir un service qui dépose des cookies (par exemple une vidéo intégrée, un outil de dons en ligne ou une mesure d'audience), cette politique sera mise à jour et votre consentement sera demandé avant tout dépôt de cookie non nécessaire au fonctionnement du site.",
+            "Si ADAF ajoute à l'avenir un service qui dépose des cookies (par exemple une vidéo intégrée, un outil de dons en ligne ou une mesure d'audience), cette politique sera mise à jour et votre consentement sera demandé avant tout dépôt de cookie non nécessaire au fonctionnement du site.",
           ),
         ],
       },
@@ -490,13 +492,13 @@ const fr: Record<LegalKey, LegalDocument> = {
   accessibility: {
     title: "Accessibilité",
     description:
-      "Ce que l'ADAF fait pour que son site soit utilisable par tous, ce qui reste à améliorer, et comment signaler une difficulté.",
+      "Ce qu'ADAF fait pour que son site soit utilisable par tous, ce qui reste à améliorer, et comment signaler une difficulté.",
     sections: [
       {
         heading: "Notre engagement",
         blocks: [
           p(
-            "L'ADAF veut que son site soit utilisable par tous, y compris par les personnes en situation de handicap. Le site vise le niveau AA des ",
+            "ADAF veut que son site soit utilisable par tous, y compris par les personnes en situation de handicap. Le site vise le niveau AA des ",
             { href: WCAG_URL, text: "Règles pour l'accessibilité des contenus Web (WCAG) 2.2" },
             ", la référence internationale publiée par le W3C.",
           ),
@@ -519,7 +521,7 @@ const fr: Record<LegalKey, LegalDocument> = {
             "L'élément qui a le focus du clavier est toujours signalé visuellement.",
             "Les formulaires signalent les champs obligatoires, annoncent les erreurs et les relient aux champs concernés.",
             "Les animations s'arrêtent si vous avez demandé à votre appareil de les réduire.",
-            "Les cartes (bureau de l'ADAF, agences des projets) sont accompagnées de la même information en texte : l'adresse ou la liste des agences.",
+            "Les cartes (bureau d'ADAF, agences des projets) sont accompagnées de la même information en texte : l'adresse ou la liste des agences.",
           ),
         ],
       },
@@ -551,7 +553,7 @@ const fr: Record<LegalKey, LegalDocument> = {
             mail,
             " ou appelez le ",
             phone,
-            " en indiquant la page concernée et la difficulté rencontrée. L'ADAF vous répondra et vous transmettra l'information sous une autre forme. Vous pouvez aussi passer par la ",
+            " en indiquant la page concernée et la difficulté rencontrée. ADAF vous répondra et vous transmettra l'information sous une autre forme. Vous pouvez aussi passer par la ",
             { to: "contact", text: "page Contact" },
             ".",
           ),
@@ -1063,8 +1065,8 @@ export const LEGAL_UI: Record<
     updatedPending: "[date de mise en ligne]",
     draftTitle: "Projet en cours de validation",
     draft:
-      "Ce texte est un projet que l'ADAF n'a pas encore validé. Les passages surlignés restent à compléter ou à confirmer.",
-    pending: "À compléter ou confirmer par l'ADAF",
+      "Ce texte est un projet qu'ADAF n'a pas encore validé. Les passages surlignés restent à compléter ou à confirmer.",
+    pending: "À compléter ou confirmer par ADAF",
     translation: null,
   },
   en: {

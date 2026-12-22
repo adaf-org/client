@@ -52,7 +52,7 @@ export const CONTACT_PHOTO: { src: string; alt: Record<Locale, string>; sourceUr
 export const BUILDING_PHOTO: { src: string; alt: Record<Locale, string>; focus: string } = {
   src: "/images/contact/building.jpg",
   alt: {
-    fr: "Le siège de l'ADAF à Yaoundé : un immeuble de quatre étages à façade grise et vitrée",
+    fr: "Le siège d'ADAF à Yaoundé : un immeuble de quatre étages à façade grise et vitrée",
     en: "ADAF's head office in Yaoundé: a four-storey building with a grey and glass front",
   },
   focus: "50% 25%",
