@@ -7,6 +7,7 @@ import { REGIONS } from "@/lib/cameroon-regions"
 import type { Dictionary } from "@/lib/dictionaries"
 import { figureSuffix } from "@/lib/home-content"
 import { IMPACT_DATES, IMPACT_HEADER_PHOTO, IMPACT_PHOTOS, IMPACT_PROJECTS, regionPresence } from "@/lib/impact"
+import { projectName } from "@/lib/projects"
 import type { Locale } from "@/lib/i18n"
 import { href } from "@/lib/routes"
 import { typeset } from "@/lib/typography"
@@ -136,7 +137,7 @@ export function Impact({ dict, locale }: Readonly<ImpactProps>) {
                   <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div>
                       <h3 id={`${project.slug}-title`} className="text-3xl md:text-4xl">
-                        {project.name}
+                        {projectName(project, locale)}
                       </h3>
                       {project.fullName && <p className="mt-1 text-muted-ink">{project.fullName[locale]}</p>}
                       {asOf && (
@@ -150,7 +151,7 @@ export function Impact({ dict, locale }: Readonly<ImpactProps>) {
                       href={href(locale, "projects", project.slug)}
                       className="shrink-0 font-semibold text-heart-ink underline underline-offset-4 hover:no-underline sm:mt-2"
                     >
-                      {labels.see_project.replace("{name}", project.name)}
+                      {labels.see_project.replace("{name}", projectName(project, locale))}
                     </Link>
                   </header>
 

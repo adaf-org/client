@@ -8,7 +8,7 @@ import type { Dictionary } from "@/lib/dictionaries"
 import { figureSuffix } from "@/lib/home-content"
 import type { Locale } from "@/lib/i18n"
 import { MUFFA_AGENCIES } from "@/lib/muffa"
-import { PROJECTS, type Project } from "@/lib/projects"
+import { PROJECTS, projectName, type Project } from "@/lib/projects"
 import { href } from "@/lib/routes"
 import { typeset } from "@/lib/typography"
 import { cn } from "@/lib/utils"
@@ -56,12 +56,12 @@ export function ProjectDetail({ project, dict, locale }: Readonly<ProjectDetailP
             items={[
               { label: dict.navigation.home, href: href(locale, "home") },
               { label: dict.navigation.projects, href: href(locale, "projects") },
-              { label: project.name },
+              { label: projectName(project, locale) },
             ]}
           />
           <div className="mt-8 grid gap-10 md:grid-cols-12 md:gap-12">
             <div className="md:col-span-7">
-              <h1 className="text-5xl leading-[1.04] tracking-[-0.02em] lg:text-7xl">{project.name}</h1>
+              <h1 className="text-5xl leading-[1.04] tracking-[-0.02em] lg:text-7xl">{projectName(project, locale)}</h1>
               {project.fullName && <p className="mt-4 text-xl text-muted-ink md:text-2xl">{project.fullName[locale]}</p>}
               <p className="mt-8 max-w-[38rem] text-lg md:text-xl">{typeset(project.summary[locale])}</p>
             </div>

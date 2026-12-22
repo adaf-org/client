@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/ds/PageHeader"
 import { Section } from "@/components/ds/Section"
 import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
-import { PROJECTS, type Project } from "@/lib/projects"
+import { PROJECTS, projectName, type Project } from "@/lib/projects"
 import { href } from "@/lib/routes"
 import { typeset } from "@/lib/typography"
 
@@ -48,7 +48,7 @@ export function ProjectsIndex({ dict, locale }: Readonly<{ dict: Dictionary; loc
                       href={href(locale, "projects", project.slug)}
                       className="after:absolute after:inset-0 group-hover:underline"
                     >
-                      {project.name}
+                      {projectName(project, locale)}
                     </Link>
                   </h2>
                   {project.fullName && <p className="mt-1 text-base text-muted-ink">{project.fullName[locale]}</p>}

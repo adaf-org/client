@@ -172,8 +172,8 @@ export const FIELDS: Field[] = [
     image: "field-education",
     title: { fr: "Technologie et éducation", en: "Technology and education" },
     text: {
-      fr: "Formation et recherche en ingénierie, management et développement avec le PKFokam Institute of Excellence, et formation des jeunes aux métiers du bois et aux métiers techniques.",
-      en: "Training and research in engineering, management and development with the PKFokam Institute of Excellence, and training young people in woodwork and technical trades.",
+      fr: "Formation des agents des MC² et des MUFFA ; formation et recherche en ingénierie, management et développement avec le PKFokam Institute of Excellence ; formation des jeunes aux métiers du bois et aux métiers techniques.",
+      en: "Training MC² and MUFFA staff; training and research in engineering, management and development with the PKFokam Institute of Excellence; training young people in woodwork and technical trades.",
     },
     morePhotos: [
       "/images/about/why-2.jpg",
@@ -181,11 +181,13 @@ export const FIELDS: Field[] = [
     ],
     facts: {
       fr: [
+        "Formation initiale des agents MC² et MUFFA",
         "PKFokam Institute of Excellence",
         "Ingénierie, management et développement",
         "Métiers du bois et métiers techniques",
       ],
       en: [
+        "Initial training for MC² and MUFFA staff",
         "PKFokam Institute of Excellence",
         "Engineering, management and development",
         "Woodwork and technical trades",
@@ -222,8 +224,8 @@ export const FIELDS: Field[] = [
     image: "field-research",
     title: { fr: "Recherche et conseil", en: "Research and consulting" },
     text: {
-      fr: "Études sur la microfinance, la micro-assurance et le développement ; études de faisabilité et d'impact, plans d'affaires et conception de produits financiers.",
-      en: "Studies on microfinance, micro-insurance and development; feasibility and impact studies, business plans and financial product design.",
+      fr: "Études sur la microfinance, la micro-assurance et le développement ; études de faisabilité et d'impact, enquêtes de satisfaction auprès des membres des MC² et des MUFFA, notation annuelle des MC², plans d'affaires et conception de produits financiers.",
+      en: "Studies on microfinance, micro-insurance and development; feasibility and impact studies, satisfaction surveys of MC² and MUFFA members, yearly ratings of the MC², business plans and financial product design.",
     },
     morePhotos: [
       "/images/about/why-5.jpg",
@@ -233,11 +235,15 @@ export const FIELDS: Field[] = [
       fr: [
         "Microfinance, micro-assurance et développement",
         "Études de faisabilité et d'impact",
+        "Enquêtes de satisfaction auprès des membres",
+        "Notation annuelle des performances des MC²",
         "Plans d'affaires et produits financiers",
       ],
       en: [
         "Microfinance, micro-insurance and development",
         "Feasibility and impact studies",
+        "Member satisfaction surveys",
+        "Yearly performance ratings of the MC²",
         "Business plans and financial products",
       ],
     },

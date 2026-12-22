@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import type { Locale } from "@/lib/i18n"
-import type { Project } from "@/lib/projects"
+import { projectName, type Project } from "@/lib/projects"
 import { href } from "@/lib/routes"
 import { cn } from "@/lib/utils"
 
@@ -23,7 +23,7 @@ export function ProjectLinks({
               <Image src={project.photos[0].src} alt="" fill sizes="96px" className="object-cover" />
             </span>
             <span>
-              <span className="block text-2xl font-bold group-hover:underline">{project.name}</span>
+              <span className="block text-2xl font-bold group-hover:underline">{projectName(project, locale)}</span>
               {project.fullName && <span className="mt-1 block text-base text-muted-ink">{project.fullName[locale]}</span>}
             </span>
           </Link>
