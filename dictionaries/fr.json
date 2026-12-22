@@ -504,6 +504,8 @@
     },
     "copy": "Copier : {field}",
     "copied": "Copié : {field}",
+    "copy_button": "Copier",
+    "copied_button": "Copié",
     "after_title": "Après votre don",
     "receipt_title": "Recevoir un reçu",
     "notify_title": "Nous prévenir",

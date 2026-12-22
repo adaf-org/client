@@ -6,13 +6,14 @@ import { PhotoHeader } from "@/components/ds/PhotoHeader"
 import { Section } from "@/components/ds/Section"
 import { Button } from "@/components/ui/button"
 import type { Dictionary } from "@/lib/dictionaries"
-import { compact, type DonateContent, type DonateMethod } from "@/lib/donate-content"
+import { compact, type BankTransfer, type DonateContent, type DonateMethod, type MobileMoney } from "@/lib/donate-content"
 import { DONATE_AFTER_PHOTO, DONATE_HEADER_PHOTO } from "@/lib/donate-photos"
 import type { Locale } from "@/lib/i18n"
 import { formatDay } from "@/lib/opportunities"
 import { href } from "@/lib/routes"
 import { typeset } from "@/lib/typography"
 import { cn } from "@/lib/utils"
+import { CardChip, Guilloche } from "./CardArt"
 import { CopyValue } from "./CopyValue"
 
 type Labels = Dictionary["donate"]
@@ -45,25 +46,139 @@ function fillIn(text: string, token: string, node: ReactNode): ReactNode {
   )
 }
 
-/** One detail: its name, the value as written on a bank document, and a copy button. */
-function Detail({ labels, field, value }: Readonly<{ labels: Labels; field: FieldKey; value: string }>) {
+/** Names and banks are copied as written; numbers and codes without their display spaces. */
+const copiedForm = (field: FieldKey, value: string) =>
+  field === "holder" || field === "bank" || field === "account_name" ? value : compact(value)
+
+function Copy({
+  labels,
+  field,
+  value,
+  tone,
+}: Readonly<{ labels: Labels; field: FieldKey; value: string; tone?: "light" | "dark" }>) {
   const name = labels.fields[field]
   return (
+    <CopyValue
+      value={copiedForm(field, value)}
+      label={labels.copy.replace("{field}", name)}
+      copiedLabel={labels.copied.replace("{field}", name)}
+      buttonText={labels.copy_button}
+      copiedText={labels.copied_button}
+      tone={tone}
+    />
+  )
+}
+
+/** One detail: its name, the value as written on a bank document, and a copy button. */
+function Detail({ labels, field, value }: Readonly<{ labels: Labels; field: FieldKey; value: string }>) {
+  return (
     <div className="border-t border-line py-4 first:border-t-0 first:pt-0 last:pb-0">
-      <dt className="text-sm font-semibold text-muted-ink">{name}</dt>
+      <dt className="text-sm font-semibold text-muted-ink">{labels.fields[field]}</dt>
       <dd className="mt-1 grid grid-cols-[1fr_auto] items-center gap-x-3">
         <span className="text-lg font-semibold tabular-nums text-ink break-words">{value}</span>
-        <CopyValue
-          value={field === "holder" || field === "bank" || field === "account_name" ? value : compact(value)}
-          label={labels.copy.replace("{field}", name)}
-          copiedLabel={labels.copied.replace("{field}", name)}
-        />
+        <Copy labels={labels} field={field} value={value} />
       </dd>
     </div>
   )
 }
 
-/** Rows the bank card spans on wide screens: one per Mobile Money card beside it. */
+/** Account numbers, set like the embossed number of a bank card: tabular figures, opened up. */
+const numberClass = "font-semibold tabular-nums tracking-[0.06em] break-words"
+
+/**
+ * Each operator's colour and logo, which donors recognise from their phones; dark ink reads
+ * on both colours. The logos sit on a white badge: half of Orange Money's mark is orange.
+ * Logos from Wikimedia Commons (public domain as simple logos; still the operators'
+ * trademarks, shown only to say the service can be used): "Logo Orange Money.svg" and
+ * "MTN 2022 logo.svg" (MTN's brand mark; Commons has no MoMo-specific one). Width and
+ * height keep each file's proportions.
+ */
+const OPERATORS: Record<MobileMoney["operator"], { band: string; logo: string; width: number; height: number }> = {
+  orange_money: { band: "bg-[#ff7900]", logo: "/images/donate/logos/orange-money.svg", width: 105, height: 28 },
+  mtn_momo: { band: "bg-[#ffcc00]", logo: "/images/donate/logos/mtn.svg", width: 64, height: 32 },
+}
+
+const tileClass =
+  "overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgb(0_0_0/0.05),0_16px_40px_-16px_rgb(109_13_20/0.25)] ring-1 ring-line"
+
+/** Bank transfer: a bank card face in ADAF red across the top, with the RIB on it, then the details for transfers from abroad. */
+function BankCard({ method, labels, className }: Readonly<{ method: BankTransfer; labels: Labels; className?: string }>) {
+  return (
+    <li className={cn("flex flex-col self-start", tileClass, className)}>
+      <div className="@container relative isolate overflow-hidden rounded-b-2xl bg-brand-deep px-6 pt-6 pb-7 text-white sm:px-8 sm:pt-8">
+        <Guilloche className="absolute inset-0 -z-10 size-full text-[#e9c97a] opacity-30" />
+        <div className="flex items-start justify-between gap-4">
+          <h3 className="text-2xl text-white">{labels.bank_title}</h3>
+          <CardChip className="h-9 w-12 shrink-0" />
+        </div>
+        <dl className="mt-10 sm:mt-14">
+          <dt className="text-brand-200">{labels.fields.rib}</dt>
+          <dd className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <span className={cn(numberClass, "text-[clamp(1.15rem,5.2cqi,1.65rem)] sm:whitespace-nowrap")}>
+              {method.rib}
+            </span>
+            <Copy labels={labels} field="rib" value={method.rib} tone="dark" />
+          </dd>
+          <dt className="sr-only">{labels.fields.bank}</dt>
+          <dd className="mt-8 text-lg font-semibold text-brand-200">{method.bank}</dd>
+        </dl>
+      </div>
+      <div className="flex flex-1 flex-col px-6 pt-6 pb-7 sm:px-8">
+        <p className="text-muted-ink">{typeset(labels.bank_intro)}</p>
+        <dl className="mt-5">
+          <Detail labels={labels} field="holder" value={method.holder} />
+          {method.iban && <Detail labels={labels} field="iban" value={method.iban} />}
+          {method.bic && <Detail labels={labels} field="bic" value={method.bic} />}
+        </dl>
+      </div>
+    </li>
+  )
+}
+
+/** Mobile Money: the operator's colour, the number to send to set large, then the name to check before confirming. */
+function MobileMoneyCard({ method, labels }: Readonly<{ method: MobileMoney; labels: Labels }>) {
+  // The number donors send to; a merchant code takes its place when there is no number.
+  const operator = OPERATORS[method.operator]
+  const main = method.number
+    ? ({ field: "number", value: method.number } as const)
+    : ({ field: "merchant_code", value: method.merchantCode ?? "" } as const)
+  return (
+    <li className={cn("flex flex-col", tileClass)}>
+      <div className={cn("px-6 pt-6 pb-7 text-ink sm:px-8", operator.band)}>
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <h3 className="text-2xl text-ink">{labels.operators[method.operator]}</h3>
+            <p className="mt-1">{typeset(labels.mobile_intro)}</p>
+          </div>
+          {/* The name is the heading beside it: the logo adds nothing for screen readers. */}
+          <span className="flex h-12 shrink-0 items-center rounded-lg bg-white px-3 shadow-[0_1px_3px_rgb(0_0_0/0.15)]">
+            <Image src={operator.logo} alt="" width={operator.width} height={operator.height} unoptimized />
+          </span>
+        </div>
+        <dl className="mt-6">
+          <dt className="font-semibold">{labels.fields[main.field]}</dt>
+          <dd className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <span className={cn(numberClass, "text-[1.6rem] sm:text-[2rem]")}>{main.value}</span>
+            <Copy labels={labels} field={main.field} value={main.value} />
+          </dd>
+        </dl>
+      </div>
+      <div className="flex flex-1 flex-col px-6 pt-6 pb-7 sm:px-8">
+        <dl className="mb-6">
+          {main.field === "number" && method.merchantCode && (
+            <Detail labels={labels} field="merchant_code" value={method.merchantCode} />
+          )}
+          <Detail labels={labels} field="account_name" value={method.holder} />
+        </dl>
+        <p className="mt-auto border-t border-line pt-5">
+          {fillIn(labels.holder_check, "name", <strong>{method.holder}</strong>)}
+        </p>
+      </div>
+    </li>
+  )
+}
+
+/** Rows the bank card spans on wide screens, one per Mobile Money card beside it, so they stack beside it. */
 const BANK_SPAN: Record<number, string> = {
   1: "",
   2: "lg:row-span-2",
@@ -75,42 +190,10 @@ const methodKey = (method: DonateMethod) =>
   method.kind === "bank" ? `bank-${compact(method.rib)}` : `${method.operator}-${method.number ?? method.merchantCode}`
 
 function MethodCard({ method, labels, className }: Readonly<{ method: DonateMethod; labels: Labels; className?: string }>) {
-  const title = method.kind === "bank" ? labels.bank_title : labels.operators[method.operator]
-  const intro = method.kind === "bank" ? labels.bank_intro : labels.mobile_intro
-
-  return (
-    <li
-      className={cn(
-        "flex flex-col",
-        cardClass,
-        className,
-      )}
-    >
-      <h3 className="text-2xl">{title}</h3>
-      <p className="mt-2 text-muted-ink">{typeset(intro)}</p>
-      <dl className="mt-6 mb-6">
-        {method.kind === "bank" ? (
-          <>
-            <Detail labels={labels} field="holder" value={method.holder} />
-            <Detail labels={labels} field="bank" value={method.bank} />
-            <Detail labels={labels} field="rib" value={method.rib} />
-            {method.iban && <Detail labels={labels} field="iban" value={method.iban} />}
-            {method.bic && <Detail labels={labels} field="bic" value={method.bic} />}
-          </>
-        ) : (
-          <>
-            {method.number && <Detail labels={labels} field="number" value={method.number} />}
-            {method.merchantCode && <Detail labels={labels} field="merchant_code" value={method.merchantCode} />}
-            <Detail labels={labels} field="account_name" value={method.holder} />
-          </>
-        )}
-      </dl>
-      {method.kind === "mobile_money" && (
-        <p className="mt-auto border-t border-line pt-5">
-          {fillIn(labels.holder_check, "name", <strong>{method.holder}</strong>)}
-        </p>
-      )}
-    </li>
+  return method.kind === "bank" ? (
+    <BankCard method={method} labels={labels} className={className} />
+  ) : (
+    <MobileMoneyCard method={method} labels={labels} />
   )
 }
 
@@ -124,7 +207,7 @@ export function Donate({ dict, locale, content, email, phone }: Readonly<DonateP
   const banks = content.methods.filter((method) => method.kind === "bank")
   const mobiles = content.methods.filter((method) => method.kind === "mobile_money")
   // One bank account beside the Mobile Money cards: the bank card spans their rows, so
-  // the stacked cards together are exactly as tall as it is (grid rows share the height).
+  // they stack beside it; it keeps its own height rather than stretching to theirs.
   const bankSpan = banks.length === 1 ? (BANK_SPAN[mobiles.length] ?? "") : ""
   const mail = email && (
     <a href={`mailto:${email}`} className={`${linkClass} break-all`}>

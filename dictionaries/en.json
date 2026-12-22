@@ -504,6 +504,8 @@
     },
     "copy": "Copy: {field}",
     "copied": "Copied: {field}",
+    "copy_button": "Copy",
+    "copied_button": "Copied",
     "after_title": "After your gift",
     "receipt_title": "Get a receipt",
     "notify_title": "Let us know",
