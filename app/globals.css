@@ -3,6 +3,8 @@
 /* Data-saver mode (lib/data-saver.ts): `saver:hidden` on a decorative photo
    collapses its box, and its lazy image is then never requested. */
 @custom-variant saver (&:where([data-saver] *));
+/* The opposite: photos are shown. For layouts that only hold with their photos. */
+@custom-variant photos (&:where(html:not([data-saver]) *));
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
 
