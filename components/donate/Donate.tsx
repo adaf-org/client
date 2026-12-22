@@ -9,7 +9,6 @@ import type { Dictionary } from "@/lib/dictionaries"
 import { compact, type BankTransfer, type DonateContent, type DonateMethod, type MobileMoney } from "@/lib/donate-content"
 import { DONATE_AFTER_PHOTO, DONATE_HEADER_PHOTO } from "@/lib/donate-photos"
 import type { Locale } from "@/lib/i18n"
-import { formatDay } from "@/lib/opportunities"
 import { href } from "@/lib/routes"
 import { typeset } from "@/lib/typography"
 import { cn } from "@/lib/utils"
@@ -86,16 +85,38 @@ function Detail({ labels, field, value }: Readonly<{ labels: Labels; field: Fiel
 const numberClass = "font-semibold tabular-nums tracking-[0.06em] break-words"
 
 /**
- * Each operator's colour and logo, which donors recognise from their phones; dark ink reads
- * on both colours. The logos sit on a white badge: half of Orange Money's mark is orange.
- * Logos from Wikimedia Commons (public domain as simple logos; still the operators'
+ * Each operator's colours and logo, which donors recognise from their phones. The logos sit
+ * straight on the card, as the operators show them. Orange Money's mark is black and orange,
+ * so its card is black, as in Orange's own branding, with the mark's version for dark
+ * backgrounds (black parts white, the orange arrow kept); MTN's black mark sits on its
+ * yellow. Logos from Wikimedia Commons (public domain as simple logos; still the operators'
  * trademarks, shown only to say the service can be used): "Logo Orange Money.svg" and
  * "MTN 2022 logo.svg" (MTN's brand mark; Commons has no MoMo-specific one). Width and
  * height keep each file's proportions.
  */
-const OPERATORS: Record<MobileMoney["operator"], { band: string; logo: string; width: number; height: number }> = {
-  orange_money: { band: "bg-[#ff7900]", logo: "/images/donate/logos/orange-money.svg", width: 105, height: 28 },
-  mtn_momo: { band: "bg-[#ffcc00]", logo: "/images/donate/logos/mtn.svg", width: 64, height: 32 },
+const OPERATORS: Record<
+  MobileMoney["operator"],
+  { band: string; label: string; copyTone: "light" | "dark"; logo: string; width: number; height: number; size: string }
+> = {
+  orange_money: {
+    band: "bg-black text-white",
+    // Orange's orange on black: 8.4:1.
+    label: "text-[#ff7900]",
+    copyTone: "dark",
+    logo: "/images/donate/logos/orange-money.svg",
+    width: 431,
+    height: 115,
+    size: "h-7 sm:h-9",
+  },
+  mtn_momo: {
+    band: "bg-[#ffcc00] text-ink",
+    label: "",
+    copyTone: "light",
+    logo: "/images/donate/logos/mtn.svg",
+    width: 1280,
+    height: 640,
+    size: "h-9 sm:h-12",
+  },
 }
 
 const tileClass =
@@ -105,22 +126,26 @@ const tileClass =
 function BankCard({ method, labels, className }: Readonly<{ method: BankTransfer; labels: Labels; className?: string }>) {
   return (
     <li className={cn("flex flex-col self-start", tileClass, className)}>
-      <div className="@container relative isolate overflow-hidden rounded-b-2xl bg-brand-deep px-6 pt-6 pb-7 text-white sm:px-8 sm:pt-8">
-        <Guilloche className="absolute inset-0 -z-10 size-full text-[#e9c97a] opacity-30" />
+      {/* Card face. Full width (phones, small tablets) it keeps a payment card's
+          proportions, 85.6 × 54 mm (ISO/IEC 7810 ID-1), growing only if its content
+          would not fit (320 px screens): no overflow clipping here, or it could not
+          grow, so the pattern is rounded itself. The RIB stays on one line. */}
+      <div className="@container relative isolate flex flex-col rounded-b-2xl bg-brand-deep px-5 pt-5 pb-5 text-white max-md:aspect-[85.6/54] sm:px-8 sm:pt-8 sm:pb-7">
+        <Guilloche className="absolute inset-0 -z-10 size-full rounded-b-2xl text-[#e9c97a] opacity-30" />
         <div className="flex items-start justify-between gap-4">
-          <h3 className="text-2xl text-white">{labels.bank_title}</h3>
-          <CardChip className="h-9 w-12 shrink-0" />
+          <h3 className="text-xl text-white sm:text-2xl">{labels.bank_title}</h3>
+          <CardChip className="h-8 w-11 shrink-0 sm:h-9 sm:w-12" />
         </div>
-        <dl className="mt-10 sm:mt-14">
-          <dt className="text-brand-200">{labels.fields.rib}</dt>
-          <dd className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <span className={cn(numberClass, "text-[clamp(1.15rem,5.2cqi,1.65rem)] sm:whitespace-nowrap")}>
-              {method.rib}
-            </span>
-            <Copy labels={labels} field="rib" value={method.rib} tone="dark" />
+        <dl className="mt-auto pt-4 md:pt-14">
+          <dt className="text-sm text-brand-200 sm:text-base">{labels.fields.rib}</dt>
+          <dd className={cn(numberClass, "mt-1 text-[clamp(0.8rem,5.3cqi,1.65rem)] whitespace-nowrap")}>
+            {method.rib}
           </dd>
           <dt className="sr-only">{labels.fields.bank}</dt>
-          <dd className="mt-8 text-lg font-semibold text-brand-200">{method.bank}</dd>
+          <dd className="mt-2 flex items-center justify-between gap-3 sm:mt-6">
+            <span className="font-semibold text-brand-200 sm:text-lg">{method.bank}</span>
+            <Copy labels={labels} field="rib" value={method.rib} tone="dark" />
+          </dd>
         </dl>
       </div>
       <div className="flex flex-1 flex-col px-6 pt-6 pb-7 sm:px-8">
@@ -144,32 +169,45 @@ function MobileMoneyCard({ method, labels }: Readonly<{ method: MobileMoney; lab
     : ({ field: "merchant_code", value: method.merchantCode ?? "" } as const)
   return (
     <li className={cn("flex flex-col", tileClass)}>
-      <div className={cn("px-6 pt-6 pb-7 text-ink sm:px-8", operator.band)}>
+      {/* Card face in the operator's colour, shaped like the bank card's: a payment
+          card's proportions while full width, growing only if its content would not fit. */}
+      <div
+        className={cn(
+          "@container relative flex flex-col rounded-b-2xl px-5 pt-5 pb-5 max-md:aspect-[85.6/54] sm:px-8 sm:pt-8 sm:pb-7",
+          operator.band,
+        )}
+      >
         <div className="flex items-start justify-between gap-4">
-          <div>
-            <h3 className="text-2xl text-ink">{labels.operators[method.operator]}</h3>
-            <p className="mt-1">{typeset(labels.mobile_intro)}</p>
-          </div>
+          <h3 className="text-lg text-inherit min-[400px]:text-xl sm:text-2xl">{labels.operators[method.operator]}</h3>
           {/* The name is the heading beside it: the logo adds nothing for screen readers. */}
-          <span className="flex h-12 shrink-0 items-center rounded-lg bg-white px-3 shadow-[0_1px_3px_rgb(0_0_0/0.15)]">
-            <Image src={operator.logo} alt="" width={operator.width} height={operator.height} unoptimized />
-          </span>
+          <Image
+            src={operator.logo}
+            alt=""
+            width={operator.width}
+            height={operator.height}
+            unoptimized
+            className={cn("w-auto shrink-0", operator.size)}
+          />
         </div>
-        <dl className="mt-6">
-          <dt className="font-semibold">{labels.fields[main.field]}</dt>
-          <dd className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <span className={cn(numberClass, "text-[1.6rem] sm:text-[2rem]")}>{main.value}</span>
-            <Copy labels={labels} field={main.field} value={main.value} />
+        <dl className="mt-auto pt-3 md:pt-10">
+          <dt className={cn("text-sm font-semibold sm:text-base", operator.label)}>{labels.fields[main.field]}</dt>
+          <dd className={cn(numberClass, "mt-1 text-[clamp(1.1rem,7.4cqi,2rem)] whitespace-nowrap")}>{main.value}</dd>
+          <dt className="sr-only">{labels.fields.account_name}</dt>
+          <dd className="mt-2 flex items-center justify-between gap-3 sm:mt-5">
+            <span className="font-semibold sm:text-lg">{method.holder}</span>
+            <Copy labels={labels} field={main.field} value={main.value} tone={operator.copyTone} />
           </dd>
         </dl>
       </div>
       <div className="flex flex-1 flex-col px-6 pt-6 pb-7 sm:px-8">
-        <dl className="mb-6">
+        <div className="mb-6">
+          <p className="text-muted-ink">{typeset(labels.mobile_intro)}</p>
           {main.field === "number" && method.merchantCode && (
-            <Detail labels={labels} field="merchant_code" value={method.merchantCode} />
+            <dl className="mt-5">
+              <Detail labels={labels} field="merchant_code" value={method.merchantCode} />
+            </dl>
           )}
-          <Detail labels={labels} field="account_name" value={method.holder} />
-        </dl>
+        </div>
         <p className="mt-auto border-t border-line pt-5">
           {fillIn(labels.holder_check, "name", <strong>{method.holder}</strong>)}
         </p>
@@ -242,15 +280,6 @@ export function Donate({ dict, locale, content, email, phone }: Readonly<DonateP
             />
           ))}
         </ul>
-        {content.lastVerifiedAt && (
-          <p className="mt-8 text-muted-ink">
-            {fillIn(
-              labels.verified,
-              "date",
-              <time dateTime={content.lastVerifiedAt}>{formatDay(content.lastVerifiedAt, locale)}</time>,
-            )}
-          </p>
-        )}
       </Section>
 
       {/* On a photo: the title straight on it (no overlay), the text on white cards so it stays easy to read. */}
