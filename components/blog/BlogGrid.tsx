@@ -5,6 +5,7 @@ import { ArticleCard } from "@/components/ds/ArticleCard"
 import { EmptyState } from "@/components/ds/EmptyState"
 import { Button } from "@/components/ui/button"
 import type { Locale } from "@/lib/i18n"
+import { articlePhotoPosition } from "@/lib/news-photos"
 import { isFiltered, newsSearch, pageNumbers, readingMinutes, selectNews, type NewsQuery } from "@/lib/news"
 import { href } from "@/lib/routes"
 import { cn, formatDate } from "@/lib/utils"
@@ -70,6 +71,7 @@ export function BlogGrid({ posts, query, locale, labels, aside }: Readonly<BlogG
       title: post.title,
       summary: post.description,
       image: post.post_image,
+      imagePosition: articlePhotoPosition(post.slug, post.post_image?.url),
       topic: post.tag,
       author: post.author_name,
       readingTime: labels.reading_time.replace("{n}", String(readingMinutes(post.post_content))),

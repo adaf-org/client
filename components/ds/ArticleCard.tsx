@@ -8,6 +8,8 @@ interface ArticleCardProps {
   title: string
   summary?: string | null
   image?: ImageAsset | null
+  /** Focus of the picture's crop (CSS object-position), when the subject is off centre. */
+  imagePosition?: string
   /** Topic or category, shown above the title. */
   topic?: string | null
   /** Already formatted date, plus its machine-readable value. */
@@ -34,6 +36,7 @@ export function ArticleCard({
   title,
   summary,
   image,
+  imagePosition,
   topic,
   date,
   author,
@@ -62,6 +65,7 @@ export function ArticleCard({
             priority={featured}
             sizes={featured ? "(min-width: 1024px) 680px, 100vw" : "(min-width: 1024px) 360px, (min-width: 640px) 45vw, 100vw"}
             className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+            style={imagePosition ? { objectPosition: imagePosition } : undefined}
           />
         ) : (
           <NoPicture topic={topic} />

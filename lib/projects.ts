@@ -528,6 +528,16 @@ export const PROJECTS: Project[] = [
         alt: { fr: "Les participants d'une formation, en photo de groupe", en: "Training participants in a group photo" },
         sourceUrl: MAGAZINE_28,
       },
+      {
+        src: "/images/projects/febo-3.jpg",
+        alt: { fr: "Des ignames fraîchement récoltées", en: "Freshly harvested yams" },
+        sourceUrl: `${UNSPLASH}7QretYqRElE`,
+      },
+      {
+        src: "/images/projects/febo-4.jpg",
+        alt: { fr: "Un producteur tient un tubercule d'igname", en: "A grower holding a yam tuber" },
+        sourceUrl: `${UNSPLASH}dwk1JW76h5M`,
+      },
     ],
   },
   {
@@ -611,6 +621,11 @@ export const PROJECTS: Project[] = [
           en: "The crowd outside the Nkolmetet MC² head office on its opening day",
         },
         sourceUrl: MAGAZINE_31,
+      },
+      {
+        src: "/images/projects/agropole-adenso-2.jpg",
+        alt: { fr: "Un jeune agriculteur au milieu de son champ de maïs", en: "A young farmer standing in his maize field" },
+        sourceUrl: `${UNSPLASH}pV2Kw7Tts14`,
       },
     ],
   },

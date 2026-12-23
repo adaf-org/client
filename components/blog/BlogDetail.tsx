@@ -55,9 +55,18 @@ const markdownComponents: Components = {
     ),
   // Same ids as the contents list (lib/headings.ts), so its links land here.
   h2: ({ children }) => <h2 id={headingId(nodeText(children))}>{children}</h2>,
-  img: ({ src, alt }) =>
+  // A picture in the text, with its title as the caption (the magazine scan of
+  // lib/news-photos.ts). Spans, not figure: markdown puts it inside a paragraph.
+  img: ({ src, alt, title }) =>
     typeof src === "string" && src ? (
-      <Image src={src} alt={alt ?? ""} width={1200} height={800} sizes="(min-width: 768px) 640px, 100vw" className="h-auto w-full" />
+      <span className="my-10 block">
+        <Image src={src} alt={alt ?? ""} width={1200} height={800} sizes="(min-width: 768px) 640px, 100vw" className="my-0! h-auto w-full" />
+        {title && (
+          <span aria-hidden="true" className="mt-2 block border-b border-line pb-2.5 text-left text-sm leading-snug text-muted-ink italic">
+            {title}
+          </span>
+        )}
+      </span>
     ) : null,
 }
 
@@ -190,7 +199,7 @@ export function BlogDetail({ post, allPosts, locale, dict }: Readonly<BlogDetail
                   priority
                   sizes="100vw"
                   className="object-cover"
-                  style={{ objectPosition: articlePhotoPosition(post.slug) }}
+                  style={{ objectPosition: articlePhotoPosition(post.slug, post.post_image.url) }}
                 />
               </div>
               {post.post_image.alt && (
@@ -325,6 +334,7 @@ export function BlogDetail({ post, allPosts, locale, dict }: Readonly<BlogDetail
                       title={item.title}
                       summary={item.description}
                       image={item.post_image}
+                      imagePosition={articlePhotoPosition(item.slug, item.post_image?.url)}
                       topic={item.tag}
                       author={item.author_name}
                       readingTime={dict.news.reading_time.replace("{n}", String(readingMinutes(item.post_content)))}
