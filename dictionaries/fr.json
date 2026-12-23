@@ -228,7 +228,11 @@
     "reading_progress": "Progression de la lecture",
     "magazine_side": "Le magazine d'ADAF",
     "magazine_side_link": "Voir les numéros",
-    "articles_count": "{n} articles"
+    "articles_count": "{n} articles",
+    "figures_side": "ADAF en chiffres",
+    "projects_side": "Nos projets",
+    "support_side_title": "Soutenir ADAF",
+    "support_side_body": "Un don aide ADAF à poursuivre ces projets aux côtés des populations rurales du Cameroun."
   },
   "engage": {
     "meta_title": "S'engager avec ADAF",

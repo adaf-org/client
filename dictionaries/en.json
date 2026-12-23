@@ -228,7 +228,11 @@
     "reading_progress": "Reading progress",
     "magazine_side": "ADAF's magazine",
     "magazine_side_link": "See the issues",
-    "articles_count": "{n} articles"
+    "articles_count": "{n} articles",
+    "figures_side": "ADAF in figures",
+    "projects_side": "Our projects",
+    "support_side_title": "Support ADAF",
+    "support_side_body": "A donation helps ADAF carry these projects on alongside rural communities in Cameroon."
   },
   "engage": {
     "meta_title": "Get involved with ADAF",
