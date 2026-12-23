@@ -7,6 +7,7 @@ import { PageHeader } from "@/components/ds/PageHeader"
 import { Section } from "@/components/ds/Section"
 import { StatList } from "@/components/ds/StatList"
 import type { Dictionary } from "@/lib/dictionaries"
+import { ABOUT_HEADER_PHOTO } from "@/lib/header-photos"
 import type { Locale } from "@/lib/i18n"
 import { href } from "@/lib/routes"
 import { typeset } from "@/lib/typography"
@@ -53,7 +54,7 @@ export function About({ aboutData, dict, locale }: Readonly<AboutProps>) {
       <PageHeader
         title={typeset(hero?.title) || dict.navigation.about}
         intro={typeset(hero?.description)}
-        image={hero?.image}
+        image={{ url: ABOUT_HEADER_PHOTO.src, alt: ABOUT_HEADER_PHOTO.alt[locale] }}
         breadcrumbsLabel={dict.a11y.breadcrumb}
         breadcrumbs={[{ label: dict.navigation.home, href: href(locale, "home") }, { label: dict.navigation.about }]}
       />

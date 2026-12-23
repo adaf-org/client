@@ -7,6 +7,7 @@ import { PageHeader } from "@/components/ds/PageHeader"
 import { Section } from "@/components/ds/Section"
 import { LocalizedLink } from "@/components/global/LocalizedLink"
 import type { Dictionary } from "@/lib/dictionaries"
+import { PARTNERS_HEADER_PHOTO } from "@/lib/header-photos"
 import type { Locale } from "@/lib/i18n"
 import { PARTNERS_PAGE_IDS } from "@/lib/contants"
 import { figureSuffix } from "@/lib/home-content"
@@ -51,7 +52,7 @@ export function Partners({ partnersData, dict, locale }: Readonly<PartnersProps>
       <PageHeader
         title={typeset(hero?.title) || dict.navigation.partners}
         intro={typeset(hero?.description)}
-        image={hero?.image}
+        image={{ url: PARTNERS_HEADER_PHOTO.src, alt: PARTNERS_HEADER_PHOTO.alt[locale] }}
         breadcrumbsLabel={dict.a11y.breadcrumb}
         breadcrumbs={[{ label: dict.navigation.home, href: href(locale, "home") }, { label: dict.navigation.partners }]}
       />

@@ -82,11 +82,16 @@ export interface NewsSelection {
   total: number
   /** Distinct topics, in order of first appearance (newest posts first). */
   topics: string[]
+  /** How many posts each topic has, keyed by the topic as listed in `topics`. */
+  topicCounts: Record<string, number>
 }
 
 export function selectNews(posts: BlogPost[], query: NewsQuery, pageSize = NEWS_PAGE_SIZE): NewsSelection {
   const sorted = [...posts].sort((a, b) => postTime(b) - postTime(a))
   const topics = Array.from(new Set(sorted.map((p) => p.tag?.trim()).filter((t): t is string => Boolean(t))))
+  const topicCounts = Object.fromEntries(
+    topics.map((topic) => [topic, sorted.filter((p) => fold(p.tag ?? "") === fold(topic)).length]),
+  )
   const matching = sorted.filter((post) => matches(post, query))
   const totalPages = Math.max(1, Math.ceil(matching.length / pageSize))
   const page = Math.min(query.page, totalPages)
@@ -99,6 +104,7 @@ export function selectNews(posts: BlogPost[], query: NewsQuery, pageSize = NEWS_
     matching: matching.length,
     total: posts.length,
     topics,
+    topicCounts,
   }
 }
 
@@ -108,4 +114,10 @@ export function pageNumbers(page: number, totalPages: number): (number | "gap")[
   if (page <= 3) return [1, 2, 3, 4, "gap", totalPages]
   if (page >= totalPages - 2) return [1, "gap", totalPages - 3, totalPages - 2, totalPages - 1, totalPages]
   return [1, "gap", page - 1, page, page + 1, "gap", totalPages]
+}
+
+/** Reading time in whole minutes at 200 words a minute, at least 1. */
+export function readingMinutes(text: string | null | undefined): number {
+  const words = (text ?? "").trim().split(/\s+/).filter(Boolean).length
+  return Math.max(1, Math.ceil(words / 200))
 }

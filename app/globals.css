@@ -67,6 +67,8 @@
 @theme inline {
   --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
   --font-italic: var(--font-atkinson-italic), var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  /* Newspaper serif for articles: fonts already on readers' devices, nothing to download. */
+  --font-news: Georgia, "Noto Serif", "Droid Serif", Cambria, "Times New Roman", serif;
 
   --color-ink: var(--ink);
   --color-brand: var(--brand);
@@ -163,6 +165,13 @@
   cite {
     font-family: var(--font-italic);
     font-style: italic;
+  }
+
+  /* Inside newspaper text, italics stay in the serif. */
+  .font-news em,
+  .font-news i,
+  .font-news cite {
+    font-family: inherit;
   }
 
   h1,
