@@ -548,8 +548,8 @@ export const PROJECTS: Project[] = [
     period: { fr: "Présenté en 2017", en: "Presented in 2017" },
     area: { fr: "Nkolmetet, Nyong-et-So'o (Centre)", en: "Nkolmetet, Nyong-et-So'o (Centre region)" },
     summary: {
-      fr: "Une plantation de maïs de 1 000 ha portée par l'association ADENSO, où la MC² de Nkolmetet paie les producteurs et leur prête sur leur récolte.",
-      en: "A 1,000 ha maize plantation run by the ADENSO association, where the Nkolmetet MC² pays the producers and lends to them against their harvest.",
+      fr: "Une plantation de maïs de 1 000 ha portée par l'association ADENSO, où la MC² de Nkolmetet accorde des microcrédits adossés aux récoltes des producteurs.",
+      en: "A 1,000 ha maize plantation run by the ADENSO association, where the Nkolmetet MC² grants microloans backed by the producers' harvests.",
     },
     description: [
       {
@@ -610,9 +610,10 @@ export const PROJECTS: Project[] = [
     },
     photos: [
       {
-        src: "/images/projects/agropole-adenso-field.jpg",
-        alt: { fr: "Un agriculteur laboure son champ avec une paire de bœufs", en: "A farmer ploughing his field with a pair of oxen" },
-        sourceUrl: `${UNSPLASH}_aIFmHZhvOo`,
+        src: "/images/projects/agropole-adenso-harvest.jpg",
+        alt: { fr: "La récolte mécanisée d'un champ de maïs, vue du ciel", en: "A maize field being harvested by machine, seen from above" },
+        sourceUrl: `${UNSPLASH}9mqheO0E3ls`,
+        focus: "50% 25%",
       },
       {
         src: "/images/projects/agropole-adenso-1.jpg",
@@ -639,8 +640,8 @@ export const PROJECTS: Project[] = [
     domain: { fr: "Éducation et formation", en: "Education and training" },
     area: { fr: "Les MC² et les MUFFA du Cameroun", en: "MC² and MUFFA across Cameroon" },
     summary: {
-      fr: "La formation des nouveaux agents des MC² et des MUFFA : des cours, un stage dans une mutuelle, puis un rapport soutenu devant un jury.",
-      en: "Training for new MC² and MUFFA staff: classes, a placement in a mutual, then a report defended before a jury.",
+      fr: "La formation des nouveaux agents des MC² et des MUFFA : une formation théorique et un stage pratique dans une unité, puis un rapport soutenu devant un jury.",
+      en: "Training for new MC² and MUFFA staff: classroom training and a practical placement in a local unit, then a report defended before a jury.",
     },
     description: [
       {
