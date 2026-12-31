@@ -9,7 +9,8 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 /**
- * Formats an ISO date string into a readable localized date, e.g., "July 10, 2025"
+ * Formats an ISO date string into a readable localized date, e.g., "10 July 2025".
+ * English uses the day-month-year order of the texts (en-GB), not "July 10, 2025".
  */
 export function formatDate(
   dateString: string | null,
@@ -20,7 +21,7 @@ export function formatDate(
   const date = new Date(dateString)
   if (Number.isNaN(date.getTime())) return ""
   const fmt: Intl.DateTimeFormatOptions = options ?? { year: 'numeric', month: 'long', day: 'numeric' }
-  return new Intl.DateTimeFormat(locale, fmt).format(date)
+  return new Intl.DateTimeFormat(locale === "en" ? "en-GB" : locale, fmt).format(date)
 }
 
 // -----------------------------

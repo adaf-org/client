@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import {
   buildLocaleAlternates,
+  formatDate,
   getLocaleFromPathname,
   isPlaceholderHref,
   isUsableProfileUrl,
@@ -8,6 +9,18 @@ import {
   resolveHref,
   splitContacts,
 } from "@/lib/utils"
+
+describe("formatDate", () => {
+  it("writes the day first in both languages, as the texts do", () => {
+    expect(formatDate("2026-12-22T12:00:00Z", "en")).toBe("22 December 2026")
+    expect(formatDate("2026-12-22T12:00:00Z", "fr")).toBe("22 décembre 2026")
+  })
+
+  it("returns nothing for a missing or invalid date", () => {
+    expect(formatDate(null, "en")).toBe("")
+    expect(formatDate("not a date", "en")).toBe("")
+  })
+})
 
 describe("CMS link helpers", () => {
   it("treats null, empty and '#' as placeholder links", () => {
