@@ -6,10 +6,11 @@ import { withArticlePhoto } from "@/lib/news-photos"
 
 /**
  * Local review of unpublished articles: with NEWS_PREVIEW_DRAFTS=1 in
- * .env.local, `next dev` lists the CMS drafts as if they were published.
- * Never in a production build, whatever the variable says.
+ * .env.local, the site run on this PC (`next dev`, or the local build shared
+ * over a tunnel) lists the CMS drafts as if they were published. Never on
+ * Vercel (it sets VERCEL), whatever the variable says.
  */
-const previewDrafts = process.env.NODE_ENV === "development" && process.env.NEWS_PREVIEW_DRAFTS === "1"
+const previewDrafts = process.env.NEWS_PREVIEW_DRAFTS === "1" && !process.env.VERCEL
 
 /** A post as Strapi's standard REST API sends it (the /clean route sends BlogPost). */
 interface RestPost {
