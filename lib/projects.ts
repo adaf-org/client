@@ -543,18 +543,18 @@ export const PROJECTS: Project[] = [
   {
     slug: "agropole-adenso",
     name: "Agropole ADENSO",
-    fullName: { fr: "Agropole de maïs et de soja du Nyong-et-So'o", en: "Nyong-et-So'o maize and soya agropole" },
+    fullName: { fr: "Agropole de maïs et de soja du Nyong et So'o", en: "Nyong et So'o maize and soya agropole" },
     domain: { fr: "Agriculture", en: "Agriculture" },
     period: { fr: "Présenté en 2017", en: "Presented in 2017" },
-    area: { fr: "Nkolmetet, Nyong-et-So'o (Centre)", en: "Nkolmetet, Nyong-et-So'o (Centre region)" },
+    area: { fr: "Nkolmetet, Nyong et So'o (Centre)", en: "Nkolmetet, Nyong et So'o (Centre region)" },
     summary: {
       fr: "Une plantation de maïs de 1 000 ha portée par l'association ADENSO, où la MC² de Nkolmetet accorde des microcrédits adossés aux récoltes des producteurs.",
       en: "A 1,000 ha maize plantation run by the ADENSO association, where the Nkolmetet MC² grants microloans backed by the producers' harvests.",
     },
     description: [
       {
-        fr: "Des filles et fils du Nyong-et-So'o se sont regroupés dans l'ADENSO, l'Association pour le développement économique du Nyong et So'o, pour développer leur département. L'association a été l'un des principaux artisans de la MC² de Nkolmetet, ouverte le 15 février 2018. Cette MC² est un maillon essentiel de son projet : un agropole de maïs et de soja.",
-        en: "People from Nyong-et-So'o came together in ADENSO, the Association for the Economic Development of Nyong and So'o, to develop their division. The association was one of the main forces behind the Nkolmetet MC², opened on 15 February 2018. That MC² is a key link in its project: a maize and soya agropole.",
+        fr: "Des filles et fils du Nyong et So'o se sont regroupés dans l'ADENSO, l'Association pour le développement économique du Nyong et So'o, pour développer leur département. L'association a été l'un des principaux artisans de la MC² de Nkolmetet, ouverte le 15 février 2018. Cette MC² est un maillon essentiel de son projet : un agropole de maïs et de soja.",
+        en: "People from Nyong et So'o came together in ADENSO, the Association for the Economic Development of Nyong and So'o, to develop their division. The association was one of the main forces behind the Nkolmetet MC², opened on 15 February 2018. That MC² is a key link in its project: a maize and soya agropole.",
       },
       {
         fr: "Le projet a été présenté le 5 août 2017 à Mbalmayo, à l'assemblée générale annuelle de l'ADENSO. Le département comptait alors trois MC², à Mbalmayo, Mengueme et Ngomedzap, et celle de Nkolmetet devait être la quatrième. Pour le Dr K. Fokam, père fondateur d'ADAF, le développement d'une communauté passe par cinq phases : la sensibilisation, l'épargne, l'investissement individuel, l'investissement communautaire et les projets sociaux. La MC² de Nkolmetet aborde d'emblée les trois premières. L'agropole relève de la quatrième, qui réunit le groupe Afriland First Bank, l'État et ses partenaires, les populations et l'ADENSO. Le secrétaire exécutif d'ADAF a présenté le mécanisme, déjà éprouvé à Niété et à Eséka, et l'assemblée a retenu le maïs. Le Dr Fokam a proposé de créer un fonds de garantie et y a apporté 5 millions FCFA.",
